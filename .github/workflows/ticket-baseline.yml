@@ -19,6 +19,6 @@ jobs:
     uses: ./.github/workflows/baseline.yml
     with:
       above: treporting/specs-and-deploy-process
-      above-ref: T048
+      above-ref: T049
       approval-base: d09f08f
     secrets: inherit

@@ -16,7 +16,7 @@ concurrency:
 
 #	the revision of specs-and-deploy-process the checks read as the repo above; raised by a pull request
 env:
-  ABOVE_REF: 1f0c7f8a77121f4abc0f156288667e7307aae0d2
+  ABOVE_REF: 391de8599440dfd3d51433c9a16605326e3f71e5
 
 jobs:
   reviewcheck:

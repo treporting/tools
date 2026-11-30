@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: T048.0
-- Commit: 34ce1b3
-- Date: 2026-11-24
+- Label: T049.0
+- Commit: 829eab6
+- Date: 2026-11-30
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000009760
+- Runner: GitHub Actions 1000010056
 - Go go1.25.0
 
 ## Original data
@@ -213,12 +213,12 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_119@1.1.1 | TC_188@1.1.1 | a method that became a wrapper and a function `_callee` in the bundle, changed in the `_callee` only: the hash of the method differs | approved |
 | SR_117@2.1.1 | TC_189@1.1.1 | a Go file with a method `Lines` on two types, one with a pointer receiver: two rows, keyed `folder/file@A.Lines` and `folder/file@B.Lines`, each with the hash of its own code | approved |
 | SR_117@2.1.1 | TC_190@1.1.1 | a JavaScript source file with two classes, each with a method `render`: two rows, keyed `folder/file@A.render` and `folder/file@B.render`, each with its own coverage | approved |
-| SR_123@1.1.1 | TC_191@1.1.1 | SR_1 in two files `a/requirements.yaml` and `b/requirements.yaml`, the skeleton made for SR_1 with -file `b/requirements.yaml`: the result of SR_1 has the field file `b/requirements.yaml` | approved |
-| SR_123@1.1.1 | TC_192@1.1.1 | SR_1 in two files, the skeleton made for SR_1 without -file: no file is written, and the report names both files | approved |
-| SR_124@1.1.1 | TC_193@1.1.1 | SR_1 approved in `a/requirements.yaml` and in `b/requirements.yaml`, one passed and completed result naming SR_1 with the field file `b/requirements.yaml`: SR_1 of `a` is reported as without review, SR_1 of `b` is not | approved |
-| SR_124@1.1.1 | TC_194@1.1.1 | a passed and completed result naming SR_1 without the field file: with SR_1 approved in one file only, it is not reported; with SR_1 approved in two files, both are reported as without review | approved |
-| SR_125@1.1.1 | TC_195@1.1.1 | SR_1 in `a/requirements.yaml`, last changed by the reviewer, and in `b/requirements.yaml`, last changed by another: a result of that reviewer with the field file `b/requirements.yaml` is not reported, one with `a/requirements.yaml` is | approved |
-| SR_126@1.1.1 | TC_196@1.1.1 | a result naming SR_1 with the field file `b/requirements.yaml`, which holds SR_2 only: the result is reported | approved |
+| SR_123@2.1.1 | TC_191@2.1.1 | SR_1 in two files `a/requirements.yaml` and `b/requirements.yaml`, the skeleton made for SR_1 with -file `b/requirements.yaml`: the head has the field file `b/requirements.yaml`, and no result has one | approved |
+| SR_123@2.1.1 | TC_192@1.2.1 | SR_1 in two files, the skeleton made for SR_1 without -file: no file is written, and the report names both files | approved |
+| SR_124@2.1.1 | TC_193@2.1.1 | SR_1 approved in `a/requirements.yaml` and in `b/requirements.yaml`, one passed and completed result naming SR_1 whose file is `b/requirements.yaml` - in the head, or in the result: SR_1 of `a` is reported as without review, SR_1 of `b` is not | approved |
+| SR_124@2.1.1 | TC_194@2.1.1 | a passed and completed result naming SR_1 with no field file, in the head or in the result: with SR_1 approved in one file only, it is not reported; with SR_1 approved in two files, both are reported as without review | approved |
+| SR_125@2.1.1 | TC_195@2.1.1 | SR_1 in `a/requirements.yaml`, last changed by the reviewer, and in `b/requirements.yaml`, last changed by another: a result of that reviewer whose file is `b/requirements.yaml` - in the head, or in the result - is not reported, one whose file is `a/requirements.yaml` is | approved |
+| SR_126@2.1.1 | TC_196@2.1.1 | a result naming SR_1 whose file is `b/requirements.yaml` - in the head, or in the result - which holds SR_2 only: the result is reported | approved |
 | SR_127@2.1.1 | TC_197@2.1.1 | a link in source_ids, target_ids or controls names an obsolete object at its version: linkcheck reports the link as obsolete; a link to an approved object at its version is not reported | approved |
 | SR_127@2.1.1 | TC_198@1.2.1 | an @implements names an obsolete object at its version: linkcheck reports it as obsolete | approved |
 | SR_127@2.1.1 | TC_199@1.2.1 | a link names an obsolete object of the repo above: linkcheck with the repo above reports it as obsolete | approved |
@@ -345,8 +345,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_80@2.1.3 | TC_53@1.1.1 | TestOnlyTheEntryOfADocumentChanged | review/approval/approval_integration_test.go |
 | SR_110@1.1.1 | TC_170@1.1.1 | TestASchemaIsTakenFromTheRepoAbove | review/approval/approval_integration_test.go |
 | SR_110@1.1.1 | TC_171@1.1.1 | TestWithoutTheRepoAboveTheSchemaIsMissing | review/approval/approval_integration_test.go |
-| SR_124@1.1.1 | TC_193@1.1.1 | TestAResultCountsForTheFileItNames | review/approval/approval_integration_test.go |
-| SR_124@1.1.1 | TC_194@1.1.1 | TestAResultWithoutAFileCountsWhereTheIdIsUnique | review/approval/approval_integration_test.go |
+| SR_124@2.1.1 | TC_193@2.1.1 | TestAResultCountsForItsFile | review/approval/approval_integration_test.go |
+| SR_124@2.1.1 | TC_194@2.1.1 | TestAResultWithoutAFileCountsWhereTheIdIsUnique | review/approval/approval_integration_test.go |
 | SR_79@2.1.2 |  | TestBlobHashIsTheHashOfGit | review/approval/approval_test.go |
 | SR_78@1.1.1 |  | TestFindXReadsTheAttributesForXAlsoInsideOneOf | review/approval/approval_test.go |
 | SR_78@1.1.1 |  | TestXOfKeepsOnlyTheAttributesForX | review/approval/approval_test.go |
@@ -383,8 +383,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_84@1.1.2 | TC_34@1.1.1 | TestACompletedReviewHasItsCompletedAt | review/check/check_test.go |
 | SR_84@1.1.2 | TC_35@1.1.1 | TestACompletedReviewHasItsCompletedAt | review/check/check_test.go |
 | SR_84@1.1.2 | TC_36@1.1.1 | TestACompletedReviewHasItsCompletedAt | review/check/check_test.go |
-| SR_125@1.1.1 | TC_195@1.1.1 | TestTheAuthorIsTakenFromTheFileTheResultNames | review/check/check_test.go |
-| SR_126@1.1.1 | TC_196@1.1.1 | TestAFileThatHoldsNoneOfTheTargets | review/check/check_test.go |
+| SR_125@2.1.1 | TC_195@2.1.1 | TestTheAuthorIsTakenFromTheFileOfTheResult | review/check/check_test.go |
+| SR_126@2.1.1 | TC_196@2.1.1 | TestAFileThatHoldsNoneOfTheTargets | review/check/check_test.go |
 | SR_86@2.1.1 | TC_57@2.1.1 | TestEveryFileThatHoldsObjectsIsIndexed | review/objects_test.go |
 | SR_86@2.1.1 | TC_58@2.1.1 | TestEveryFileThatHoldsObjectsIsIndexed | review/objects_test.go |
 | SR_11@2.1.1, SR_12@1.1.1, SR_13@1.1.1, SR_14@1.1.1 |  | TestASkeletonOnAHistoryOfGit | review/skeleton/skeleton_integration_test.go |
@@ -398,8 +398,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_15@1.1.3 | TC_30@1.1.1 | TestNothingWhereATargetIsMissingOrTheLevelsDiffer | review/skeleton/skeleton_test.go |
 | SR_17@2.1.3 | TC_32@1.1.1 | TestTheSkeletonNamesItsSchemaTypeAndLevel | review/skeleton/skeleton_test.go |
 | SR_83@1.1.2 | TC_33@1.1.1 | TestTheSkeletonIsAnOpenRecord | review/skeleton/skeleton_test.go |
-| SR_123@1.1.1 | TC_191@1.1.1 | TestTheFileGivenIsTheFileOfTheResult | review/skeleton/skeleton_test.go |
-| SR_123@1.1.1 | TC_192@1.1.1 | TestNothingWhereAnIdStandsInTwoFilesAndNoFileIsGiven | review/skeleton/skeleton_test.go |
+| SR_123@2.1.1 | TC_191@2.1.1 | TestTheFileGivenIsTheFileOfTheHead | review/skeleton/skeleton_test.go |
+| SR_123@2.1.1 | TC_192@1.2.1 | TestNothingWhereAnIdStandsInTwoFilesAndNoFileIsGiven | review/skeleton/skeleton_test.go |
 | SR_21@1.1.1 | TC_82@1.1.1 | TestTheSameRuleset | ruleset/check/check_test.go |
 | SR_21@1.1.1 | TC_83@1.1.1 | TestARequiredCheckMissingOnGitHub | ruleset/check/check_test.go |
 | SR_21@1.1.1 | TC_85@1.1.1 | TestAnotherEnforcementOnGitHub | ruleset/check/check_test.go |
@@ -426,7 +426,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_41@2.1.1, SR_101@2.1.1, SR_113@1.1.1 | TC_160@2.1.1 | TestSectionsInOrder | sbom/create/create_test.go |
 | SR_45@1.1.1 | TC_117@1.1.1 | TestOpenListsEveryPackageOfUnknownLicence | sbom/create/create_test.go |
 | SR_45@1.1.1 | TC_118@1.1.1 | TestOpenIsEmptyWhereEveryLicenceIsKnown | sbom/create/create_test.go |
-| SR_41@1.2.1 |  | TestAValueDoesNotBreakTheTable | sbom/create/create_test.go |
+| SR_41@2.1.1 |  | TestAValueDoesNotBreakTheTable | sbom/create/create_test.go |
 | SR_113@1.1.1 | TC_172@1.1.1 | TestMadeWithNamesBothTagsBeforePackages | sbom/create/create_test.go |
 | SR_113@1.1.1 | TC_173@1.1.1 | TestMadeWithIsEmptyWithoutTags | sbom/create/create_test.go |
 | SR_40@3.3.1 | TC_109@1.1.1 | TestVersionOfSbomMD | sbom/create/documents_test.go |
@@ -607,8 +607,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_80@2.1.3 | TC_53@1.1.1 | TestOnlyTheEntryOfADocumentChanged | passed |
 | SR_110@1.1.1 | TC_170@1.1.1 | TestASchemaIsTakenFromTheRepoAbove | passed |
 | SR_110@1.1.1 | TC_171@1.1.1 | TestWithoutTheRepoAboveTheSchemaIsMissing | passed |
-| SR_124@1.1.1 | TC_193@1.1.1 | TestAResultCountsForTheFileItNames | passed |
-| SR_124@1.1.1 | TC_194@1.1.1 | TestAResultWithoutAFileCountsWhereTheIdIsUnique | passed |
+| SR_124@2.1.1 | TC_193@2.1.1 | TestAResultCountsForItsFile | passed |
+| SR_124@2.1.1 | TC_194@2.1.1 | TestAResultWithoutAFileCountsWhereTheIdIsUnique | passed |
 | SR_79@2.1.2 |  | TestBlobHashIsTheHashOfGit | passed |
 | SR_78@1.1.1 |  | TestFindXReadsTheAttributesForXAlsoInsideOneOf | passed |
 | SR_78@1.1.1 |  | TestXOfKeepsOnlyTheAttributesForX | passed |
@@ -645,8 +645,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_84@1.1.2 | TC_34@1.1.1 | TestACompletedReviewHasItsCompletedAt | passed |
 | SR_84@1.1.2 | TC_35@1.1.1 | TestACompletedReviewHasItsCompletedAt | passed |
 | SR_84@1.1.2 | TC_36@1.1.1 | TestACompletedReviewHasItsCompletedAt | passed |
-| SR_125@1.1.1 | TC_195@1.1.1 | TestTheAuthorIsTakenFromTheFileTheResultNames | passed |
-| SR_126@1.1.1 | TC_196@1.1.1 | TestAFileThatHoldsNoneOfTheTargets | passed |
+| SR_125@2.1.1 | TC_195@2.1.1 | TestTheAuthorIsTakenFromTheFileOfTheResult | passed |
+| SR_126@2.1.1 | TC_196@2.1.1 | TestAFileThatHoldsNoneOfTheTargets | passed |
 | SR_86@2.1.1 | TC_57@2.1.1 | TestEveryFileThatHoldsObjectsIsIndexed | passed |
 | SR_86@2.1.1 | TC_58@2.1.1 | TestEveryFileThatHoldsObjectsIsIndexed | passed |
 | SR_11@2.1.1, SR_12@1.1.1, SR_13@1.1.1, SR_14@1.1.1 |  | TestASkeletonOnAHistoryOfGit | passed |
@@ -660,8 +660,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_15@1.1.3 | TC_30@1.1.1 | TestNothingWhereATargetIsMissingOrTheLevelsDiffer | passed |
 | SR_17@2.1.3 | TC_32@1.1.1 | TestTheSkeletonNamesItsSchemaTypeAndLevel | passed |
 | SR_83@1.1.2 | TC_33@1.1.1 | TestTheSkeletonIsAnOpenRecord | passed |
-| SR_123@1.1.1 | TC_191@1.1.1 | TestTheFileGivenIsTheFileOfTheResult | passed |
-| SR_123@1.1.1 | TC_192@1.1.1 | TestNothingWhereAnIdStandsInTwoFilesAndNoFileIsGiven | passed |
+| SR_123@2.1.1 | TC_191@2.1.1 | TestTheFileGivenIsTheFileOfTheHead | passed |
+| SR_123@2.1.1 | TC_192@1.2.1 | TestNothingWhereAnIdStandsInTwoFilesAndNoFileIsGiven | passed |
 | SR_21@1.1.1 | TC_82@1.1.1 | TestTheSameRuleset | passed |
 | SR_21@1.1.1 | TC_83@1.1.1 | TestARequiredCheckMissingOnGitHub | passed |
 | SR_21@1.1.1 | TC_85@1.1.1 | TestAnotherEnforcementOnGitHub | passed |
@@ -688,7 +688,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_41@2.1.1, SR_101@2.1.1, SR_113@1.1.1 | TC_160@2.1.1 | TestSectionsInOrder | passed |
 | SR_45@1.1.1 | TC_117@1.1.1 | TestOpenListsEveryPackageOfUnknownLicence | passed |
 | SR_45@1.1.1 | TC_118@1.1.1 | TestOpenIsEmptyWhereEveryLicenceIsKnown | passed |
-| SR_41@1.2.1 |  | TestAValueDoesNotBreakTheTable | passed |
+| SR_41@2.1.1 |  | TestAValueDoesNotBreakTheTable | passed |
 | SR_113@1.1.1 | TC_172@1.1.1 | TestMadeWithNamesBothTagsBeforePackages | passed |
 | SR_113@1.1.1 | TC_173@1.1.1 | TestMadeWithIsEmptyWithoutTags | passed |
 | SR_40@3.3.1 | TC_109@1.1.1 | TestVersionOfSbomMD | passed |
@@ -783,3 +783,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 3.1.1 | 2026-11-16 | T047.0 | #26 | testreport ee21d8c |
 | 4.1.1 | 2026-11-18 | T0471.0 | #32 | testreport 961bae7 |
 | 5.1.1 | 2026-11-24 | T048.0 | #65 | testreport 34ce1b3 |
+| 6.1.1 | 2026-11-30 | T049.0 | #78 | testreport 829eab6 |

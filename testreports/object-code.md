@@ -6,14 +6,14 @@ objectcode (TOOL_35) and not edited by hand.
 
 ## Build
 
-- Label: T048.0
-- Commit: 34ce1b3
-- Date: 2026-11-24
+- Label: T049.0
+- Commit: 829eab6
+- Date: 2026-11-30
 
 ## annotationcheck
 
 - Binary: annotationcheck (annotation/cmd/annotationcheck)
-- Go go1.25.0, linux/amd64, commit 34ce1b3
+- Go go1.25.0, linux/amd64, commit 829eab6
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## licencecheck
 
 - Binary: licencecheck (licence/cmd/licencecheck)
-- Go go1.25.0, linux/amd64, commit 34ce1b3
+- Go go1.25.0, linux/amd64, commit 829eab6
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -76,7 +76,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## linkcheck
 
 - Binary: linkcheck (link/cmd/linkcheck)
-- Go go1.25.0, linux/amd64, commit 34ce1b3
+- Go go1.25.0, linux/amd64, commit 829eab6
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -108,7 +108,7 @@ objectcode (TOOL_35) and not edited by hand.
 | link/check/check.go@versions.suspect | github.com/treporting/tools/link/check.(*versions).suspect | yes | 4c452a07 | yes | 9/9 |
 | link/check/check.go@x | github.com/treporting/tools/link/check.x | yes | e748fca1 | yes | 2/2 |
 | link/cmd/linkcheck/main.go@fail | main.fail | yes | 0491b040 | no | 0/2 |
-| link/cmd/linkcheck/main.go@main | main.main | yes | 1c0dab22 | no | 0/42 |
+| link/cmd/linkcheck/main.go@main | main.main | yes | 90b151d4 | no | 0/45 |
 | review/git.go@ExecGit.Authors | - | no | - | yes | 8/10 |
 | review/git.go@ExecGit.Changed | - | no | - | yes | 3/4 |
 | review/git.go@ExecGit.CommitExists | - | no | - | yes | 3/4 |
@@ -132,7 +132,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## objectcode
 
 - Binary: objectcode (objectcode/cmd/objectcode)
-- Go go1.25.0, linux/amd64, commit 34ce1b3
+- Go go1.25.0, linux/amd64, commit 829eab6
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -293,7 +293,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## pdf
 
 - Binary: pdf (pdf/cmd/pdf)
-- Go go1.25.0, linux/amd64, commit 34ce1b3
+- Go go1.25.0, linux/amd64, commit 829eab6
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -325,7 +325,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## approvalcheck
 
 - Binary: approvalcheck (review/cmd/approvalcheck)
-- Go go1.25.0, linux/amd64, commit 34ce1b3
+- Go go1.25.0, linux/amd64, commit 829eab6
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -347,7 +347,7 @@ objectcode (TOOL_35) and not edited by hand.
 | review/approval/approval.go@inFiles | - | no | - | yes | 5/5 |
 | review/approval/approval.go@itemsOf | github.com/treporting/tools/review/approval.itemsOf | yes | 1b15b4b4 | yes | 13/15 |
 | review/approval/approval.go@keep | github.com/treporting/tools/review/approval.keep | yes | 7337a8c5 | yes | 2/3 |
-| review/approval/approval.go@lastReviews | github.com/treporting/tools/review/approval.lastReviews | yes | 7e227b02 | yes | 18/22 |
+| review/approval/approval.go@lastReviews | github.com/treporting/tools/review/approval.lastReviews | yes | 57afa4ba | yes | 21/25 |
 | review/approval/approval.go@object.attributes | github.com/treporting/tools/review/approval.object.attributes | yes | 6e545349 | yes | 6/6 |
 | review/approval/approval.go@reviews.of | github.com/treporting/tools/review/approval.reviews.of | yes | 575666b8 | yes | 5/5 |
 | review/approval/approval.go@scoped | github.com/treporting/tools/review/approval.scoped | yes | 4534d42b | yes | 4/5 |
@@ -377,21 +377,22 @@ objectcode (TOOL_35) and not edited by hand.
 ## reviewcheck
 
 - Binary: reviewcheck (review/cmd/reviewcheck)
-- Go go1.25.0, linux/amd64, commit 34ce1b3
+- Go go1.25.0, linux/amd64, commit 829eab6
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
-| review/check/check.go@Check | github.com/treporting/tools/review/check.Check | yes | 5a1d5332 | yes | 14/16 |
+| review/check/check.go@Check | github.com/treporting/tools/review/check.Check | yes | 7730cc59 | yes | 14/16 |
 | review/check/check.go@Finding.String | github.com/treporting/tools/review/check.Finding.String | yes | dc8d8602 | no | 0/1 |
 | review/check/check.go@Judgement.UnmarshalYAML | github.com/treporting/tools/review/check.(*Judgement).UnmarshalYAML | yes | 77f3e879 | yes | 5/5 |
 | review/check/check.go@Results | github.com/treporting/tools/review/check.Results | yes | 2b9e9e3d | yes | 17/21 |
+| review/check/check.go@Review.fileOf | - | no | - | yes | 3/3 |
 | review/check/check.go@authorsOf | github.com/treporting/tools/review/check.authorsOf | yes | 2641d981 | yes | 19/24 |
-| review/check/check.go@checkAuthors | github.com/treporting/tools/review/check.checkAuthors | yes | d5a505d2 | yes | 9/11 |
+| review/check/check.go@checkAuthors | github.com/treporting/tools/review/check.checkAuthors | yes | 7de24d7a | yes | 9/11 |
 | review/check/check.go@checkCompleted | github.com/treporting/tools/review/check.checkCompleted | yes | 81dd4a4c | yes | 11/13 |
-| review/check/check.go@checkCriteria | github.com/treporting/tools/review/check.checkCriteria | yes | 38ef4427 | yes | 22/22 |
-| review/check/check.go@checkFile | github.com/treporting/tools/review/check.checkFile | yes | a0457650 | yes | 6/6 |
+| review/check/check.go@checkCriteria | github.com/treporting/tools/review/check.checkCriteria | yes | 2851395c | yes | 22/22 |
+| review/check/check.go@checkFile | github.com/treporting/tools/review/check.checkFile | yes | c5464d20 | yes | 6/6 |
 | review/check/check.go@checkJudgement | github.com/treporting/tools/review/check.checkJudgement | yes | e540ac4c | yes | 6/6 |
-| review/check/check.go@checkResult | github.com/treporting/tools/review/check.checkResult | yes | a2810c0a | yes | 7/7 |
+| review/check/check.go@checkResult | github.com/treporting/tools/review/check.checkResult | yes | 219753d2 | yes | 7/7 |
 | review/check/check.go@checkVerdict | - | no | - | yes | 5/5 |
 | review/check/check.go@criteriaKeys | github.com/treporting/tools/review/check.criteriaKeys | yes | d3595140 | yes | 13/17 |
 | review/check/check.go@objectAt | github.com/treporting/tools/review/check.objectAt | yes | 5bee92ce | yes | 4/4 |
@@ -420,7 +421,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## reviewskeleton
 
 - Binary: reviewskeleton (review/cmd/reviewskeleton)
-- Go go1.25.0, linux/amd64, commit 34ce1b3
+- Go go1.25.0, linux/amd64, commit 829eab6
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -444,15 +445,16 @@ objectcode (TOOL_35) and not edited by hand.
 | review/objects.go@ObjectIn | github.com/treporting/tools/review.ObjectIn | yes | 2cbf94f7 | yes | 12/13 |
 | review/objects.go@RepoAt | - | no | - | no | 0/5 |
 | review/objects.go@commonFolders | - | no | - | yes | 5/5 |
-| review/skeleton/skeleton.go@Make | github.com/treporting/tools/review/skeleton.Make | yes | 6ef0f0d5 | yes | 36/41 |
+| review/skeleton/skeleton.go@Make | github.com/treporting/tools/review/skeleton.Make | yes | d9f7f806 | yes | 36/41 |
 | review/skeleton/skeleton.go@criteriaOf | github.com/treporting/tools/review/skeleton.criteriaOf | yes | e1b56820 | yes | 14/18 |
+| review/skeleton/skeleton.go@fileNeeded | - | no | - | yes | 4/4 |
 | review/skeleton/skeleton.go@fileOf | github.com/treporting/tools/review/skeleton.fileOf | yes | 76f32b32 | yes | 7/8 |
 | review/skeleton/skeleton.go@levelOf | github.com/treporting/tools/review/skeleton.levelOf | yes | 6bdc313a | yes | 18/20 |
 
 ## rulesetcheck
 
 - Binary: rulesetcheck (ruleset/cmd/rulesetcheck)
-- Go go1.25.0, linux/amd64, commit 34ce1b3
+- Go go1.25.0, linux/amd64, commit 829eab6
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -467,7 +469,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## sbom
 
 - Binary: sbom (sbom/cmd/sbom)
-- Go go1.25.0, linux/amd64, commit 34ce1b3
+- Go go1.25.0, linux/amd64, commit 829eab6
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -529,7 +531,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## schemacheck
 
 - Binary: schemacheck (schema/cmd/schemacheck)
-- Go go1.25.0, linux/amd64, commit 34ce1b3
+- Go go1.25.0, linux/amd64, commit 829eab6
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -544,7 +546,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## testreport
 
 - Binary: testreport (testreport/cmd/testreport)
-- Go go1.25.0, linux/amd64, commit 34ce1b3
+- Go go1.25.0, linux/amd64, commit 829eab6
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -662,7 +664,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## uplinkcheck
 
 - Binary: uplinkcheck (uplink/cmd/uplinkcheck)
-- Go go1.25.0, linux/amd64, commit 34ce1b3
+- Go go1.25.0, linux/amd64, commit 829eab6
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -702,3 +704,4 @@ objectcode (TOOL_35) and not edited by hand.
 |---|---|---|---|---|
 | 1.1.1 | 2026-11-20 | - | #37 | objectcode 2b5bcb5 |
 | 2.1.1 | 2026-11-24 | T048.0 | #65 | objectcode 34ce1b3 |
+| 3.1.1 | 2026-11-30 | T049.0 | #78 | objectcode 829eab6 |

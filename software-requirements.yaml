@@ -1284,39 +1284,42 @@ requirements:
   object_version: '1.1.1'
   component: review
   object_text: where an id given stands in more than one file, take the file given with -file and write it
-    as the field file of each result; without -file, write nothing and report the files that hold it
+    once, as the field file of the head; without -file, write nothing and report the files that hold it
   source_ids: [TOOL_4@3.2.4]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: SR_124
   object_version: '1.1.1'
   component: review
-  object_text: take a result as naming an object only where its field file is the file of the object, or,
-    without the field, where the id stands in one file alone
+  object_text: take a result as naming an object only where its file - the field file of the head of its
+    review, or its own where it names one - is the file of the object, or, without a file, where the id
+    stands in one file alone
   source_ids: [TOOL_32@2.1.5]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: SR_125
   object_version: '1.1.1'
   component: review
-  object_text: take the author of an object from the file a result names, where it names one
+  object_text: take the author of an object from the file of a result - the field file of the head of
+    its review, or its own where it names one - where there is one
   source_ids: [TOOL_3@3.3.6]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: SR_126
   object_version: '1.1.1'
   component: review
-  object_text: report a result whose field file holds none of its targets
+  object_text: report a result whose file - the field file of the head of its review, or its own where
+    it names one - holds none of its targets
   source_ids: [TOOL_3@3.3.6]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: SR_127
   object_version: '2.1.1'

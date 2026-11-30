@@ -8,8 +8,8 @@ documents:
   type: explanation
   level: r5
   object_version: '49.1.1'
-  object_hash: '3ef69b9'
-  status: draft
+  object_hash: '4110191'
+  status: approved
   verification_method: [review]
 - name: sbom/sbom.md
   type: document

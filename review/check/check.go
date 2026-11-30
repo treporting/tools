@@ -25,6 +25,7 @@ type Review struct {
 	CompletedAt      string   `yaml:"completed_at"`
 	Criteria         string   `yaml:"criteria"`
 	CriteriaRevision string   `yaml:"criteria_revision"`
+	File             string   `yaml:"file"`
 	Results          []Result `yaml:"results"`
 }
 
@@ -186,26 +187,38 @@ func checkResult(r Review, result Result, criteria []string, git Git, index *rev
 	if !git.CommitExists(result.Revision) {
 		return append(messages, "the revision "+result.Revision+" is no commit")
 	}
-	if message := checkFile(result, index); message != "" {
+	if message := checkFile(result, r.fileOf(result), index); message != "" {
 		return append(messages, message)
 	}
 	return append(messages, checkAuthors(r, result, git, index)...)
 }
 
-// checkFile answers the rule the field file of a result breaks: it holds none of its targets.
+// fileOf answers the file of a result: the field file of the head of the review, or its own where
+// a result written before names it there.
 //
-// @implements SR_126@1.1.1
-func checkFile(result Result, index *review.Index) string {
+// @implements SR_125@2.1.1, SR_126@2.1.1
+func (r Review) fileOf(result Result) string {
 
-	if result.File == "" {
+	if result.File != "" {
+		return result.File
+	}
+	return r.File
+}
+
+// checkFile answers the rule the file of a result breaks: it holds none of its targets.
+//
+// @implements SR_126@2.1.1
+func checkFile(result Result, file string, index *review.Index) string {
+
+	if file == "" {
 		return ""
 	}
 	for _, target := range result.TargetIDs {
-		if slices.Contains(index.FilesOf(target), result.File) {
+		if slices.Contains(index.FilesOf(target), file) {
 			return ""
 		}
 	}
-	return "the file " + result.File + " holds none of its targets"
+	return "the file " + file + " holds none of its targets"
 }
 
 // checkCriteria answers the rules the criteria of one result break, and whether every criterion
@@ -280,7 +293,7 @@ func checkVerdict(verdict string, allPassed bool) []string {
 func checkAuthors(r Review, result Result, git Git, index *review.Index) []string {
 	var messages []string
 	for _, target := range result.TargetIDs {
-		authors, err := authorsOf(git, index, result.Revision, target, result.File)
+		authors, err := authorsOf(git, index, result.Revision, target, r.fileOf(result))
 		if err != nil {
 			messages = append(messages, err.Error())
 			continue
@@ -299,9 +312,9 @@ func checkAuthors(r Review, result Result, git Git, index *review.Index) []strin
 // co-authors of the last commit, not a merge, that changed it, whatever names stand there. A merge
 // joins what others wrote; the one who merged approves, and is no author.
 //
-// The object is the one in the file the result names, where it names one.
+// The object is the one in the file of the result, where it has one.
 //
-// @implements SR_5@2.1.1, SR_8@1.1.1, SR_125@1.1.1
+// @implements SR_5@2.1.1, SR_8@1.1.1, SR_125@2.1.1
 func authorsOf(git Git, index *review.Index, revision, target, given string) ([]string, error) {
 
 	file, key := index.FileOf(target)

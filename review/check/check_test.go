@@ -435,17 +435,33 @@ func resultOf(file string) string {
 `
 }
 
-// @implements TC_195@1.1.1
-func TestTheAuthorIsTakenFromTheFileTheResultNames(t *testing.T) {
-	if got := check(t, resultOf("b/requirements.yaml"), twoFiles()); len(got) != 0 {
-		t.Errorf("want no finding for b, got %q", got)
-	}
-	expect(t, check(t, resultOf("a/requirements.yaml"), twoFiles()), "the reviewer Mathias Fischer is an author of TOOL_3")
+// inHead is a passed result of TOOL_3 whose review names file in its head.
+func inHead(t *testing.T, file string, git fakeGit) []string {
+	t.Helper()
+	return checkRecord(t, "status: open\nfile: "+file+"\n", `- object_key: RR_1
+  target_ids: [TOOL_3]
+  revision: 'c1'
+  criteria: {RC_1: passed, RC_2: passed}
+  verdict: passed
+`, git)
 }
 
-// @implements TC_196@1.1.1
+// @implements TC_195@2.1.1
+func TestTheAuthorIsTakenFromTheFileOfTheResult(t *testing.T) {
+	if got := check(t, resultOf("b/requirements.yaml"), twoFiles()); len(got) != 0 {
+		t.Errorf("in the result: want no finding for b, got %q", got)
+	}
+	expect(t, check(t, resultOf("a/requirements.yaml"), twoFiles()), "the reviewer Mathias Fischer is an author of TOOL_3")
+	if got := inHead(t, "b/requirements.yaml", twoFiles()); len(got) != 0 {
+		t.Errorf("in the head: want no finding for b, got %q", got)
+	}
+	expect(t, inHead(t, "a/requirements.yaml", twoFiles()), "the reviewer Mathias Fischer is an author of TOOL_3")
+}
+
+// @implements TC_196@2.1.1
 func TestAFileThatHoldsNoneOfTheTargets(t *testing.T) {
 	git := twoFiles()
 	git.files["c1"]["c/requirements.yaml"] = "type: requirements\nlevel: tool\nrequirements:\n- object_key: TOOL_4\n  object_text: another\n"
 	expect(t, check(t, resultOf("c/requirements.yaml"), git), "the file c/requirements.yaml holds none of its targets")
+	expect(t, inHead(t, "c/requirements.yaml", git), "the file c/requirements.yaml holds none of its targets")
 }

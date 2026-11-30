@@ -204,7 +204,7 @@ type reviews struct {
 // of answers the last result that names an object: one that names its file, or one that names
 // none where the id stands in one file alone - the later of the two.
 //
-// @implements SR_124@1.1.1
+// @implements SR_124@2.1.1
 func (r reviews) of(o object, index *review.Index) *result {
 
 	last := r.byFile[[2]string{o.file, o.key}]
@@ -226,9 +226,10 @@ func keep[K comparable](m map[K]*result, key K, res *result) {
 }
 
 // lastReviews answers, for every target, the review result that names it with the latest
-// created_at of its file.
+// created_at of its file. The file of a result is the one of the head of its review, or its own
+// where a result written before names it there.
 //
-// @implements SR_76@1.1.1, SR_124@1.1.1
+// @implements SR_76@1.1.1, SR_124@2.1.1
 func lastReviews(root string) (reviews, error) {
 
 	last := reviews{byID: map[string]*result{}, byFile: map[[2]string]*result{}}
@@ -244,6 +245,7 @@ func lastReviews(root string) (reviews, error) {
 		var r struct {
 			Status    string `yaml:"status"`
 			CreatedAt string `yaml:"created_at"`
+			File      string `yaml:"file"`
 			Results   []struct {
 				TargetIDs []string `yaml:"target_ids"`
 				File      string   `yaml:"file"`
@@ -262,8 +264,12 @@ func lastReviews(root string) (reviews, error) {
 		for _, res := range r.Results {
 			for _, target := range res.TargetIDs {
 				one := &result{path: rel, at: at, revision: res.Revision, verdict: res.Verdict, status: r.Status}
-				if res.File != "" {
-					keep(last.byFile, [2]string{res.File, target}, one)
+				file := res.File
+				if file == "" {
+					file = r.File
+				}
+				if file != "" {
+					keep(last.byFile, [2]string{file, target}, one)
 				} else {
 					keep(last.byID, target, one)
 				}

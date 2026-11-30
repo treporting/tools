@@ -96,13 +96,13 @@ func Make(root string, req Request, git Git, index *review.Index) (string, error
 	fmt.Fprintf(&b, "created_at: '%s'\n", req.Now.Format("2006-01-02T15:04:05-07:00"))
 	fmt.Fprintf(&b, "criteria: %s\n", criteriaFile)
 	fmt.Fprintf(&b, "criteria_revision: '%s'\n", criteriaRevision)
+	if fileNeeded(index, req.Targets) {
+		fmt.Fprintf(&b, "file: %s\n", req.File)
+	}
 	fmt.Fprintf(&b, "results:\n")
 	for i, target := range req.Targets {
 		fmt.Fprintf(&b, "- object_key: RR_%d\n", i+1)
 		fmt.Fprintf(&b, "  target_ids: [%s]\n", target)
-		if len(index.FilesOf(target)) > 1 {
-			fmt.Fprintf(&b, "  file: %s\n", req.File)
-		}
 		fmt.Fprintf(&b, "  revision: '%s'\n", head)
 		fmt.Fprintf(&b, "  criteria:\n")
 		for _, key := range keys {
@@ -160,7 +160,7 @@ func levelOf(git Git, index *review.Index, targets []string, given string) (stri
 // fileOf answers the file of a target and the key to find it there: the one file that holds it,
 // or, where it stands in more than one, the file given, which must be one of them.
 //
-// @implements SR_123@1.1.1
+// @implements SR_123@2.1.1
 func fileOf(index *review.Index, target, given string) (file, key string, err error) {
 
 	files := index.FilesOf(target)
@@ -214,4 +214,18 @@ func criteriaOf(git Git, level string) (file, revision, criteriaLevel string, ke
 		keys = append(keys, k.ObjectKey)
 	}
 	return file, revision, c.Level, keys, nil
+}
+
+// fileNeeded answers whether the review names the file of its targets in its head: where an id
+// given stands in more than one file.
+//
+// @implements SR_123@2.1.1
+func fileNeeded(index *review.Index, targets []string) bool {
+
+	for _, target := range targets {
+		if len(index.FilesOf(target)) > 1 {
+			return true
+		}
+	}
+	return false
 }

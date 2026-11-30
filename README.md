@@ -182,10 +182,12 @@ revision of each, and every criterion and the verdict as `todo`. It writes nothi
 not found, or where the targets belong to more than one level.
 
 Where an id stands in more than one file of the repo - SR_1 of two subsystems in one code repo -
-`-file` names the file of the ids, and each result names it in its field `file` (SR_123). Without
-`-file` it writes nothing and names the files. approvalcheck counts a result only for the object in
-the file it names, or, without one, where the id stands in one file alone (SR_124); reviewcheck
-takes the author from that file and reports a file that holds none of the targets (SR_125, SR_126).
+`-file` names the file of the ids, and the review names it once, in the field `file` of its head
+(SR_123). Without `-file` it writes nothing and names the files. The file of a result is the one of
+its head, or its own where a result written before names it there. approvalcheck counts a result
+only for the object in that file, or, without one, where the id stands in one file alone (SR_124);
+reviewcheck takes the author from that file and reports a file that holds none of the targets
+(SR_125, SR_126).
 
 ```bash
 go run ./review/cmd/reviewskeleton -root ../trace -reviewer "Mathias Fischer" -scope viewer-sr -file viewer/requirements/software-requirements.yaml SR_1 SR_2
@@ -832,3 +834,4 @@ run of the job `test`, kept as artifacts of the run.
 | 46.1.1 | 2026-11-21 | reviewskeleton: -file, where an id is not unique in the repo | #49 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 47.1.1 | 2026-11-23 | uplinkcheck: component and interface; linkcheck: no entry of `allocated` | #57 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 48.1.1 | 2026-11-25 | baseline; linkcheck: -fail | #71 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 49.1.1 | 2026-11-30 | reviewskeleton, approvalcheck, reviewcheck: the file once in the head of a review result | #74 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

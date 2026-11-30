@@ -373,20 +373,28 @@ func withFile(file string) string {
 		file + "\n  revision: 'REV'\n  verdict: passed\n"
 }
 
-// @implements TC_193@1.1.1
-func TestAResultCountsForTheFileItNames(t *testing.T) {
+// withFileInHead is a passed result of TOOL_1 whose review names the file of its target in its head.
+func withFileInHead(file string) string {
+	return "created_at: '2026-11-02T10:00:00+01:00'\nfile: " + file +
+		"\nresults:\n- object_key: RR_1\n  target_ids: [TOOL_1]\n  revision: 'REV'\n  verdict: passed\n"
+}
 
-	root := twoFiles(t, []string{"a/requirements.yaml", "b/requirements.yaml"}, withFile("b/requirements.yaml"))
-	got := messages(t, root, "")
-	if !strings.Contains(got, "a/requirements.yaml: TOOL_1: approved, and no review result names it") {
-		t.Errorf("want TOOL_1 of a without review, got\n%s", got)
-	}
-	if strings.Contains(got, "b/requirements.yaml: TOOL_1") {
-		t.Errorf("want TOOL_1 of b reviewed, got\n%s", got)
+// @implements TC_193@2.1.1
+func TestAResultCountsForItsFile(t *testing.T) {
+
+	for name, res := range map[string]string{"in the result": withFile("b/requirements.yaml"), "in the head": withFileInHead("b/requirements.yaml")} {
+		root := twoFiles(t, []string{"a/requirements.yaml", "b/requirements.yaml"}, res)
+		got := messages(t, root, "")
+		if !strings.Contains(got, "a/requirements.yaml: TOOL_1: approved, and no review result names it") {
+			t.Errorf("%s: want TOOL_1 of a without review, got\n%s", name, got)
+		}
+		if strings.Contains(got, "b/requirements.yaml: TOOL_1") {
+			t.Errorf("%s: want TOOL_1 of b reviewed, got\n%s", name, got)
+		}
 	}
 }
 
-// @implements TC_194@1.1.1
+// @implements TC_194@2.1.1
 func TestAResultWithoutAFileCountsWhereTheIdIsUnique(t *testing.T) {
 
 	plain := reviewResult("2026-11-02T10:00:00+01:00", "TOOL_1", "REV", "passed")

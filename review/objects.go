@@ -163,7 +163,7 @@ func commonFolders(a, b string) int {
 // own file. An id is unique only together with its file, as the software requirements of two
 // subsystems in one repo both hold SR_1 (formats.md, Ids).
 //
-// @implements SR_123@1.1.1, SR_124@1.1.1
+// @implements SR_123@2.1.1, SR_124@2.1.1
 func (ix *Index) FilesOf(target string) []string {
 
 	if strings.HasSuffix(target, ".md") {

@@ -200,16 +200,19 @@ func makeIn(t *testing.T, git fakeGit, file string, targets ...string) (string, 
 	return path, string(data), nil
 }
 
-// @implements TC_191@1.1.1
-func TestTheFileGivenIsTheFileOfTheResult(t *testing.T) {
+// @implements TC_191@2.1.1
+func TestTheFileGivenIsTheFileOfTheHead(t *testing.T) {
 	_, content, err := makeIn(t, twoSubsystems(), "b/requirements.yaml", "SR_1")
 	if err != nil {
 		t.Fatal(err)
 	}
-	contains(t, content, "  target_ids: [SR_1]\n  file: b/requirements.yaml\n")
+	contains(t, content, "\nfile: b/requirements.yaml\nresults:\n")
+	if strings.Contains(content, "  file:") {
+		t.Errorf("want no result with a field file:\n%s", content)
+	}
 }
 
-// @implements TC_192@1.1.1
+// @implements TC_192@1.2.1
 func TestNothingWhereAnIdStandsInTwoFilesAndNoFileIsGiven(t *testing.T) {
 	_, _, err := makeIn(t, twoSubsystems(), "", "SR_1")
 	if err == nil || !strings.Contains(err.Error(), "a/requirements.yaml, b/requirements.yaml") {

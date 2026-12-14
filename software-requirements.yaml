@@ -1381,3 +1381,13 @@ requirements:
   safety: ''
   status: approved
   verification_method: [demonstration]
+- object_key: SR_133
+  object_version: '1.1.1'
+  component: ci
+  object_text: in build.yml, leave the job test out where the caller passes the input `test` as false;
+    baseline.yml never does
+  source_ids: [TOOL_25@1.1.2]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [demonstration]

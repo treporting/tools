@@ -544,6 +544,11 @@ coverage. The script runs by hand too, with go, golangci-lint v2, deadcode and n
 structural debt, and `eslint.config.js`. They lie there, not in the root, because a YAML file outside
 `.github` is our data and names a schema.
 
+Where a caller passes the input `test` as false, the job `test` is left out and reported as
+skipped, which a required check `build / test` takes as passed (SR_133). A caller does so where the
+tests have nothing to say, e.g. trace for a pull request that changes only specification;
+`baseline.yml` never does.
+
 Where the input `object-code` is true, as `baseline.yml` sets it, `build` keeps its outputs, `test`
 the coverage of its run, and a job `object-code` writes from both the sections of the object code
 report (section objectcode).
@@ -835,3 +840,4 @@ run of the job `test`, kept as artifacts of the run.
 | 47.1.1 | 2026-11-23 | uplinkcheck: component and interface; linkcheck: no entry of `allocated` | #57 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 48.1.1 | 2026-11-25 | baseline; linkcheck: -fail | #71 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 49.1.1 | 2026-11-30 | reviewskeleton, approvalcheck, reviewcheck: the file once in the head of a review result | #74 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 50.1.1 | 2026-12-14 | build steps: the input test | #81 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

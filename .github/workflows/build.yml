@@ -7,7 +7,8 @@
 #	      images: |
 #	        storages=Dockerfile
 #
-# build, lint and test fail where a step fails; report reports test coverage and structural debt
+# build, lint and test fail where a step fails; test runs unless the caller passes the input test as
+# false, which baseline.yml never does. report reports test coverage and structural debt
 # and fails on nothing, and runs only where the input report is true, as baseline.yml sets it.
 # Where the input object-code is true, build keeps its outputs and test the coverage of its run, and
 # object-code writes from both the section of each output of the object code report (TOOL_35), as
@@ -17,7 +18,7 @@
 # of the baseline of tools (SR_112). See README.md of tools, section build steps.
 #
 # @implements SR_51@1.1.1, SR_52@1.1.1, SR_53@2.1.1, SR_54@2.1.1, SR_55@1.1.1, SR_56@1.1.1, SR_57@2.1.2, SR_58@2.1.2, SR_67@1.1.1
-# @implements SR_112@1.1.1, SR_120@1.1.1
+# @implements SR_112@1.1.1, SR_120@1.1.1, SR_133@1.1.1
 name: build
 
 on:
@@ -31,6 +32,10 @@ on:
         description: the images of the subsystem, one name=Dockerfile per line, from the root of the repo
         type: string
         default: ''
+      test:
+        description: run the job test; a caller passes false where the tests have nothing to say, e.g. a pull request of specification alone; baseline.yml never does
+        type: boolean
+        default: true
       report:
         description: run the job report; baseline.yml sets it, a pull request does not
         type: boolean
@@ -153,7 +158,10 @@ jobs:
       - name: lint
         run: '"$STEPS/.github/build/steps.sh" lint'
 
+  #	left out where the caller passes test as false: a job left out by its condition is skipped,
+  #	which a required check build / test takes as passed
   test:
+    if: inputs.test
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

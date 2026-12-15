@@ -1391,3 +1391,16 @@ requirements:
   safety: ''
   status: approved
   verification_method: [demonstration]
+- object_key: SR_134
+  object_version: '1.1.1'
+  component: ci
+  object_text: in build.yml, where the caller passes a commit as the input `base`, test only the Go
+    packages whose folder holds a file changed since that commit - for a file in a folder without Go,
+    those of the nearest folder above with Go - with the packages that import them, a whole module
+    where its go.mod or go.sum changed, and a JavaScript package only where a file of it changed;
+    baseline.yml never passes one
+  source_ids: [TOOL_25@1.1.2]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]

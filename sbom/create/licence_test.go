@@ -1,6 +1,10 @@
 package create
 
-import "testing"
+import (
+	"os"
+	"path/filepath"
+	"testing"
+)
 
 const (
 	mitText    = "Permission is hereby granted, free of charge, to any person obtaining a copy"
@@ -59,5 +63,26 @@ func TestGivenLicenceInTheFormOfSPDX(t *testing.T) {
 		if got := Given(given); got != want {
 			t.Errorf("Given(%q) = %q, want %q", given, got, want)
 		}
+	}
+}
+
+// @implements TC_220@1.1.1
+func TestALicenceFileNamedLicenseIsRead(t *testing.T) {
+	if got := licenceFile([]string{"go.mod", "License", "now.go"}); got != "License" {
+		t.Errorf("licenceFile = %q, want License", got)
+	}
+	if got := licenceFile([]string{"COPYING", "license.md"}); got != "license.md" {
+		t.Errorf("licenceFile = %q, want license.md, before COPYING in the order of licenceFiles", got)
+	}
+	if got := licenceFile([]string{"go.mod", "README.md"}); got != "" {
+		t.Errorf("licenceFile = %q, want none", got)
+	}
+
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "License"), []byte(mitText), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if got := Licence(LicenceIn(dir)); got != "MIT" {
+		t.Errorf("Licence(LicenceIn) = %q, want MIT", got)
 	}
 }

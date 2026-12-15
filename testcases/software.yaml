@@ -1738,3 +1738,11 @@ testcases:
   target_ids: [SR_134@1.1.1]
   status: approved
   verification_method: [review]
+- object_key: TC_220
+  object_version: '1.1.1'
+  object_text: 'a Go module whose licence file is named License, in another case than LICENSE: sbom
+    lists the licence of that file, on a file system that tells the cases apart'
+  design_technique: equivalence partitioning
+  target_ids: [SR_36@2.1.1]
+  status: draft
+  verification_method: [review]

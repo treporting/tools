@@ -6,14 +6,14 @@ objectcode (TOOL_35) and not edited by hand.
 
 ## Build
 
-- Label: T049.0
-- Commit: 829eab6
-- Date: 2026-11-30
+- Label: T051.0
+- Commit: 3a3ae3a
+- Date: 2026-12-15
 
 ## annotationcheck
 
 - Binary: annotationcheck (annotation/cmd/annotationcheck)
-- Go go1.25.0, linux/amd64, commit 829eab6
+- Go go1.25.0, linux/amd64, commit 3a3ae3a
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## licencecheck
 
 - Binary: licencecheck (licence/cmd/licencecheck)
-- Go go1.25.0, linux/amd64, commit 829eab6
+- Go go1.25.0, linux/amd64, commit 3a3ae3a
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -76,7 +76,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## linkcheck
 
 - Binary: linkcheck (link/cmd/linkcheck)
-- Go go1.25.0, linux/amd64, commit 829eab6
+- Go go1.25.0, linux/amd64, commit 3a3ae3a
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -132,7 +132,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## objectcode
 
 - Binary: objectcode (objectcode/cmd/objectcode)
-- Go go1.25.0, linux/amd64, commit 829eab6
+- Go go1.25.0, linux/amd64, commit 3a3ae3a
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -293,7 +293,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## pdf
 
 - Binary: pdf (pdf/cmd/pdf)
-- Go go1.25.0, linux/amd64, commit 829eab6
+- Go go1.25.0, linux/amd64, commit 3a3ae3a
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -325,7 +325,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## approvalcheck
 
 - Binary: approvalcheck (review/cmd/approvalcheck)
-- Go go1.25.0, linux/amd64, commit 829eab6
+- Go go1.25.0, linux/amd64, commit 3a3ae3a
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -377,7 +377,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## reviewcheck
 
 - Binary: reviewcheck (review/cmd/reviewcheck)
-- Go go1.25.0, linux/amd64, commit 829eab6
+- Go go1.25.0, linux/amd64, commit 3a3ae3a
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -421,7 +421,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## reviewskeleton
 
 - Binary: reviewskeleton (review/cmd/reviewskeleton)
-- Go go1.25.0, linux/amd64, commit 829eab6
+- Go go1.25.0, linux/amd64, commit 3a3ae3a
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -454,7 +454,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## rulesetcheck
 
 - Binary: rulesetcheck (ruleset/cmd/rulesetcheck)
-- Go go1.25.0, linux/amd64, commit 829eab6
+- Go go1.25.0, linux/amd64, commit 3a3ae3a
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -469,7 +469,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## sbom
 
 - Binary: sbom (sbom/cmd/sbom)
-- Go go1.25.0, linux/amd64, commit 829eab6
+- Go go1.25.0, linux/amd64, commit 3a3ae3a
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -531,13 +531,13 @@ objectcode (TOOL_35) and not edited by hand.
 ## schemacheck
 
 - Binary: schemacheck (schema/cmd/schemacheck)
-- Go go1.25.0, linux/amd64, commit 829eab6
+- Go go1.25.0, linux/amd64, commit 3a3ae3a
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
 | schema/check/check.go@Check | - | no | - | yes | 1/1 |
 | schema/check/check.go@CheckWithAbove | github.com/treporting/tools/schema/check.CheckWithAbove | yes | 1bb7c2cf | yes | 33/40 |
-| schema/check/check.go@Files | github.com/treporting/tools/schema/check.Files | yes | 7f820906 | yes | 9/10 |
+| schema/check/check.go@Files | github.com/treporting/tools/schema/check.Files | yes | 4b29bba6 | yes | 12/13 |
 | schema/check/check.go@Finding.String | github.com/treporting/tools/schema/check.Finding.String | yes | e13a56d2 | yes | 3/3 |
 | schema/check/check.go@compile | github.com/treporting/tools/schema/check.compile | yes | 785c3424 | yes | 12/15 |
 | schema/cmd/schemacheck/main.go@fail | main.fail | yes | 0491b040 | no | 0/2 |
@@ -546,7 +546,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## testreport
 
 - Binary: testreport (testreport/cmd/testreport)
-- Go go1.25.0, linux/amd64, commit 829eab6
+- Go go1.25.0, linux/amd64, commit 3a3ae3a
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -661,10 +661,31 @@ objectcode (TOOL_35) and not edited by hand.
 | testreport/write/report.go@verdicts | github.com/treporting/tools/testreport/write.verdicts | yes | 2566795a | yes | 6/6 |
 | testreport/write/report.go@worse | - | no | - | yes | 3/4 |
 
+## testscope
+
+- Binary: testscope (testscope/cmd/testscope)
+- Go go1.25.0, linux/amd64, commit 3a3ae3a
+
+| Function | Symbol | In binary | Hash | Called by tests | Statements |
+|---|---|---|---|---|---|
+| testscope/cmd/testscope/main.go@main | main.main | yes | 689ad48d | no | 0/14 |
+| testscope/scope/scope.go@Find | github.com/treporting/tools/testscope/scope.Find | yes | bbd739f5 | yes | 21/25 |
+| testscope/scope/scope.go@changedFiles | github.com/treporting/tools/testscope/scope.changedFiles | yes | 34394090 | yes | 3/4 |
+| testscope/scope/scope.go@dependsOn | - | no | - | yes | 4/4 |
+| testscope/scope/scope.go@dotted | - | no | - | yes | 2/3 |
+| testscope/scope/scope.go@hasGo | github.com/treporting/tools/testscope/scope.hasGo | yes | 2dac9184 | yes | 6/7 |
+| testscope/scope/scope.go@importers | github.com/treporting/tools/testscope/scope.importers | yes | ce441413 | yes | 26/30 |
+| testscope/scope/scope.go@innermost | github.com/treporting/tools/testscope/scope.innermost | yes | d90bb978 | yes | 7/8 |
+| testscope/scope/scope.go@layout | github.com/treporting/tools/testscope/scope.layout | yes | b02942a4 | yes | 17/18 |
+| testscope/scope/scope.go@lines | github.com/treporting/tools/testscope/scope.lines | yes | 7a0b9025 | yes | 6/6 |
+| testscope/scope/scope.go@list | github.com/treporting/tools/testscope/scope.list | yes | 745d75b7 | yes | 20/21 |
+| testscope/scope/scope.go@touched | github.com/treporting/tools/testscope/scope.touched | yes | 99c13ccf | yes | 15/16 |
+| testscope/scope/scope.go@within | - | no | - | yes | 1/1 |
+
 ## uplinkcheck
 
 - Binary: uplinkcheck (uplink/cmd/uplinkcheck)
-- Go go1.25.0, linux/amd64, commit 829eab6
+- Go go1.25.0, linux/amd64, commit 3a3ae3a
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -705,3 +726,4 @@ objectcode (TOOL_35) and not edited by hand.
 | 1.1.1 | 2026-11-20 | - | #37 | objectcode 2b5bcb5 |
 | 2.1.1 | 2026-11-24 | T048.0 | #65 | objectcode 34ce1b3 |
 | 3.1.1 | 2026-11-30 | T049.0 | #78 | objectcode 829eab6 |
+| 4.1.1 | 2026-12-15 | T051.0 | #87 | objectcode 3a3ae3a |

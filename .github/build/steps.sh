@@ -11,7 +11,8 @@
 # exit otherwise only where the measuring itself did not happen. sbom builds each image named from
 # its Dockerfile, and exits with 1 where sbom.md does not list the packages delivered. Where JUNIT
 # names a directory, test writes the junit.xml of each run there, for the test reports of
-# baseline.sh.
+# baseline.sh. Where BASE names a commit, test tests only the packages the files changed since it
+# touch, as testscope finds them; baseline.sh never sets it.
 #
 # For the object code report (TOOL_35): where OUTPUTS names a directory, build also builds each main
 # package of each module into it, copies each bundle of each package there - each file with .js
@@ -141,11 +142,22 @@ junit() {
 	run "$m" gotestsum --junitfile "$JUNIT/$name" -- "$@"
 }
 
-#	@implements SR_55@1.1.1, SR_56@1.1.1, SR_120@1.1.1
+#	@implements SR_55@1.1.1, SR_56@1.1.1, SR_120@1.1.1, SR_134@1.1.1
 test() {
-	local unit integration
+	local unit integration scope="" pkgs
 	[ -z "${COVERAGE:-}" ] || mkdir -p "$COVERAGE"
+	#	where BASE names a commit, only what the files changed since it touch, as testscope prints it
+	if [ -n "${BASE:-}" ]; then
+		scope="$("$(tool testscope/cmd/testscope)" -base "$BASE")" || exit 2
+		echo "== tested for the changes since $BASE:"
+		echo "${scope:-nothing}"
+	fi
 	for m in $(modules); do
+		pkgs=(./...)
+		if [ -n "${BASE:-}" ]; then
+			read -r -a pkgs <<<"$(echo "$scope" | awk -v m="$m" '$1 == "go" && $2 == m { $1 = ""; $2 = ""; print }')"
+			[ "${#pkgs[@]}" -gt 0 ] || continue
+		fi
 		unit=()
 		integration=()
 		if [ -n "${COVERAGE:-}" ]; then
@@ -153,14 +165,17 @@ test() {
 			integration=(-coverpkg=./... "-coverprofile=$COVERAGE/$(slug "$m")-integration.out")
 		fi
 		if [ -n "${JUNIT:-}" ]; then
-			junit "$m" unit -race -timeout 30m ${unit[@]+"${unit[@]}"} ./...
-			junit "$m" integration -race -timeout 30m -tags integration ${integration[@]+"${integration[@]}"} ./...
+			junit "$m" unit -race -timeout 30m ${unit[@]+"${unit[@]}"} "${pkgs[@]}"
+			junit "$m" integration -race -timeout 30m -tags integration ${integration[@]+"${integration[@]}"} "${pkgs[@]}"
 		else
-			run "$m" go test -race -timeout 30m ${unit[@]+"${unit[@]}"} ./...
-			run "$m" go test -race -timeout 30m -tags integration ${integration[@]+"${integration[@]}"} ./...
+			run "$m" go test -race -timeout 30m ${unit[@]+"${unit[@]}"} "${pkgs[@]}"
+			run "$m" go test -race -timeout 30m -tags integration ${integration[@]+"${integration[@]}"} "${pkgs[@]}"
 		fi
 	done
 	for p in $(packages); do
+		if [ -n "${BASE:-}" ] && ! grep -qx "npm $p" <<<"$scope"; then
+			continue
+		fi
 		run "$p" npm ci --no-audit --no-fund
 		if [ -n "${COVERAGE:-}" ]; then
 			run "$p" npm test -- --coverage --coverage.reporter=json "--coverage.reportsDirectory=$COVERAGE/$(slug "$p")"

@@ -7,8 +7,8 @@ documents:
 - name: README.md
   type: explanation
   level: r5
-  object_version: '51.1.1'
-  object_hash: 'ee06be1'
+  object_version: '52.1.1'
+  object_hash: '919cca3'
   status: approved
   verification_method: [review]
 - name: sbom/sbom.md

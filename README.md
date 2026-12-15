@@ -551,6 +551,20 @@ skipped, which a required check `build / test` takes as passed (SR_133). A calle
 tests have nothing to say, e.g. trace for a pull request that changes only specification;
 `baseline.yml` never does.
 
+Where a caller passes a commit as the input `base`, the job `test` tests only what the files
+changed since it touch (SR_134). These are the Go packages whose folder holds such a file, and the
+packages that import them, in their code or their tests. A file in a folder without Go counts for
+the nearest folder above with Go. A changed `go.mod` or `go.sum` tests its whole module. A
+JavaScript package is tested only where a file of it changed. So a configuration read by one test
+runs that test, not all of them. `testscope` (`testscope/cmd/testscope`) finds the packages, and
+`steps.sh test` runs them where `BASE` is set; the log of the job lists them first. A caller passes
+e.g. `github.event.pull_request.base.sha`. `baseline.yml` never does, so every baseline tests
+everything.
+
+```bash
+BASE=origin/main ../tools/.github/build/steps.sh test
+```
+
 Where the input `object-code` is true, as `baseline.yml` sets it, `build` keeps its outputs, `test`
 the coverage of its run, and a job `object-code` writes from both the sections of the object code
 report (section objectcode).
@@ -844,3 +858,4 @@ run of the job `test`, kept as artifacts of the run.
 | 49.1.1 | 2026-11-30 | reviewskeleton, approvalcheck, reviewcheck: the file once in the head of a review result | #74 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 50.1.1 | 2026-12-14 | build steps: the input test | #81 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 51.1.1 | 2026-12-15 | schemacheck: a compose file of docker is not checked | #84 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 52.1.1 | 2026-12-15 | build steps: the input base | #88 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

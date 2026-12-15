@@ -18,7 +18,7 @@
 # of the baseline of tools (SR_112). See README.md of tools, section build steps.
 #
 # @implements SR_51@1.1.1, SR_52@1.1.1, SR_53@2.1.1, SR_54@2.1.1, SR_55@1.1.1, SR_56@1.1.1, SR_57@2.1.2, SR_58@2.1.2, SR_67@1.1.1
-# @implements SR_112@1.1.1, SR_120@1.1.1, SR_133@1.1.1
+# @implements SR_112@1.1.1, SR_120@1.1.1, SR_133@1.1.1, SR_134@1.1.1
 name: build
 
 on:
@@ -36,6 +36,10 @@ on:
         description: run the job test; a caller passes false where the tests have nothing to say, e.g. a pull request of specification alone; baseline.yml never does
         type: boolean
         default: true
+      base:
+        description: a commit; the job test then tests only the packages the files changed since it touch, e.g. github.event.pull_request.base.sha; empty, everything; baseline.yml never passes one
+        type: string
+        default: ''
       report:
         description: run the job report; baseline.yml sets it, a pull request does not
         type: boolean
@@ -165,9 +169,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      #	with base, the history down to it, which git diff compares with
       - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
+          fetch-depth: ${{ inputs.base != '' && '0' || '1' }}
       - uses: actions/checkout@v7
         if: github.repository != 'treporting/tools' || inputs.ref != ''
         with:
@@ -201,6 +207,7 @@ jobs:
           JUNIT: ${{ inputs.report && format('{0}/junit', runner.temp) || '' }}
           COVERAGE: ${{ inputs.object-code && format('{0}/coverage', runner.temp) || '' }}
           ABOVE: ${{ inputs.above != '' && format('{0}/.above', github.workspace) || '' }}
+          BASE: ${{ inputs.base }}
         run: '"$STEPS/.github/build/steps.sh" test'
       #	also where a test failed: the coverage of the tests that ran
       - uses: actions/upload-artifact@v7

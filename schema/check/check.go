@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"os"
 	"os/exec"
+	"path"
 	"path/filepath"
 	"strings"
 
@@ -33,6 +34,10 @@ func (f Finding) String() string {
 // notOurs are the folders whose YAML files have a form another owns, and are not our data.
 var notOurs = []string{".github/"}
 
+// notOursNamed are the names of the YAML files whose form another owns in any folder: the compose
+// files of docker, which refuse a field schema.
+var notOursNamed = []string{"docker-compose.yml", "docker-compose.*.yml"}
+
 // Files answers the YAML files of our own data under version control below root, relative to it.
 //
 // @implements SR_18@1.1.1
@@ -46,6 +51,11 @@ next:
 	for _, f := range strings.Fields(string(out)) {
 		for _, folder := range notOurs {
 			if strings.HasPrefix(f, folder) {
+				continue next
+			}
+		}
+		for _, name := range notOursNamed {
+			if matched, _ := path.Match(name, path.Base(f)); matched {
 				continue next
 			}
 		}

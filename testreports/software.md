@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: T049.0
-- Commit: 829eab6
-- Date: 2026-11-30
+- Label: T051.0
+- Commit: 3a3ae3a
+- Date: 2026-12-15
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000010056
+- Runner: GitHub Actions 1000014850
 - Go go1.25.0
 
 ## Original data
@@ -236,6 +236,12 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_33@2.2.1 | TC_211@1.1.1 | an @implements in the code of one subsystem names the SR_1 of its own subsystem at the version it has, and another subsystem holds SR_1 at another x: linkcheck reports no annotation | approved |
 | SR_28@1.1.1 | TC_212@1.1.1 | an approved requirement names SR_1, approved in its own subsystem and draft in another: uplinkcheck reports no uplink | approved |
 | SR_25@2.2.1 | TC_213@1.1.1 | an @implements in the code of one subsystem names SR_1, in the base commit approved in its own subsystem and draft in another: annotationcheck reports no id | approved |
+| SR_18@1.1.1 | TC_214@1.1.1 | a compose file of docker, docker-compose.yml and docker-compose.live.yml in a folder of the repo, that names no schema: schemacheck reports nothing of it | approved |
+| SR_134@1.1.1 | TC_215@1.1.1 | a repo with a Go module of the packages a, b that imports a, and c; a file of a changed since the commit passed as base: the job test tests a and b, and not c | approved |
+| SR_134@1.1.1 | TC_216@1.1.1 | the repo of TC_215, a file changed in a/testdata, a folder without Go: the job test tests a and b, and not c | approved |
+| SR_134@1.1.1 | TC_217@1.1.1 | the repo of TC_215, its go.mod changed: the job test tests a, b and c | approved |
+| SR_134@1.1.1 | TC_218@1.1.1 | the repo of TC_215 with a JavaScript package web beside the module, a file of a changed: the job test does not test web | approved |
+| SR_134@1.1.1 | TC_219@1.1.1 | the repo of TC_218, a file of web changed: the job test tests web and no Go package | approved |
 
 ## Test implementation
 
@@ -455,6 +461,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_38@1.2.1 | TC_106@1.1.1 | TestApkPackages | sbom/create/sources_test.go |
 | SR_36@2.1.1, SR_37@2.1.1 |  | TestDirsWithAsTheBuildStepsFindThem | sbom/create/sources_test.go |
 | SR_18@1.1.1 | TC_94@1.1.1 | TestTheFilesOfAHistoryOfGit | schema/check/check_integration_test.go |
+| SR_18@1.1.1 | TC_214@1.1.1 | TestTheComposeFilesOfDocker | schema/check/check_integration_test.go |
 | SR_18@1.1.1 | TC_91@1.1.1 | TestEachPlaceThatDoesNotMatch | schema/check/check_test.go |
 | SR_18@1.1.1 | TC_92@2.1.1 | TestEachPlaceThatDoesNotMatch | schema/check/check_test.go |
 | SR_18@1.1.1 | TC_93@1.1.1 | TestAFieldTheSchemaDoesNotKnow | schema/check/check_test.go |
@@ -483,6 +490,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_96@2.1.1 | TC_146@2.1.1 | TestRowWithoutLabel | testreport/write/write_test.go |
 | SR_97@1.2.1 | TC_147@1.2.1 | TestLabelWithoutTicketFails | testreport/write/write_test.go |
 | SR_98@2.1.1 | TC_148@2.1.1 | TestEntryAddedToDocuments | testreport/write/write_test.go |
+| SR_134@1.1.1 | TC_215@1.1.1 | TestAChangedPackageIsTestedWithItsImporters | testscope/scope/scope_integration_test.go |
+| SR_134@1.1.1 | TC_216@1.1.1 | TestAFileInAFolderWithoutGoCountsForTheFolderAbove | testscope/scope/scope_integration_test.go |
+| SR_134@1.1.1 | TC_217@1.1.1 | TestAChangedGoModTestsTheWholeModule | testscope/scope/scope_integration_test.go |
+| SR_134@1.1.1 | TC_218@1.1.1 | TestAJavaScriptPackageNotChangedIsNotTested | testscope/scope/scope_integration_test.go |
+| SR_134@1.1.1 | TC_219@1.1.1 | TestAChangedJavaScriptPackageIsTestedAlone | testscope/scope/scope_integration_test.go |
 | SR_28@1.1.1 | TC_88@1.1.1 | TestApprovedUplinksPass | uplink/check/check_test.go |
 | SR_28@1.1.1 | TC_89@1.1.1 | TestUplinkNotApprovedIsAFinding | uplink/check/check_test.go |
 | SR_28@1.1.1 | TC_90@1.1.1 | TestDraftIsNotChecked | uplink/check/check_test.go |
@@ -717,6 +729,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_38@1.2.1 | TC_106@1.1.1 | TestApkPackages | passed |
 | SR_36@2.1.1, SR_37@2.1.1 |  | TestDirsWithAsTheBuildStepsFindThem | passed |
 | SR_18@1.1.1 | TC_94@1.1.1 | TestTheFilesOfAHistoryOfGit | passed |
+| SR_18@1.1.1 | TC_214@1.1.1 | TestTheComposeFilesOfDocker | passed |
 | SR_18@1.1.1 | TC_91@1.1.1 | TestEachPlaceThatDoesNotMatch | passed |
 | SR_18@1.1.1 | TC_92@2.1.1 | TestEachPlaceThatDoesNotMatch | passed |
 | SR_18@1.1.1 | TC_93@1.1.1 | TestAFieldTheSchemaDoesNotKnow | passed |
@@ -745,6 +758,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_96@2.1.1 | TC_146@2.1.1 | TestRowWithoutLabel | passed |
 | SR_97@1.2.1 | TC_147@1.2.1 | TestLabelWithoutTicketFails | passed |
 | SR_98@2.1.1 | TC_148@2.1.1 | TestEntryAddedToDocuments | passed |
+| SR_134@1.1.1 | TC_215@1.1.1 | TestAChangedPackageIsTestedWithItsImporters | passed |
+| SR_134@1.1.1 | TC_216@1.1.1 | TestAFileInAFolderWithoutGoCountsForTheFolderAbove | passed |
+| SR_134@1.1.1 | TC_217@1.1.1 | TestAChangedGoModTestsTheWholeModule | passed |
+| SR_134@1.1.1 | TC_218@1.1.1 | TestAJavaScriptPackageNotChangedIsNotTested | passed |
+| SR_134@1.1.1 | TC_219@1.1.1 | TestAChangedJavaScriptPackageIsTestedAlone | passed |
 | SR_28@1.1.1 | TC_88@1.1.1 | TestApprovedUplinksPass | passed |
 | SR_28@1.1.1 | TC_89@1.1.1 | TestUplinkNotApprovedIsAFinding | passed |
 | SR_28@1.1.1 | TC_90@1.1.1 | TestDraftIsNotChecked | passed |
@@ -784,3 +802,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 4.1.1 | 2026-11-18 | T0471.0 | #32 | testreport 961bae7 |
 | 5.1.1 | 2026-11-24 | T048.0 | #65 | testreport 34ce1b3 |
 | 6.1.1 | 2026-11-30 | T049.0 | #78 | testreport 829eab6 |
+| 7.1.1 | 2026-12-15 | T051.0 | #87 | testreport 3a3ae3a |

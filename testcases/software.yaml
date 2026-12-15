@@ -1698,5 +1698,5 @@ testcases:
     of the repo, that names no schema: schemacheck reports nothing of it'
   design_technique: equivalence partitioning
   target_ids: [SR_18@1.1.1]
-  status: draft
+  status: approved
   verification_method: [review]

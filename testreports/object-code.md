@@ -6,14 +6,14 @@ objectcode (TOOL_35) and not edited by hand.
 
 ## Build
 
-- Label: T051.1
-- Commit: 62f96d3
+- Label: T051.2
+- Commit: ebd1959
 - Date: 2026-12-15
 
 ## annotationcheck
 
 - Binary: annotationcheck (annotation/cmd/annotationcheck)
-- Go go1.25.0, linux/amd64, commit 62f96d3
+- Go go1.25.0, linux/amd64, commit ebd1959
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## licencecheck
 
 - Binary: licencecheck (licence/cmd/licencecheck)
-- Go go1.25.0, linux/amd64, commit 62f96d3
+- Go go1.25.0, linux/amd64, commit ebd1959
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -76,7 +76,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## linkcheck
 
 - Binary: linkcheck (link/cmd/linkcheck)
-- Go go1.25.0, linux/amd64, commit 62f96d3
+- Go go1.25.0, linux/amd64, commit ebd1959
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -132,7 +132,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## objectcode
 
 - Binary: objectcode (objectcode/cmd/objectcode)
-- Go go1.25.0, linux/amd64, commit 62f96d3
+- Go go1.25.0, linux/amd64, commit ebd1959
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -260,9 +260,10 @@ objectcode (TOOL_35) and not edited by hand.
 | sbom/create/sources.go@GoEnv | - | no | - | yes | 2/2 |
 | sbom/create/sources.go@GoList | - | no | - | yes | 5/7 |
 | sbom/create/sources.go@GoModules | - | no | - | yes | 9/9 |
-| sbom/create/sources.go@LicenceIn | - | no | - | yes | 3/4 |
+| sbom/create/sources.go@LicenceIn | - | no | - | yes | 11/14 |
 | sbom/create/sources.go@NpmPackages | - | no | - | yes | 14/14 |
 | sbom/create/sources.go@Stdlib | - | no | - | yes | 1/1 |
+| sbom/create/sources.go@licenceFile | - | no | - | yes | 5/5 |
 | sbom/create/sources.go@run | - | no | - | yes | 5/8 |
 | testreport/write/read.go@ReadJUnit | - | no | - | yes | 17/18 |
 | testreport/write/read.go@ReadLevel | - | no | - | no | 0/9 |
@@ -293,7 +294,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## pdf
 
 - Binary: pdf (pdf/cmd/pdf)
-- Go go1.25.0, linux/amd64, commit 62f96d3
+- Go go1.25.0, linux/amd64, commit ebd1959
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -325,7 +326,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## approvalcheck
 
 - Binary: approvalcheck (review/cmd/approvalcheck)
-- Go go1.25.0, linux/amd64, commit 62f96d3
+- Go go1.25.0, linux/amd64, commit ebd1959
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -377,7 +378,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## reviewcheck
 
 - Binary: reviewcheck (review/cmd/reviewcheck)
-- Go go1.25.0, linux/amd64, commit 62f96d3
+- Go go1.25.0, linux/amd64, commit ebd1959
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -421,7 +422,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## reviewskeleton
 
 - Binary: reviewskeleton (review/cmd/reviewskeleton)
-- Go go1.25.0, linux/amd64, commit 62f96d3
+- Go go1.25.0, linux/amd64, commit ebd1959
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -454,7 +455,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## rulesetcheck
 
 - Binary: rulesetcheck (ruleset/cmd/rulesetcheck)
-- Go go1.25.0, linux/amd64, commit 62f96d3
+- Go go1.25.0, linux/amd64, commit ebd1959
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -469,7 +470,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## sbom
 
 - Binary: sbom (sbom/cmd/sbom)
-- Go go1.25.0, linux/amd64, commit 62f96d3
+- Go go1.25.0, linux/amd64, commit ebd1959
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -523,15 +524,16 @@ objectcode (TOOL_35) and not edited by hand.
 | sbom/create/sources.go@GoEnv | github.com/treporting/tools/sbom/create.GoEnv | yes | c9631fae | yes | 2/2 |
 | sbom/create/sources.go@GoList | github.com/treporting/tools/sbom/create.GoList | yes | 789d3343 | yes | 5/7 |
 | sbom/create/sources.go@GoModules | github.com/treporting/tools/sbom/create.GoModules | yes | b2d42a65 | yes | 9/9 |
-| sbom/create/sources.go@LicenceIn | github.com/treporting/tools/sbom/create.LicenceIn | yes | 08847334 | yes | 3/4 |
+| sbom/create/sources.go@LicenceIn | github.com/treporting/tools/sbom/create.LicenceIn | yes | 9adb50ba | yes | 11/14 |
 | sbom/create/sources.go@NpmPackages | github.com/treporting/tools/sbom/create.NpmPackages | yes | 098ba498 | yes | 14/14 |
 | sbom/create/sources.go@Stdlib | - | no | - | yes | 1/1 |
+| sbom/create/sources.go@licenceFile | - | no | - | yes | 5/5 |
 | sbom/create/sources.go@run | github.com/treporting/tools/sbom/create.run | yes | 912522ff | yes | 5/8 |
 
 ## schemacheck
 
 - Binary: schemacheck (schema/cmd/schemacheck)
-- Go go1.25.0, linux/amd64, commit 62f96d3
+- Go go1.25.0, linux/amd64, commit ebd1959
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -546,7 +548,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## testreport
 
 - Binary: testreport (testreport/cmd/testreport)
-- Go go1.25.0, linux/amd64, commit 62f96d3
+- Go go1.25.0, linux/amd64, commit ebd1959
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -620,9 +622,10 @@ objectcode (TOOL_35) and not edited by hand.
 | sbom/create/sources.go@GoEnv | - | no | - | yes | 2/2 |
 | sbom/create/sources.go@GoList | - | no | - | yes | 5/7 |
 | sbom/create/sources.go@GoModules | - | no | - | yes | 9/9 |
-| sbom/create/sources.go@LicenceIn | - | no | - | yes | 3/4 |
+| sbom/create/sources.go@LicenceIn | - | no | - | yes | 11/14 |
 | sbom/create/sources.go@NpmPackages | - | no | - | yes | 14/14 |
 | sbom/create/sources.go@Stdlib | - | no | - | yes | 1/1 |
+| sbom/create/sources.go@licenceFile | - | no | - | yes | 5/5 |
 | sbom/create/sources.go@run | - | no | - | yes | 5/8 |
 | testreport/cmd/testreport/main.go@commit | main.commit | yes | d56d8638 | no | 0/4 |
 | testreport/cmd/testreport/main.go@fail | main.fail | yes | 0491b040 | no | 0/2 |
@@ -664,7 +667,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## testscope
 
 - Binary: testscope (testscope/cmd/testscope)
-- Go go1.25.0, linux/amd64, commit 62f96d3
+- Go go1.25.0, linux/amd64, commit ebd1959
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -685,7 +688,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## uplinkcheck
 
 - Binary: uplinkcheck (uplink/cmd/uplinkcheck)
-- Go go1.25.0, linux/amd64, commit 62f96d3
+- Go go1.25.0, linux/amd64, commit ebd1959
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -728,3 +731,4 @@ objectcode (TOOL_35) and not edited by hand.
 | 3.1.1 | 2026-11-30 | T049.0 | #78 | objectcode 829eab6 |
 | 4.1.1 | 2026-12-15 | T051.0 | #87 | objectcode 3a3ae3a |
 | 5.1.1 | 2026-12-15 | T051.1 | #101 | objectcode 62f96d3 |
+| 6.1.1 | 2026-12-15 | T051.2 | #106 | objectcode ebd1959 |

@@ -1404,3 +1404,15 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+- object_key: SR_135
+  object_version: '1.1.1'
+  component: baseline
+  object_text: 'in baseline.yml, where the caller names the repo the tests read with the input
+    `tests-above` at the tag `tests-above-ref`, let the jobs of build.yml read that one instead of the
+    repo above, and fail where `tests-above-ref` names no tag of it; the schemas and `levels.yaml`
+    stay those of the repo above'
+  source_ids: [TOOL_27@3.1.2]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [demonstration]

@@ -144,8 +144,10 @@ junit() {
 
 #	@implements SR_55@1.1.1, SR_56@1.1.1, SR_120@1.1.1, SR_134@1.1.1
 test() {
-	local unit integration scope="" pkgs
+	local unit integration scope="" pkgs timeout=30m
 	[ -z "${COVERAGE:-}" ] || mkdir -p "$COVERAGE"
+	#	with the coverage of every package, as in a baseline, a package of trace takes longer than 30m
+	[ -z "${COVERAGE:-}" ] || timeout=90m
 	#	where BASE names a commit, only what the files changed since it touch, as testscope prints it
 	if [ -n "${BASE:-}" ]; then
 		scope="$("$(tool testscope/cmd/testscope)" -base "$BASE")" || exit 2
@@ -165,11 +167,11 @@ test() {
 			integration=(-coverpkg=./... "-coverprofile=$COVERAGE/$(slug "$m")-integration.out")
 		fi
 		if [ -n "${JUNIT:-}" ]; then
-			junit "$m" unit -race -timeout 30m ${unit[@]+"${unit[@]}"} "${pkgs[@]}"
-			junit "$m" integration -race -timeout 30m -tags integration ${integration[@]+"${integration[@]}"} "${pkgs[@]}"
+			junit "$m" unit -race -timeout "$timeout" ${unit[@]+"${unit[@]}"} "${pkgs[@]}"
+			junit "$m" integration -race -timeout "$timeout" -tags integration ${integration[@]+"${integration[@]}"} "${pkgs[@]}"
 		else
-			run "$m" go test -race -timeout 30m ${unit[@]+"${unit[@]}"} "${pkgs[@]}"
-			run "$m" go test -race -timeout 30m -tags integration ${integration[@]+"${integration[@]}"} "${pkgs[@]}"
+			run "$m" go test -race -timeout "$timeout" ${unit[@]+"${unit[@]}"} "${pkgs[@]}"
+			run "$m" go test -race -timeout "$timeout" -tags integration ${integration[@]+"${integration[@]}"} "${pkgs[@]}"
 		fi
 	done
 	for p in $(packages); do

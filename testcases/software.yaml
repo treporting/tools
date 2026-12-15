@@ -1706,7 +1706,7 @@ testcases:
     since the commit passed as base: the job test tests a and b, and not c'
   design_technique: equivalence partitioning
   target_ids: [SR_134@1.1.1]
-  status: draft
+  status: approved
   verification_method: [review]
 - object_key: TC_216
   object_version: '1.1.1'
@@ -1714,14 +1714,14 @@ testcases:
     a and b, and not c'
   design_technique: equivalence partitioning
   target_ids: [SR_134@1.1.1]
-  status: draft
+  status: approved
   verification_method: [review]
 - object_key: TC_217
   object_version: '1.1.1'
   object_text: 'the repo of TC_215, its go.mod changed: the job test tests a, b and c'
   design_technique: equivalence partitioning
   target_ids: [SR_134@1.1.1]
-  status: draft
+  status: approved
   verification_method: [review]
 - object_key: TC_218
   object_version: '1.1.1'
@@ -1729,12 +1729,12 @@ testcases:
     the job test does not test web'
   design_technique: equivalence partitioning
   target_ids: [SR_134@1.1.1]
-  status: draft
+  status: approved
   verification_method: [review]
 - object_key: TC_219
   object_version: '1.1.1'
   object_text: 'the repo of TC_218, a file of web changed: the job test tests web and no Go package'
   design_technique: equivalence partitioning
   target_ids: [SR_134@1.1.1]
-  status: draft
+  status: approved
   verification_method: [review]

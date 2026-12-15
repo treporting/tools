@@ -213,6 +213,11 @@ debt() {
 		echo "== $m: what nothing uses, and a cyclomatic complexity of 15 and more"
 		(cd "$m" && golangci-lint run -c "$steps/.github/build/debt.golangci.yml" --tests=false ./...)
 		[ $? -le 1 ] || exit 2
+		#	deadcode starts from the programs, and fails where a module has none
+		if [ -z "$(cd "$m" && go list -f '{{if eq .Name "main"}}{{.ImportPath}}{{end}}' ./...)" ]; then
+			echo "== $m: no program, so nothing a program does not reach (deadcode)"
+			continue
+		fi
 		echo "== $m: what no program reaches (deadcode)"
 		(cd "$m" && deadcode ./...) || exit 2
 	done

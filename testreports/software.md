@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: T051.1
-- Commit: 62f96d3
+- Label: T051.2
+- Commit: ebd1959
 - Date: 2026-12-15
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000015008
+- Runner: GitHub Actions 1000015184
 - Go go1.25.0
 
 ## Original data
@@ -242,6 +242,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_134@1.1.1 | TC_217@1.1.1 | the repo of TC_215, its go.mod changed: the job test tests a, b and c | approved |
 | SR_134@1.1.1 | TC_218@1.1.1 | the repo of TC_215 with a JavaScript package web beside the module, a file of a changed: the job test does not test web | approved |
 | SR_134@1.1.1 | TC_219@1.1.1 | the repo of TC_218, a file of web changed: the job test tests web and no Go package | approved |
+| SR_36@2.1.1 | TC_220@1.1.1 | a Go module whose licence file is named License, in another case than LICENSE: sbom lists the licence of that file, on a file system that tells the cases apart | approved |
 
 ## Test implementation
 
@@ -446,6 +447,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_43@1.1.1 | TC_114@1.1.1 | TestSeveralLicencesJoinedByAnd | sbom/create/licence_test.go |
 | SR_43@1.1.1 | TC_115@1.1.1 | TestLicenceNotRecognizedIsUnknown | sbom/create/licence_test.go |
 | SR_43@1.1.1 |  | TestGivenLicenceInTheFormOfSPDX | sbom/create/licence_test.go |
+| SR_36@2.1.1 | TC_220@1.1.1 | TestALicenceFileNamedLicenseIsRead | sbom/create/licence_test.go |
 | SR_101@2.1.1, SR_102@1.1.1 | TC_149@1.2.1 | TestOriginalDataWithoutStore | sbom/create/originals_test.go |
 | SR_101@2.1.1, SR_102@1.1.1 | TC_149@1.2.1 | TestOriginalDataEmpty | sbom/create/originals_test.go |
 | SR_101@2.1.1, SR_102@1.1.1 | TC_150@1.2.1 | TestStoreWritesEachFileIntoSbom | sbom/create/originals_test.go |
@@ -714,6 +716,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_43@1.1.1 | TC_114@1.1.1 | TestSeveralLicencesJoinedByAnd | passed |
 | SR_43@1.1.1 | TC_115@1.1.1 | TestLicenceNotRecognizedIsUnknown | passed |
 | SR_43@1.1.1 |  | TestGivenLicenceInTheFormOfSPDX | passed |
+| SR_36@2.1.1 | TC_220@1.1.1 | TestALicenceFileNamedLicenseIsRead | passed |
 | SR_101@2.1.1, SR_102@1.1.1 | TC_149@1.2.1 | TestOriginalDataWithoutStore | passed |
 | SR_101@2.1.1, SR_102@1.1.1 | TC_149@1.2.1 | TestOriginalDataEmpty | passed |
 | SR_101@2.1.1, SR_102@1.1.1 | TC_150@1.2.1 | TestStoreWritesEachFileIntoSbom | passed |
@@ -804,3 +807,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 6.1.1 | 2026-11-30 | T049.0 | #78 | testreport 829eab6 |
 | 7.1.1 | 2026-12-15 | T051.0 | #87 | testreport 3a3ae3a |
 | 8.1.1 | 2026-12-15 | T051.1 | #101 | testreport 62f96d3 |
+| 9.1.1 | 2026-12-15 | T051.2 | #106 | testreport ebd1959 |

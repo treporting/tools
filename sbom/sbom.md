@@ -25,7 +25,7 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 
 | PURL | Name | Version | Licence |
 |---|---|---|---|
-| pkg:github/treporting/tools@T051.1 | tools | T051.1 | Apache-2.0 |
+| pkg:github/treporting/tools@T051.2 | tools | T051.2 | Apache-2.0 |
 | pkg:golang/github.com/chromedp/cdproto@v0.0.0-20250724212937-08a3db8b4327 | github.com/chromedp/cdproto | v0.0.0-20250724212937-08a3db8b4327 | MIT |
 | pkg:golang/github.com/chromedp/chromedp@v0.14.2 | github.com/chromedp/chromedp | v0.14.2 | MIT |
 | pkg:golang/github.com/chromedp/sysutil@v1.1.0 | github.com/chromedp/sysutil | v1.1.0 | MIT |
@@ -59,3 +59,4 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 | 6.1.1 | 2026-11-30 | T049.0 | #78 | sbom 829eab6 |
 | 7.1.1 | 2026-12-15 | T051.0 | #87 | sbom 3a3ae3a |
 | 8.1.1 | 2026-12-15 | T051.1 | #101 | sbom 62f96d3 |
+| 9.1.1 | 2026-12-15 | T051.2 | #106 | sbom ebd1959 |

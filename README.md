@@ -242,7 +242,9 @@ there: without `-base` each of them is reported, so here it runs with `-base`.
 Checks every YAML file of our own data under version control against the schema it names in its
 field `schema` (TOOL_5; SR_18 and SR_19 in [software-requirements.yaml](software-requirements.yaml)),
 and reports each place where one does not match, with the file and the path within it. A YAML in
-`.github/` has a form GitHub owns, and is not checked. The CI runs it on every pull request (SR_20).
+`.github/` has a form GitHub owns, and a compose file of docker - `docker-compose.yml` or
+`docker-compose.*.yml`, in any folder - one docker owns, which refuses a field `schema`; neither is
+checked. The CI runs it on every pull request (SR_20).
 
 ```bash
 cd tools
@@ -841,3 +843,4 @@ run of the job `test`, kept as artifacts of the run.
 | 48.1.1 | 2026-11-25 | baseline; linkcheck: -fail | #71 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 49.1.1 | 2026-11-30 | reviewskeleton, approvalcheck, reviewcheck: the file once in the head of a review result | #74 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 50.1.1 | 2026-12-14 | build steps: the input test | #81 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 51.1.1 | 2026-12-15 | schemacheck: a compose file of docker is not checked | #84 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

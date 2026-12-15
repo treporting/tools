@@ -1744,5 +1744,5 @@ testcases:
     lists the licence of that file, on a file system that tells the cases apart'
   design_technique: equivalence partitioning
   target_ids: [SR_36@2.1.1]
-  status: draft
+  status: approved
   verification_method: [review]

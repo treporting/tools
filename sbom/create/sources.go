@@ -14,17 +14,48 @@ import (
 // ReadLicence answers the text of the licence file in dir, and nothing where there is none.
 type ReadLicence func(dir string) string
 
-// licenceFiles are the names a licence file has, in the order they are looked for.
+// licenceFiles are the names a licence file has, in the order they are looked for, whatever their
+// case: github.com/jinzhu/now names its License.
 var licenceFiles = []string{"LICENSE", "LICENSE.md", "LICENSE.txt", "LICENCE", "COPYING"}
 
-// LicenceIn reads the licence file in dir.
-func LicenceIn(dir string) string {
-	for _, name := range licenceFiles {
-		if data, err := os.ReadFile(filepath.Join(dir, name)); err == nil { // #nosec G304 -- the path comes from the user of the tool, not from outside
-			return string(data)
+// licenceFile answers the name among names that is a licence file, in the order of licenceFiles and
+// whatever its case, and nothing where none is.
+func licenceFile(names []string) string {
+	for _, want := range licenceFiles {
+		for _, name := range names {
+			if strings.EqualFold(name, want) {
+				return name
+			}
 		}
 	}
 	return ""
+}
+
+// LicenceIn reads the licence file in dir. It looks the name up among the files of dir, not by
+// opening it: a file system that ignores the case, as on macOS, would find LICENSE for License,
+// and one that does not, as on Linux, would not.
+//
+// @implements SR_36@2.1.1
+func LicenceIn(dir string) string {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return ""
+	}
+	var names []string
+	for _, e := range entries {
+		if !e.IsDir() {
+			names = append(names, e.Name())
+		}
+	}
+	name := licenceFile(names)
+	if name == "" {
+		return ""
+	}
+	data, err := os.ReadFile(filepath.Join(dir, name)) // #nosec G304 -- the path comes from the user of the tool, not from outside
+	if err != nil {
+		return ""
+	}
+	return string(data)
 }
 
 // moduleFormat makes go list print each module a package belongs to - its replacement where it has

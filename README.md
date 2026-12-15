@@ -642,6 +642,19 @@ tags before a baseline:
     secrets: inherit
 ```
 
+The tests of a repo may read another repo than the one whose schemas the steps read: those of
+trace hold the routes of the reporter against `architecture/rest-api.json` of
+specs-and-deploy-product. The caller names that repo with `tests-above` and its tag with
+`tests-above-ref` (SR_135). The jobs of `build.yml` then read it as their repo above; the schemas and
+`levels.yaml` stay those of `above`. `start` fails where `tests-above-ref` names no tag of it.
+
+```yaml
+      above: treporting/specs-and-deploy-process
+      above-ref: T051
+      tests-above: treporting/specs-and-deploy-product
+      tests-above-ref: P051
+```
+
 1. `start`: reads the label from the field Label of the ticket - letters, digits, `.`, `_` and `-`
    only, as it becomes a tag. It fails where the field is empty, or where the branch
    `<ticket number>-baseline-<label>`, the tag `<label>` or another run of the caller exists, or
@@ -859,3 +872,4 @@ run of the job `test`, kept as artifacts of the run.
 | 50.1.1 | 2026-12-14 | build steps: the input test | #81 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 51.1.1 | 2026-12-15 | schemacheck: a compose file of docker is not checked | #84 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 52.1.1 | 2026-12-15 | build steps: the input base | #88 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 53.1.1 | 2026-12-15 | baseline: the repo the tests read | #94 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

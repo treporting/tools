@@ -26,7 +26,7 @@
 # specs-and-deploy-process, section Baseline.
 #
 # @implements SR_61@1.1.2, SR_62@1.1.2, SR_63@1.1.2, SR_64@1.1.2, SR_65@1.1.2, SR_99@2.1.2
-# @implements SR_111@1.1.1, SR_112@1.1.1, SR_120@1.1.1
+# @implements SR_111@1.1.1, SR_112@1.1.1, SR_120@1.1.1, SR_135@1.1.1
 name: baseline
 
 on:
@@ -54,6 +54,14 @@ on:
         default: ''
       above-ref:
         description: the tag of the baseline of the repo above; empty where above is empty
+        type: string
+        default: ''
+      tests-above:
+        description: the repo the tests read where it is another than the repo above, such as treporting/specs-and-deploy-product; empty for the repo above
+        type: string
+        default: ''
+      tests-above-ref:
+        description: the tag of the baseline of tests-above; empty where tests-above is empty
         type: string
         default: ''
     secrets:
@@ -114,11 +122,13 @@ jobs:
             exit 1
           fi
       #	SR_111: the tools and the repo above at tags of their baselines
-      - name: the tags of the tools and of the repo above
+      - name: the tags of the tools and of the repos above
         env:
           TOOLS_REF: ${{ inputs.tools-ref }}
           ABOVE: ${{ inputs.above }}
           ABOVE_REF: ${{ inputs.above-ref }}
+          TESTS_ABOVE: ${{ inputs.tests-above }}
+          TESTS_ABOVE_REF: ${{ inputs.tests-above-ref }}
         run: |
           #	tag <repo> <ref> <input>: fail where ref names no tag of repo
           tag() {
@@ -145,9 +155,17 @@ jobs:
             echo "the input above-ref is set, but above is empty"
             exit 1
           fi
+          #	SR_135: the repo the tests read, where it is another
+          if [ -n "$TESTS_ABOVE" ]; then
+            tag "$TESTS_ABOVE" "$TESTS_ABOVE_REF" tests-above-ref
+          elif [ -n "$TESTS_ABOVE_REF" ]; then
+            echo "the input tests-above-ref is set, but tests-above is empty"
+            exit 1
+          fi
 
   #	SR_63: the loop for every release or library, up to the report; SR_112: from the same commit
-  #	of tools as this file, with the tools and the repo above at their tags
+  #	of tools as this file, with the tools and the repo above at their tags; SR_135: the tests read
+  #	tests-above where the caller names it
   build:
     needs: start
     uses: ./.github/workflows/build.yml
@@ -155,9 +173,9 @@ jobs:
       go-version-file: ${{ inputs.go-version-file }}
       report: true
       object-code: true
-      above: ${{ inputs.above }}
+      above: ${{ inputs.tests-above || inputs.above }}
       tools-ref: ${{ inputs.tools-ref }}
-      above-ref: ${{ inputs.above-ref }}
+      above-ref: ${{ inputs.tests-above != '' && inputs.tests-above-ref || inputs.above-ref }}
 
   #	SR_63, SR_64: sbom and the check of the licences; the pull request where every step passed
   sbom:

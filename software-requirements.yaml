@@ -1402,5 +1402,5 @@ requirements:
   source_ids: [TOOL_25@1.1.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]

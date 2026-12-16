@@ -6,14 +6,14 @@ objectcode (TOOL_35) and not edited by hand.
 
 ## Build
 
-- Label: T051.3
-- Commit: 562e7f7
+- Label: T051.4
+- Commit: e16559f
 - Date: 2026-12-16
 
 ## annotationcheck
 
 - Binary: annotationcheck (annotation/cmd/annotationcheck)
-- Go go1.25.0, linux/amd64, commit 562e7f7
+- Go go1.25.0, linux/amd64, commit e16559f
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## licencecheck
 
 - Binary: licencecheck (licence/cmd/licencecheck)
-- Go go1.25.0, linux/amd64, commit 562e7f7
+- Go go1.25.0, linux/amd64, commit e16559f
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -76,7 +76,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## linkcheck
 
 - Binary: linkcheck (link/cmd/linkcheck)
-- Go go1.25.0, linux/amd64, commit 562e7f7
+- Go go1.25.0, linux/amd64, commit e16559f
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -132,7 +132,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## objectcode
 
 - Binary: objectcode (objectcode/cmd/objectcode)
-- Go go1.25.0, linux/amd64, commit 562e7f7
+- Go go1.25.0, linux/amd64, commit e16559f
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -296,7 +296,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## pdf
 
 - Binary: pdf (pdf/cmd/pdf)
-- Go go1.25.0, linux/amd64, commit 562e7f7
+- Go go1.25.0, linux/amd64, commit e16559f
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -328,7 +328,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## approvalcheck
 
 - Binary: approvalcheck (review/cmd/approvalcheck)
-- Go go1.25.0, linux/amd64, commit 562e7f7
+- Go go1.25.0, linux/amd64, commit e16559f
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -380,7 +380,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## reviewcheck
 
 - Binary: reviewcheck (review/cmd/reviewcheck)
-- Go go1.25.0, linux/amd64, commit 562e7f7
+- Go go1.25.0, linux/amd64, commit e16559f
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -424,7 +424,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## reviewskeleton
 
 - Binary: reviewskeleton (review/cmd/reviewskeleton)
-- Go go1.25.0, linux/amd64, commit 562e7f7
+- Go go1.25.0, linux/amd64, commit e16559f
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -457,7 +457,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## rulesetcheck
 
 - Binary: rulesetcheck (ruleset/cmd/rulesetcheck)
-- Go go1.25.0, linux/amd64, commit 562e7f7
+- Go go1.25.0, linux/amd64, commit e16559f
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -472,7 +472,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## sbom
 
 - Binary: sbom (sbom/cmd/sbom)
-- Go go1.25.0, linux/amd64, commit 562e7f7
+- Go go1.25.0, linux/amd64, commit e16559f
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -535,7 +535,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## schemacheck
 
 - Binary: schemacheck (schema/cmd/schemacheck)
-- Go go1.25.0, linux/amd64, commit 562e7f7
+- Go go1.25.0, linux/amd64, commit e16559f
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -550,7 +550,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## testreport
 
 - Binary: testreport (testreport/cmd/testreport)
-- Go go1.25.0, linux/amd64, commit 562e7f7
+- Go go1.25.0, linux/amd64, commit e16559f
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -670,7 +670,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## testscope
 
 - Binary: testscope (testscope/cmd/testscope)
-- Go go1.25.0, linux/amd64, commit 562e7f7
+- Go go1.25.0, linux/amd64, commit e16559f
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -691,7 +691,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## uplinkcheck
 
 - Binary: uplinkcheck (uplink/cmd/uplinkcheck)
-- Go go1.25.0, linux/amd64, commit 562e7f7
+- Go go1.25.0, linux/amd64, commit e16559f
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -736,3 +736,4 @@ objectcode (TOOL_35) and not edited by hand.
 | 5.1.1 | 2026-12-15 | T051.1 | #101 | objectcode 62f96d3 |
 | 6.1.1 | 2026-12-15 | T051.2 | #106 | objectcode ebd1959 |
 | 7.1.1 | 2026-12-16 | T051.3 | #111 | objectcode 562e7f7 |
+| 8.1.1 | 2026-12-16 | T051.4 | #115 | objectcode e16559f |

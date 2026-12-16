@@ -99,8 +99,8 @@ func main() {
 	}
 
 	files := gitFiles(*root, *dir)
-	module := moduleOf(filepath.Join(*root, *dir, "go.mod"))
-	procedures, err := write.ReadProcedures(*root, files, module, filepath.Clean(*dir))
+	module, modRoot := write.ModuleOf(*root, *dir)
+	procedures, err := write.ReadProcedures(*root, files, module, modRoot)
 	if err != nil {
 		fail(err)
 	}
@@ -186,20 +186,6 @@ func gitFiles(root, dir string) []string {
 		fail(fmt.Errorf("git ls-files: %w", err))
 	}
 	return strings.Fields(string(out))
-}
-
-// moduleOf answers the module a go.mod names, and nothing where there is none.
-func moduleOf(goMod string) string {
-	data, err := os.ReadFile(goMod) // #nosec G304 -- the go.mod of the caller's own directory
-	if err != nil {
-		return ""
-	}
-	for _, line := range strings.Split(string(data), "\n") {
-		if m, ok := strings.CutPrefix(line, "module "); ok {
-			return strings.TrimSpace(m)
-		}
-	}
-	return ""
 }
 
 // commit answers the commit of the head of the repo.

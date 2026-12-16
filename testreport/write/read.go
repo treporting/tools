@@ -215,6 +215,37 @@ func matched(file string) bool {
 	return false
 }
 
+// ModuleOf answers the module of Go the files under dir belong to, and the directory of its go.mod
+// relative to root: the nearest go.mod in dir or above it, up to root - a subsystem below the one
+// go.mod of its repository has none of its own. Where there is none, the module is empty and the
+// directory is dir.
+//
+// @implements SR_88@2.1.1
+func ModuleOf(root, dir string) (module, modRoot string) {
+	for at := filepath.Clean(dir); ; at = filepath.Dir(at) {
+		if m := moduleIn(filepath.Join(root, at, "go.mod")); m != "" {
+			return m, at
+		}
+		if at == "." || at == string(filepath.Separator) {
+			return "", filepath.Clean(dir)
+		}
+	}
+}
+
+// moduleIn answers the module a go.mod names, and nothing where there is none.
+func moduleIn(goMod string) string {
+	data, err := os.ReadFile(goMod) // #nosec G304 -- a go.mod in or above the caller's own directory
+	if err != nil {
+		return ""
+	}
+	for _, line := range strings.Split(string(data), "\n") {
+		if m, ok := strings.CutPrefix(line, "module "); ok {
+			return strings.TrimSpace(m)
+		}
+	}
+	return ""
+}
+
 // suite answers the classname a junit.xml gives the tests of a file: the import path of its package
 // for Go, the file itself otherwise.
 func suite(file, module, modRoot string) string {

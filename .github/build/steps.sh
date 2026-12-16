@@ -10,9 +10,9 @@
 # build, lint and test exit with 1 where a step fails. cover and debt report and exit with 0; they
 # exit otherwise only where the measuring itself did not happen. sbom builds each image named from
 # its Dockerfile, and exits with 1 where sbom.md does not list the packages delivered. Where JUNIT
-# names a directory, test writes the junit.xml of each run there, for the test reports of
-# baseline.sh. Where BASE names a commit, test tests only the packages the files changed since it
-# touch, as testscope finds them; baseline.sh never sets it.
+# names a directory, test writes the junit.xml of each run there - of the Go tests and of the Vitest
+# tests - for the test reports of baseline.sh. Where BASE names a commit, test tests only the
+# packages the files changed since it touch, as testscope finds them; baseline.sh never sets it.
 #
 # For the object code report (TOOL_35): where OUTPUTS names a directory, build also builds each main
 # package of each module into it, copies each bundle of each package there - each file with .js
@@ -142,9 +142,25 @@ junit() {
 	run "$m" gotestsum --junitfile "$JUNIT/$name" -- "$@"
 }
 
+#	vitest <package> <flags of vitest>...: run the tests of a package with npm test, which writes their
+#	junit.xml into $JUNIT as <package>-vitest.xml, the command that made it beside it as
+#	<package>-vitest.cmd, and the runtime and the test runner they ran with, with their versions, as
+#	<package>-vitest.runtime, one per line (SR_99)
+vitest() {
+	local p="$1" name cd=""
+	shift
+	name="$(slug "$p")-vitest.xml"
+	[ "$p" = . ] || cd="cd ${p#./} && "
+	mkdir -p "$JUNIT"
+	echo "${cd}npm test -- --reporter=default --reporter=junit --outputFile.junit=$name${*:+ $*}" >"$JUNIT/${name%.xml}.cmd"
+	printf 'Node %s\nVitest %s\n' "$(node --version)" \
+		"$(cd "$p" && node -p 'require("./node_modules/vitest/package.json").version')" >"$JUNIT/${name%.xml}.runtime"
+	run "$p" npm test -- --reporter=default --reporter=junit "--outputFile.junit=$JUNIT/$name" "$@"
+}
+
 #	@implements SR_55@1.1.1, SR_56@1.1.1, SR_120@1.1.1, SR_134@1.1.1
 test() {
-	local unit integration scope="" pkgs timeout=30m
+	local unit integration coverage scope="" pkgs timeout=30m
 	[ -z "${COVERAGE:-}" ] || mkdir -p "$COVERAGE"
 	#	with the coverage of every package, as in a baseline, a package of trace takes longer than 30m
 	[ -z "${COVERAGE:-}" ] || timeout=90m
@@ -179,10 +195,12 @@ test() {
 			continue
 		fi
 		run "$p" npm ci --no-audit --no-fund
-		if [ -n "${COVERAGE:-}" ]; then
-			run "$p" npm test -- --coverage --coverage.reporter=json "--coverage.reportsDirectory=$COVERAGE/$(slug "$p")"
+		coverage=()
+		[ -z "${COVERAGE:-}" ] || coverage=(--coverage --coverage.reporter=json "--coverage.reportsDirectory=$COVERAGE/$(slug "$p")")
+		if [ -n "${JUNIT:-}" ]; then
+			vitest "$p" ${coverage[@]+"${coverage[@]}"}
 		else
-			run "$p" npm test
+			run "$p" npm test -- ${coverage[@]+"${coverage[@]}"}
 		fi
 	done
 }

@@ -6,14 +6,14 @@ objectcode (TOOL_35) and not edited by hand.
 
 ## Build
 
-- Label: T051.2
-- Commit: ebd1959
-- Date: 2026-12-15
+- Label: T051.3
+- Commit: 562e7f7
+- Date: 2026-12-16
 
 ## annotationcheck
 
 - Binary: annotationcheck (annotation/cmd/annotationcheck)
-- Go go1.25.0, linux/amd64, commit ebd1959
+- Go go1.25.0, linux/amd64, commit 562e7f7
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## licencecheck
 
 - Binary: licencecheck (licence/cmd/licencecheck)
-- Go go1.25.0, linux/amd64, commit ebd1959
+- Go go1.25.0, linux/amd64, commit 562e7f7
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -76,7 +76,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## linkcheck
 
 - Binary: linkcheck (link/cmd/linkcheck)
-- Go go1.25.0, linux/amd64, commit ebd1959
+- Go go1.25.0, linux/amd64, commit 562e7f7
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -132,7 +132,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## objectcode
 
 - Binary: objectcode (objectcode/cmd/objectcode)
-- Go go1.25.0, linux/amd64, commit ebd1959
+- Go go1.25.0, linux/amd64, commit 562e7f7
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -265,12 +265,14 @@ objectcode (TOOL_35) and not edited by hand.
 | sbom/create/sources.go@Stdlib | - | no | - | yes | 1/1 |
 | sbom/create/sources.go@licenceFile | - | no | - | yes | 5/5 |
 | sbom/create/sources.go@run | - | no | - | yes | 5/8 |
+| testreport/write/read.go@ModuleOf | - | no | - | yes | 5/5 |
 | testreport/write/read.go@ReadJUnit | - | no | - | yes | 17/18 |
 | testreport/write/read.go@ReadLevel | - | no | - | no | 0/9 |
 | testreport/write/read.go@ReadProcedures | - | no | - | yes | 16/19 |
 | testreport/write/read.go@ReadTestcases | - | no | - | no | 0/4 |
 | testreport/write/read.go@inFile | - | no | - | yes | 20/20 |
 | testreport/write/read.go@matched | - | no | - | yes | 3/4 |
+| testreport/write/read.go@moduleIn | - | no | - | yes | 6/7 |
 | testreport/write/read.go@suite | - | no | - | yes | 5/6 |
 | testreport/write/report.go@Flags | - | no | - | yes | 3/3 |
 | testreport/write/report.go@History | github.com/treporting/tools/testreport/write.History | yes | 46bb0129 | no | 0/9 |
@@ -294,7 +296,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## pdf
 
 - Binary: pdf (pdf/cmd/pdf)
-- Go go1.25.0, linux/amd64, commit ebd1959
+- Go go1.25.0, linux/amd64, commit 562e7f7
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -326,7 +328,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## approvalcheck
 
 - Binary: approvalcheck (review/cmd/approvalcheck)
-- Go go1.25.0, linux/amd64, commit ebd1959
+- Go go1.25.0, linux/amd64, commit 562e7f7
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -378,7 +380,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## reviewcheck
 
 - Binary: reviewcheck (review/cmd/reviewcheck)
-- Go go1.25.0, linux/amd64, commit ebd1959
+- Go go1.25.0, linux/amd64, commit 562e7f7
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -422,7 +424,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## reviewskeleton
 
 - Binary: reviewskeleton (review/cmd/reviewskeleton)
-- Go go1.25.0, linux/amd64, commit ebd1959
+- Go go1.25.0, linux/amd64, commit 562e7f7
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -455,7 +457,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## rulesetcheck
 
 - Binary: rulesetcheck (ruleset/cmd/rulesetcheck)
-- Go go1.25.0, linux/amd64, commit ebd1959
+- Go go1.25.0, linux/amd64, commit 562e7f7
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -470,7 +472,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## sbom
 
 - Binary: sbom (sbom/cmd/sbom)
-- Go go1.25.0, linux/amd64, commit ebd1959
+- Go go1.25.0, linux/amd64, commit 562e7f7
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -533,7 +535,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## schemacheck
 
 - Binary: schemacheck (schema/cmd/schemacheck)
-- Go go1.25.0, linux/amd64, commit ebd1959
+- Go go1.25.0, linux/amd64, commit 562e7f7
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -548,7 +550,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## testreport
 
 - Binary: testreport (testreport/cmd/testreport)
-- Go go1.25.0, linux/amd64, commit ebd1959
+- Go go1.25.0, linux/amd64, commit 562e7f7
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -632,18 +634,19 @@ objectcode (TOOL_35) and not edited by hand.
 | testreport/cmd/testreport/main.go@gitFiles | main.gitFiles | yes | eb187a1b | no | 0/4 |
 | testreport/cmd/testreport/main.go@list.Set | main.(*list).Set | yes | 582b006e | no | 0/2 |
 | testreport/cmd/testreport/main.go@list.String | main.(*list).String | yes | bbac04ab | no | 0/1 |
-| testreport/cmd/testreport/main.go@main | main.main | yes | 7ad58084 | no | 0/73 |
-| testreport/cmd/testreport/main.go@moduleOf | main.moduleOf | yes | 11be33a8 | no | 0/7 |
+| testreport/cmd/testreport/main.go@main | main.main | yes | 360eba1c | no | 0/73 |
 | testreport/cmd/testreport/main.go@reported | - | no | - | no | 0/4 |
 | testreport/cmd/testreport/main.go@runner | - | no | - | no | 0/3 |
 | testreport/cmd/testreport/main.go@storeJUnits | main.storeJUnits | yes | fbe65eb4 | no | 0/10 |
 | testreport/cmd/testreport/main.go@version | main.version | yes | 4c6ad5eb | no | 0/15 |
+| testreport/write/read.go@ModuleOf | github.com/treporting/tools/testreport/write.ModuleOf | yes | 853161da | yes | 5/5 |
 | testreport/write/read.go@ReadJUnit | github.com/treporting/tools/testreport/write.ReadJUnit | yes | 3029cf72 | yes | 17/18 |
 | testreport/write/read.go@ReadLevel | github.com/treporting/tools/testreport/write.ReadLevel | yes | bd97e9e9 | no | 0/9 |
 | testreport/write/read.go@ReadProcedures | github.com/treporting/tools/testreport/write.ReadProcedures | yes | 327289b3 | yes | 16/19 |
 | testreport/write/read.go@ReadTestcases | github.com/treporting/tools/testreport/write.ReadTestcases | yes | 29a3ba17 | no | 0/4 |
 | testreport/write/read.go@inFile | github.com/treporting/tools/testreport/write.inFile | yes | 5e79ea3a | yes | 20/20 |
 | testreport/write/read.go@matched | github.com/treporting/tools/testreport/write.matched | yes | 8a494332 | yes | 3/4 |
+| testreport/write/read.go@moduleIn | github.com/treporting/tools/testreport/write.moduleIn | yes | fc7a7ea0 | yes | 6/7 |
 | testreport/write/read.go@suite | github.com/treporting/tools/testreport/write.suite | yes | 99138f8e | yes | 5/6 |
 | testreport/write/report.go@Flags | - | no | - | yes | 3/3 |
 | testreport/write/report.go@History | github.com/treporting/tools/testreport/write.History | yes | 46bb0129 | no | 0/9 |
@@ -667,7 +670,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## testscope
 
 - Binary: testscope (testscope/cmd/testscope)
-- Go go1.25.0, linux/amd64, commit ebd1959
+- Go go1.25.0, linux/amd64, commit 562e7f7
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -688,7 +691,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## uplinkcheck
 
 - Binary: uplinkcheck (uplink/cmd/uplinkcheck)
-- Go go1.25.0, linux/amd64, commit ebd1959
+- Go go1.25.0, linux/amd64, commit 562e7f7
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -732,3 +735,4 @@ objectcode (TOOL_35) and not edited by hand.
 | 4.1.1 | 2026-12-15 | T051.0 | #87 | objectcode 3a3ae3a |
 | 5.1.1 | 2026-12-15 | T051.1 | #101 | objectcode 62f96d3 |
 | 6.1.1 | 2026-12-15 | T051.2 | #106 | objectcode ebd1959 |
+| 7.1.1 | 2026-12-16 | T051.3 | #111 | objectcode 562e7f7 |

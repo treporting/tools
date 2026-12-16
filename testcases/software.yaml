@@ -1746,3 +1746,12 @@ testcases:
   target_ids: [SR_36@2.1.1]
   status: approved
   verification_method: [review]
+- object_key: TC_221
+  object_version: '1.1.1'
+  object_text: 'a -dir with no go.mod of its own below the go.mod of -root, and a junit.xml of go test
+    of its package: testreport matches each result with its test procedure by the package below
+    the module of that go.mod'
+  design_technique: equivalence partitioning
+  target_ids: [SR_88@2.1.1]
+  status: draft
+  verification_method: [review]

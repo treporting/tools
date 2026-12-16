@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: T051.2
-- Commit: ebd1959
-- Date: 2026-12-15
+- Label: T051.3
+- Commit: 562e7f7
+- Date: 2026-12-16
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000015184
+- Runner: GitHub Actions 1000015416
 - Go go1.25.0
 
 ## Original data
@@ -243,6 +243,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_134@1.1.1 | TC_218@1.1.1 | the repo of TC_215 with a JavaScript package web beside the module, a file of a changed: the job test does not test web | approved |
 | SR_134@1.1.1 | TC_219@1.1.1 | the repo of TC_218, a file of web changed: the job test tests web and no Go package | approved |
 | SR_36@2.1.1 | TC_220@1.1.1 | a Go module whose licence file is named License, in another case than LICENSE: sbom lists the licence of that file, on a file system that tells the cases apart | approved |
+| SR_88@2.1.1 | TC_221@1.1.1 | a -dir with no go.mod of its own below the go.mod of -root, and a junit.xml of go test of its package: testreport matches each result with its test procedure by the package below the module of that go.mod | approved |
 
 ## Test implementation
 
@@ -492,6 +493,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_96@2.1.1 | TC_146@2.1.1 | TestRowWithoutLabel | testreport/write/write_test.go |
 | SR_97@1.2.1 | TC_147@1.2.1 | TestLabelWithoutTicketFails | testreport/write/write_test.go |
 | SR_98@2.1.1 | TC_148@2.1.1 | TestEntryAddedToDocuments | testreport/write/write_test.go |
+| SR_88@2.1.1 | TC_221@1.1.1 | TestADirWithoutAGoModTakesTheModuleAboveIt | testreport/write/write_test.go |
 | SR_134@1.1.1 | TC_215@1.1.1 | TestAChangedPackageIsTestedWithItsImporters | testscope/scope/scope_integration_test.go |
 | SR_134@1.1.1 | TC_216@1.1.1 | TestAFileInAFolderWithoutGoCountsForTheFolderAbove | testscope/scope/scope_integration_test.go |
 | SR_134@1.1.1 | TC_217@1.1.1 | TestAChangedGoModTestsTheWholeModule | testscope/scope/scope_integration_test.go |
@@ -761,6 +763,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_96@2.1.1 | TC_146@2.1.1 | TestRowWithoutLabel | passed |
 | SR_97@1.2.1 | TC_147@1.2.1 | TestLabelWithoutTicketFails | passed |
 | SR_98@2.1.1 | TC_148@2.1.1 | TestEntryAddedToDocuments | passed |
+| SR_88@2.1.1 | TC_221@1.1.1 | TestADirWithoutAGoModTakesTheModuleAboveIt | passed |
 | SR_134@1.1.1 | TC_215@1.1.1 | TestAChangedPackageIsTestedWithItsImporters | passed |
 | SR_134@1.1.1 | TC_216@1.1.1 | TestAFileInAFolderWithoutGoCountsForTheFolderAbove | passed |
 | SR_134@1.1.1 | TC_217@1.1.1 | TestAChangedGoModTestsTheWholeModule | passed |
@@ -808,3 +811,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 7.1.1 | 2026-12-15 | T051.0 | #87 | testreport 3a3ae3a |
 | 8.1.1 | 2026-12-15 | T051.1 | #101 | testreport 62f96d3 |
 | 9.1.1 | 2026-12-15 | T051.2 | #106 | testreport ebd1959 |
+| 10.1.1 | 2026-12-16 | T051.3 | #111 | testreport 562e7f7 |

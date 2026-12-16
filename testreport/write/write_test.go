@@ -307,3 +307,53 @@ func TestEntryAddedToDocuments(t *testing.T) {
 		t.Errorf("got\n%s", got)
 	}
 }
+
+// A subsystem of a repository with one go.mod at its root: sub has none of its own, so its module
+// is that of the root, and its results are matched by the package below it.
+//
+// @implements TC_221@1.1.1
+func TestADirWithoutAGoModTakesTheModuleAboveIt(t *testing.T) {
+	root := t.TempDir()
+	for name, content := range map[string]string{
+		"go.mod":            "module example.org/r\n\ngo 1.25\n",
+		"sub/pkg/p_test.go": strings.ReplaceAll(goTest, "AT ", "@"),
+	} {
+		path := filepath.Join(root, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	module, modRoot := ModuleOf(root, "sub")
+	if module != "example.org/r" || modRoot != "." {
+		t.Fatalf("ModuleOf(root, sub) = %q, %q; want example.org/r, .", module, modRoot)
+	}
+	procedures, err := ReadProcedures(root, []string{"sub/pkg/p_test.go"}, module, modRoot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r, err := ReadJUnit([]byte(strings.ReplaceAll(goJUnit, "example.org/m/a", "example.org/r/sub/pkg")))
+	if err != nil {
+		t.Fatal(err)
+	}
+	execution := section(Markdown(Report{Level: "r5tc", Name: "subsystem test (SwVal)", Testcases: testcases,
+		Procedures: procedures, Results: r}), "Test execution")
+	for _, want := range []string{
+		"| SR_1@1.1.1 | TC_1@1.1.1 | TestOne | passed |",
+		"| SR_2@1.1.1 |  | TestTwo | failed |",
+	} {
+		if !strings.Contains(execution, want) {
+			t.Errorf("Test execution has no %q:\n%s", want, execution)
+		}
+	}
+}
+
+// Where no go.mod lies in dir or above it, there is no module, and the directory is dir.
+func TestADirWithNoGoModAnywhereHasNoModule(t *testing.T) {
+	if module, modRoot := ModuleOf(t.TempDir(), "sub/x"); module != "" || modRoot != filepath.Join("sub", "x") {
+		t.Errorf("ModuleOf = %q, %q; want no module and sub/x", module, modRoot)
+	}
+}

@@ -9,7 +9,7 @@ documents:
   level: r5
   object_version: '54.1.1'
   object_hash: '30f95b8'
-  status: draft
+  status: approved
   verification_method: [review]
 - name: sbom/sbom.md
   type: document

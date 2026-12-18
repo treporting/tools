@@ -643,7 +643,7 @@ tags before a baseline:
 ```
 
 The tests of a repo may read another repo than the one whose schemas the steps read: those of
-trace hold the routes of the reporter against `architecture/rest-api.json` of
+trace hold the routes of the reporter against `architecture/rest-api-trace.json` of
 specs-and-deploy-product. The caller names that repo with `tests-above` and its tag with
 `tests-above-ref` (SR_135). The jobs of `build.yml` then read it as their repo above; the schemas and
 `levels.yaml` stay those of `above`. `start` fails where `tests-above-ref` names no tag of it.
@@ -873,3 +873,4 @@ run of the job `test`, kept as artifacts of the run.
 | 51.1.1 | 2026-12-15 | schemacheck: a compose file of docker is not checked | #84 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 52.1.1 | 2026-12-15 | build steps: the input base | #88 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 53.1.1 | 2026-12-15 | baseline: the repo the tests read | #94 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 54.1.1 | 2026-12-18 | baseline: rest-api-trace.json, the new name of the contract of reporter-trace | #119 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

@@ -4,7 +4,7 @@
 //	objectcode -binary file -main ./path/of/main [-coverprofile file] [-commit sha] [-root dir]
 //	objectcode -bundle file -dir folder -coverage coverage-final.json [-sourcemap file]
 //	           [-tool name]... [-config file]... [-modules dir] [-node version] [-commit sha] [-root dir]
-//	objectcode -document [-label x.y.z -ticket number] [-root dir] section.md...
+//	objectcode -document [-label x.y.z -ticket number] [-root dir] [-dir subsystem] section.md...
 //
 // For a Go binary it lists the functions of the packages of the module the main package is built
 // from, reads their machine code from the binary by `go tool objdump`, and their coverage from the
@@ -19,8 +19,9 @@
 // Where the coverage file or the source map is not there, the section of the bundle is its head and a
 // note that says which. It writes the section to the standard output.
 //
-// With -document it writes the object code report as testreports/object-code.md in root from the
-// sections given, in their order, with the label and the ticket, or the ticket alone. It keeps the rows of the Change
+// With -document it writes the object code report of a subsystem as <dir>/testreports/object-code.md
+// in root, testreports/object-code.md where -dir is empty, from the sections given, in their order,
+// with the label and the ticket, or the ticket alone. It keeps the rows of the Change
 // history of a report that is there, and adds one. It sets the entry of the report in documents.yaml
 // of the repo: the version of the new row, the hash of the file written, completed and generated.
 package main
@@ -56,14 +57,14 @@ func main() {
 	coverprofile := flag.String("coverprofile", "", "the coverage profile of the run of the Go tests; none where empty")
 	bundle := flag.String("bundle", "", "the JavaScript bundle")
 	sourceMap := flag.String("sourcemap", "", "the source map of the bundle; <bundle>.map where empty")
-	dir := flag.String("dir", "", "the folder of the project that built the bundle, from root")
+	dir := flag.String("dir", "", "the folder of the project that built the bundle, from root; with -document, the folder of the subsystem")
 	coverage := flag.String("coverage", "", "the coverage file of istanbul of the run of the JavaScript tests")
 	modules := flag.String("modules", "", "the node_modules of the project; <dir>/node_modules where empty")
 	node := flag.String("node", "", "the version of node; that of node on the PATH where empty")
 	var tools, configs list
 	flag.Var(&tools, "tool", "a tool that built the bundle, by the name of its package, such as webpack; may be given more than once")
 	flag.Var(&configs, "config", "a file of the configuration of the tools; may be given more than once")
-	document := flag.Bool("document", false, "write testreports/object-code.md from the sections given as arguments")
+	document := flag.Bool("document", false, "write <dir>/testreports/object-code.md from the sections given as arguments")
 	label := flag.String("label", "", "the label of the baseline, such as 1.2.0")
 	ticket := flag.String("ticket", "", "the number of the ticket of the baseline, such as 438")
 	flag.Parse()
@@ -74,7 +75,7 @@ func main() {
 	}
 	switch {
 	case *document && *binary == "" && *bundle == "":
-		writeDocument(abs, *label, *ticket, flag.Args())
+		writeDocument(abs, *dir, *label, *ticket, flag.Args())
 	case *binary != "" && *mainPkg != "" && *bundle == "":
 		fmt.Print(goBinary(abs, *binary, *mainPkg, *coverprofile, *commit))
 	case *bundle != "" && *dir != "" && *coverage != "" && *binary == "":
@@ -188,8 +189,8 @@ func exists(path string) bool {
 // writeDocument writes the object code report from the files of the sections, and its entry in
 // documents.yaml.
 //
-// @implements SR_120@1.1.1, SR_121@1.1.1
-func writeDocument(root, label, ticket string, files []string) {
+// @implements SR_120@2.1.1, SR_121@2.1.1
+func writeDocument(root, dir, label, ticket string, files []string) {
 
 	if err := report.Flags(label, ticket); err != nil {
 		fail(err)
@@ -202,8 +203,8 @@ func writeDocument(root, label, ticket string, files []string) {
 		}
 		sections = append(sections, string(data))
 	}
-	const name = "testreports/object-code.md"
-	path := filepath.Join(root, filepath.FromSlash(name))
+	name := filepath.ToSlash(filepath.Join(dir, "testreports", "object-code.md"))
+	file := filepath.Join(root, filepath.FromSlash(name))
 	documentsPath := filepath.Join(root, "documents.yaml")
 	documents, err := os.ReadFile(documentsPath) // #nosec G304 -- the path comes from the user of the tool
 	if err != nil {
@@ -214,7 +215,7 @@ func writeDocument(root, label, ticket string, files []string) {
 		fail(err)
 	}
 	date := time.Now().Format("2006-01-02")
-	old, _ := os.ReadFile(path) // #nosec G304 -- the path comes from the user of the tool; a report that is not there has no rows to keep
+	old, _ := os.ReadFile(file) // #nosec G304 -- the path comes from the user of the tool; a report that is not there has no rows to keep
 	md := []byte(write.Markdown(write.Document{
 		Label:    label,
 		Commit:   head(root),
@@ -222,16 +223,16 @@ func writeDocument(root, label, ticket string, files []string) {
 		Sections: sections,
 		History:  append(report.History(old), row(next, date, label, ticket)),
 	}))
-	if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
+	if err := os.MkdirAll(filepath.Dir(file), 0o750); err != nil {
 		fail(err)
 	}
-	if err := os.WriteFile(path, md, 0o600); err != nil {
+	if err := os.WriteFile(file, md, 0o600); err != nil {
 		fail(err)
 	}
 	if err := os.WriteFile(documentsPath, create.EntryOf(documents, name, next, create.Hash(md)), 0o600); err != nil { // #nosec G703 -- the path comes from the user of the tool
 		fail(err)
 	}
-	fmt.Fprintf(os.Stderr, "%s written: %d sections, version %s\n", path, len(sections), next)
+	fmt.Fprintf(os.Stderr, "%s written: %d sections, version %s\n", file, len(sections), next)
 }
 
 // row is the row of the Change history this run adds; with a ticket but without a label, it names the

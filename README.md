@@ -751,17 +751,21 @@ its own root, and by the names of its describe blocks before its own.
 
 ## objectcode
 
-Writes the object code report as `testreports/object-code.md` (TOOL_35; SR_115 to SR_120 in
-[software-requirements.yaml](software-requirements.yaml)): for each build output of the repo a
-section with a row per function of its source code - whether it is in the output, the hash of its
+Writes the object code report of each subsystem as `<subsystem>/testreports/object-code.md` (TOOL_35;
+SR_115 to SR_120 in [software-requirements.yaml](software-requirements.yaml)): for each build output
+of the subsystem a section with a row per function of its source code - whether it is in the output, the hash of its
 code there, and its coverage by the tests. A Go binary is read by `go tool objdump`, its coverage
 from the coverage profile of `go test`. A JavaScript bundle is read by its source map, the
 functions of the source and their coverage from the `coverage-final.json` of istanbul, as Vitest
 writes it. A bundle without its source map or without the coverage gets its head and a note that
-says which; the report does not fail on it.
+says which; the report does not fail on it. A subsystem is a folder that holds `testcases/`, as for
+the test reports, and a build output belongs to the one whose folder holds its main package or its
+bundle, the innermost where they nest: in trace `extractor/` for extractor-trace and extractyaml,
+in tools the root. An output in no subsystem is in no report.
 
 A call writes the section of one output to the standard output; `-document` makes the report of
-the sections given, and sets its entry in `documents.yaml`:
+the sections given below the folder `-dir`, the root where it is empty, and sets its entry in
+`documents.yaml`:
 
 ```bash
 cd tools
@@ -769,13 +773,14 @@ go build -o annotationcheck ./annotation/cmd/annotationcheck
 go test -tags integration -coverpkg=./... -coverprofile=cover.out ./...
 go run ./objectcode/cmd/objectcode -binary annotationcheck -main ./annotation/cmd/annotationcheck \
   -coverprofile cover.out >annotationcheck.md
-go run ./objectcode/cmd/objectcode -document annotationcheck.md
+go run ./objectcode/cmd/objectcode -document -dir . annotationcheck.md
 ```
 
 In the build steps, the outputs are every main package of each Go module, and every `.js` that
 `npm run build` leaves in a package and git does not track. The tools a bundle names are those of
 webpack, vite, rollup, esbuild, @babel/core and terser in its `node_modules`, its configuration the
-files `*.config.*` and `.babelrc` of the package:
+files `*.config.*` and `.babelrc` of the package. Each section goes into `$SECTIONS/<subsystem>/`,
+and `baseline.sh` makes a report of each of these folders:
 
 ```bash
 OUTPUTS=/tmp/oc/outputs ../tools/.github/build/steps.sh build
@@ -789,10 +794,10 @@ SR_122), a reusable workflow that each repo calls with a workflow of its own, in
 given:
 
 - by the label `object-code` on a ticket of the repo: the head of `main` as the ticket event names
-  it. It pushes the report on the branch `<ticket number>-object-code` and opens a pull request
+  it. It pushes the report of each subsystem on the branch `<ticket number>-object-code` and opens a pull request
   naming the ticket, with a token of the GitHub App `treporting-baseline`. It fails where the branch
   exists.
-- by hand - Actions, ticket-object-code, Run workflow - with a commit or tag: the report is the
+- by hand - Actions, ticket-object-code, Run workflow - with a commit or tag: the reports are the
   artifact `object-code-report` of the run, and nothing is written to the repo. It fails where the
   commit or tag does not exist.
 
@@ -874,3 +879,4 @@ run of the job `test`, kept as artifacts of the run.
 | 52.1.1 | 2026-12-15 | build steps: the input base | #88 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 53.1.1 | 2026-12-15 | baseline: the repo the tests read | #94 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 54.1.1 | 2026-12-18 | baseline: rest-api-trace.json, the new name of the contract of reporter-trace | #119 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 55.1.1 | 2026-12-19 | objectcode: the object code report of each subsystem below its folder | #121 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

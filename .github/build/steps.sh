@@ -19,8 +19,8 @@
 # that npm run build leaves and git does not track, with its .map - and lists them in
 # OUTPUTS/outputs.txt. Where COVERAGE names a directory, test writes there the coverage profile of
 # each run of the Go tests and the coverage-final.json of the tests of each package, by Vitest.
-# objectcode writes from both the section of each build output into SECTIONS, and exits with 2 where
-# it cannot.
+# objectcode writes from both the section of each build output into SECTIONS, in the folder of its
+# subsystem there, and exits with 2 where it cannot.
 #
 # It needs go, golangci-lint v2 and deadcode on the PATH, gotestsum where JUNIT is set, and node with
 # npm where there is a JavaScript package.
@@ -48,7 +48,7 @@ slug() {
 	fi
 }
 
-#	@implements SR_51@1.1.1, SR_52@1.1.1, SR_120@1.1.1
+#	@implements SR_51@1.1.1, SR_52@1.1.1, SR_120@2.1.1
 build() {
 	for m in $(modules); do
 		run "$m" go build ./...
@@ -76,7 +76,7 @@ output() {
 #	binaries <module>: build each main package of the module, and list it in $OUTPUTS/outputs.txt as
 #	binary <file> <module> <main package>
 #
-#	@implements SR_120@1.1.1
+#	@implements SR_120@2.1.1
 binaries() {
 	local m="$1" root dir main bin
 	root="$(cd "$m" && pwd)"
@@ -92,7 +92,7 @@ binaries() {
 #	bundles <package>: list each bundle of the package in $OUTPUTS/outputs.txt as bundle <file>
 #	<package>
 #
-#	@implements SR_120@1.1.1
+#	@implements SR_120@2.1.1
 bundles() {
 	local p="$1" f files
 	for f in $( (cd "$p" && git ls-files --others --exclude-standard -- '*.js' &&
@@ -158,7 +158,7 @@ vitest() {
 	run "$p" npm test -- --reporter=default --reporter=junit "--outputFile.junit=$JUNIT/$name" "$@"
 }
 
-#	@implements SR_55@1.1.1, SR_56@1.1.1, SR_120@1.1.1, SR_134@1.1.1
+#	@implements SR_55@1.1.1, SR_56@1.1.1, SR_120@2.1.1, SR_134@1.1.1
 test() {
 	local unit integration coverage scope="" pkgs timeout=30m
 	[ -z "${COVERAGE:-}" ] || mkdir -p "$COVERAGE"
@@ -258,12 +258,31 @@ profile() {
 	done
 }
 
+#	subsystem <path>: the subsystem a path from the root lies in - the innermost folder of it or above
+#	it that holds testcases/, . for the root - or nothing where none does
+subsystem() {
+	local p="${1#./}"
+	p="${p%/}"
+	while [ -n "$p" ] && [ "$p" != . ]; do
+		if [ -d "$p/testcases" ]; then
+			echo "$p"
+			return
+		fi
+		case "$p" in
+		*/*) p="${p%/*}" ;;
+		*) p="" ;;
+		esac
+	done
+	[ ! -d testcases ] || echo .
+}
+
 #	objectcode: write the section of each build output listed in $OUTPUTS/outputs.txt, with the
-#	coverage in $COVERAGE, into $SECTIONS as <n>.md, in the order of the list
+#	coverage in $COVERAGE, into $SECTIONS/<subsystem>/ as <n>.md, in the order of the list - the
+#	subsystem of its main package or of its bundle; an output in none has no section
 #
-#	@implements SR_120@1.1.1
+#	@implements SR_120@2.1.1
 objectcode() {
-	local bin n=0 kind file dir main section cover flags t c
+	local bin n=0 kind file dir main section cover flags t c sub
 	bin="$(tool objectcode/cmd/objectcode)"
 	OUTPUTS="$(cd "$OUTPUTS" && pwd)" || exit 2
 	COVERAGE="$(mkdir -p "$COVERAGE" && cd "$COVERAGE" && pwd)" || exit 2
@@ -274,8 +293,18 @@ objectcode() {
 	fi
 	while read -r kind file dir main <&3; do
 		n=$((n + 1))
-		section="$SECTIONS/$(printf '%03d' "$n").md"
-		echo "== $dir: $kind $file"
+		if [ "$kind" = binary ]; then
+			sub="$(subsystem "${dir%/}/${main#./}")"
+		else
+			sub="$(subsystem "$dir")"
+		fi
+		if [ -z "$sub" ]; then
+			echo "== $dir: $kind $file, in no subsystem: no section"
+			continue
+		fi
+		mkdir -p "$SECTIONS/$sub"
+		section="$SECTIONS/$sub/$(printf '%03d' "$n").md"
+		echo "== $dir: $kind $file, subsystem $sub"
 		case "$kind" in
 		binary)
 			cover="$(mktemp)"

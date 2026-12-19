@@ -18,14 +18,15 @@
 #	      above-ref: T0471
 #	    secrets: inherit
 #
-# By the label, it builds and tests the head of main as the ticket event names it, writes
-# testreports/object-code.md with the ticket, pushes it on the branch <ticket number>-object-code
+# By the label, it builds and tests the head of main as the ticket event names it, writes the report
+# of each subsystem, <subsystem>/testreports/object-code.md, with the ticket, pushes them on the
+# branch <ticket number>-object-code
 # and opens a pull request naming the ticket, with a token of the GitHub App treporting-baseline, so
 # that the pull request runs the checks of the repo. By hand, it builds and tests the commit or tag,
 # writes the report and keeps it as the artifact object-code-report of the run; it fails where the
 # commit or tag does not exist. See README.md of tools, section objectcode.
 #
-# @implements SR_121@1.1.1, SR_122@1.1.1
+# @implements SR_121@2.1.1, SR_122@1.1.1
 name: object-code
 
 on:
@@ -148,12 +149,18 @@ jobs:
           #	a commit before the repo had documents.yaml: the report has no entry to set there
           [ -f documents.yaml ] || : >documents.yaml
           (cd .build-steps && go build -o "$RUNNER_TEMP/objectcode" ./objectcode/cmd/objectcode)
-          "$RUNNER_TEMP/objectcode" -document -root . ${TICKET:+-ticket "$TICKET"} "$SECTIONS"/*.md
+          #	a report per subsystem, from its sections in $SECTIONS/<subsystem>/
+          (cd "$SECTIONS" && find . -name '*.md' -exec dirname {} \; | sed 's#^\./##' | sort -u) | while IFS= read -r sub; do
+            "$RUNNER_TEMP/objectcode" -document -root . -dir "$sub" ${TICKET:+-ticket "$TICKET"} "$SECTIONS/$sub"/*.md
+          done
       - uses: actions/upload-artifact@v7
         if: needs.start.outputs.branch == ''
         with:
           name: object-code-report
-          path: testreports/object-code.md
+          path: |
+            **/testreports/object-code.md
+            !.build-steps/**
+            !.above/**
           if-no-files-found: error
       - name: the pull request
         if: needs.start.outputs.branch != ''
@@ -167,7 +174,8 @@ jobs:
           git config user.name "${APP}[bot]"
           git config user.email "${APP}[bot]@users.noreply.github.com"
           git switch -c "$BRANCH"
-          git add testreports/object-code.md documents.yaml
+          find . -path '*/testreports/object-code.md' -not -path './.build-steps/*' -not -path './.above/*' -exec git add {} +
+          git add documents.yaml
           git commit -m "Object code report" -m "Part of #$TICKET"
           git push origin "$BRANCH"
           gh pr create --base main --head "$BRANCH" --title "Object code report" --body "Part of #$TICKET

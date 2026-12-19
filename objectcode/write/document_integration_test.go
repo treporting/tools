@@ -103,3 +103,32 @@ func TestDocumentWithALabelWithoutATicketFails(t *testing.T) {
 		t.Errorf("objectcode wrote a report with a label without a ticket:\n%s", out)
 	}
 }
+
+// The report of a subsystem lies below its folder, and its entry in documents.yaml names it there.
+//
+// @verifies SR_120@2.1.1, SR_121@2.1.1
+func TestDocumentOfASubsystemBelowItsFolder(t *testing.T) {
+
+	bin := objectcode(t)
+	root, section := repo(t)
+	if out, err := exec.Command(bin, "-document", "-root", root, "-dir", "extractor", "-ticket", "37", section).CombinedOutput(); err != nil { // #nosec G204 -- the arguments come from the test
+		t.Fatalf("objectcode: %v\n%s", err, out)
+	}
+	md, err := os.ReadFile(filepath.Join(root, "extractor", "testreports", "object-code.md")) // #nosec G304 -- a folder of the test
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(md), "## a\n") {
+		t.Errorf("the report is\n%s", md)
+	}
+	if _, err := os.Stat(filepath.Join(root, "testreports", "object-code.md")); err == nil {
+		t.Error("a report of the subsystem is written at the root too")
+	}
+	documents, err := os.ReadFile(filepath.Join(root, "documents.yaml")) // #nosec G304 -- a folder of the test
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(documents), "- name: extractor/testreports/object-code.md\n  type: document\n  object_version: '1.1.1'\n") {
+		t.Errorf("documents.yaml is\n%s", documents)
+	}
+}

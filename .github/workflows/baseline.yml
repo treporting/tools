@@ -26,7 +26,7 @@
 # specs-and-deploy-process, section Baseline.
 #
 # @implements SR_61@1.1.2, SR_62@1.1.2, SR_63@1.1.2, SR_64@1.1.2, SR_65@1.1.2, SR_99@2.1.2
-# @implements SR_111@1.1.1, SR_112@1.1.1, SR_120@1.1.1, SR_135@1.1.1
+# @implements SR_111@1.1.1, SR_112@1.1.1, SR_120@2.1.1, SR_135@1.1.1
 name: baseline
 
 on:

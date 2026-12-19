@@ -3,7 +3,7 @@
 # object-code.yml; see README.md, section objectcode. The repo above is taken at the tag of its
 # baseline, above-ref, as in ticket-baseline.yml.
 #
-# @implements SR_121@1.1.1, SR_122@1.1.1
+# @implements SR_121@2.1.1, SR_122@1.1.1
 name: ticket-object-code
 
 on:

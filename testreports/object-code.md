@@ -1,19 +1,19 @@
 # Object code report
 
-Each function of the source code of each build output of the repo: whether it is in the
-output, the hash of its code there and its coverage by the tests. It is written by the tool
+Each function of the source code of each build output of the subsystem: whether it is in
+the output, the hash of its code there and its coverage by the tests. It is written by the tool
 objectcode (TOOL_35) and not edited by hand.
 
 ## Build
 
-- Label: T051.4
-- Commit: e16559f
-- Date: 2026-12-16
+- Label: T051.5
+- Commit: e6bb6a2
+- Date: 2026-12-19
 
 ## annotationcheck
 
 - Binary: annotationcheck (annotation/cmd/annotationcheck)
-- Go go1.25.0, linux/amd64, commit e16559f
+- Go go1.25.0, linux/amd64, commit e6bb6a2
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## licencecheck
 
 - Binary: licencecheck (licence/cmd/licencecheck)
-- Go go1.25.0, linux/amd64, commit e16559f
+- Go go1.25.0, linux/amd64, commit e6bb6a2
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -76,7 +76,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## linkcheck
 
 - Binary: linkcheck (link/cmd/linkcheck)
-- Go go1.25.0, linux/amd64, commit e16559f
+- Go go1.25.0, linux/amd64, commit e6bb6a2
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -132,7 +132,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## objectcode
 
 - Binary: objectcode (objectcode/cmd/objectcode)
-- Go go1.25.0, linux/amd64, commit e16559f
+- Go go1.25.0, linux/amd64, commit e6bb6a2
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -157,10 +157,10 @@ objectcode (TOOL_35) and not edited by hand.
 | objectcode/cmd/objectcode/main.go@jsBundle | main.jsBundle | yes | 13661b91 | no | 0/39 |
 | objectcode/cmd/objectcode/main.go@list.Set | main.(*list).Set | yes | 582b006e | no | 0/2 |
 | objectcode/cmd/objectcode/main.go@list.String | main.(*list).String | yes | bbac04ab | no | 0/1 |
-| objectcode/cmd/objectcode/main.go@main | main.main | yes | 598af42e | no | 0/26 |
+| objectcode/cmd/objectcode/main.go@main | main.main | yes | ee7fe2c7 | no | 0/26 |
 | objectcode/cmd/objectcode/main.go@row | main.row | yes | ada09c15 | no | 0/3 |
 | objectcode/cmd/objectcode/main.go@version | main.version | yes | 4c6ad5eb | no | 0/15 |
-| objectcode/cmd/objectcode/main.go@writeDocument | main.writeDocument | yes | 550e047b | no | 0/27 |
+| objectcode/cmd/objectcode/main.go@writeDocument | main.writeDocument | yes | a133362e | no | 0/27 |
 | objectcode/write/bundle.go@Code.Find | github.com/treporting/tools/objectcode/write.(*Code).Find | yes | fddce620 | yes | 10/11 |
 | objectcode/write/bundle.go@Code.functionOf | github.com/treporting/tools/objectcode/write.(*Code).functionOf | yes | 607d1458 | yes | 10/13 |
 | objectcode/write/bundle.go@Code.index | github.com/treporting/tools/objectcode/write.(*Code).index | yes | 686fc8b9 | yes | 15/17 |
@@ -187,7 +187,7 @@ objectcode (TOOL_35) and not edited by hand.
 | objectcode/write/disassemble.go@Objdump | github.com/treporting/tools/objectcode/write.Objdump | yes | 93a571a2 | yes | 12/13 |
 | objectcode/write/disassemble.go@ReadObjdump | github.com/treporting/tools/objectcode/write.ReadObjdump | yes | 8242424b | yes | 18/19 |
 | objectcode/write/disassemble.go@unnamed | - | no | - | yes | 4/4 |
-| objectcode/write/document.go@Markdown | github.com/treporting/tools/objectcode/write.Markdown | yes | 4cafe231 | yes | 19/19 |
+| objectcode/write/document.go@Markdown | github.com/treporting/tools/objectcode/write.Markdown | yes | 7b11dbe0 | yes | 19/19 |
 | objectcode/write/section.go@Binary.Kind | github.com/treporting/tools/objectcode/write.Binary.Kind | yes | 9b4d408d | yes | 1/1 |
 | objectcode/write/section.go@Binary.Lines | github.com/treporting/tools/objectcode/write.Binary.Lines | yes | dfe5065c | yes | 1/1 |
 | objectcode/write/section.go@Binary.Title | github.com/treporting/tools/objectcode/write.Binary.Title | yes | b2863530 | yes | 1/1 |
@@ -296,7 +296,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## pdf
 
 - Binary: pdf (pdf/cmd/pdf)
-- Go go1.25.0, linux/amd64, commit e16559f
+- Go go1.25.0, linux/amd64, commit e6bb6a2
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -328,7 +328,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## approvalcheck
 
 - Binary: approvalcheck (review/cmd/approvalcheck)
-- Go go1.25.0, linux/amd64, commit e16559f
+- Go go1.25.0, linux/amd64, commit e6bb6a2
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -380,7 +380,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## reviewcheck
 
 - Binary: reviewcheck (review/cmd/reviewcheck)
-- Go go1.25.0, linux/amd64, commit e16559f
+- Go go1.25.0, linux/amd64, commit e6bb6a2
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -424,7 +424,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## reviewskeleton
 
 - Binary: reviewskeleton (review/cmd/reviewskeleton)
-- Go go1.25.0, linux/amd64, commit e16559f
+- Go go1.25.0, linux/amd64, commit e6bb6a2
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -457,7 +457,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## rulesetcheck
 
 - Binary: rulesetcheck (ruleset/cmd/rulesetcheck)
-- Go go1.25.0, linux/amd64, commit e16559f
+- Go go1.25.0, linux/amd64, commit e6bb6a2
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -472,7 +472,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## sbom
 
 - Binary: sbom (sbom/cmd/sbom)
-- Go go1.25.0, linux/amd64, commit e16559f
+- Go go1.25.0, linux/amd64, commit e6bb6a2
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -535,7 +535,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## schemacheck
 
 - Binary: schemacheck (schema/cmd/schemacheck)
-- Go go1.25.0, linux/amd64, commit e16559f
+- Go go1.25.0, linux/amd64, commit e6bb6a2
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -550,7 +550,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## testreport
 
 - Binary: testreport (testreport/cmd/testreport)
-- Go go1.25.0, linux/amd64, commit e16559f
+- Go go1.25.0, linux/amd64, commit e6bb6a2
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -670,7 +670,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## testscope
 
 - Binary: testscope (testscope/cmd/testscope)
-- Go go1.25.0, linux/amd64, commit e16559f
+- Go go1.25.0, linux/amd64, commit e6bb6a2
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -691,7 +691,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## uplinkcheck
 
 - Binary: uplinkcheck (uplink/cmd/uplinkcheck)
-- Go go1.25.0, linux/amd64, commit e16559f
+- Go go1.25.0, linux/amd64, commit e6bb6a2
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -737,3 +737,4 @@ objectcode (TOOL_35) and not edited by hand.
 | 6.1.1 | 2026-12-15 | T051.2 | #106 | objectcode ebd1959 |
 | 7.1.1 | 2026-12-16 | T051.3 | #111 | objectcode 562e7f7 |
 | 8.1.1 | 2026-12-16 | T051.4 | #115 | objectcode e16559f |
+| 9.1.1 | 2026-12-19 | T051.5 | #124 | objectcode e6bb6a2 |

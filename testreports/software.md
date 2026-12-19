@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: T051.4
-- Commit: e16559f
-- Date: 2026-12-16
+- Label: T051.5
+- Commit: e6bb6a2
+- Date: 2026-12-19
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000015455
+- Runner: GitHub Actions 1000016822
 - Go go1.25.0
 
 ## Original data
@@ -313,6 +313,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_116@1.1.1 | TC_179@1.1.1 | TestTheSectionNamesTheBundle | objectcode/write/bundle_test.go |
 | SR_116@1.1.1 | TC_180@1.1.1 | TestTheHashOfTheConfigurationSeesAnOption | objectcode/write/bundle_test.go |
 | SR_117@2.1.1 | TC_190@1.1.1 | TestMethodsOfTheSameNameInTwoClassesAreTwoRows | objectcode/write/bundle_test.go |
+| SR_120@2.1.1, SR_121@2.1.1 |  | TestDocumentOfASubsystemBelowItsFolder | objectcode/write/document_integration_test.go |
 | SR_115@1.1.1 | TC_178@1.1.1 | TestTheSectionNamesTheBinary | objectcode/write/objectcode_integration_test.go |
 | SR_117@2.1.1 | TC_181@1.2.1 | TestTheTableNamesEachFunction | objectcode/write/objectcode_integration_test.go |
 | SR_117@2.1.1 | TC_189@1.1.1 | TestMethodsOfTheSameNameOnTwoTypesAreTwoRows | objectcode/write/objectcode_integration_test.go |
@@ -583,6 +584,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_116@1.1.1 | TC_179@1.1.1 | TestTheSectionNamesTheBundle | passed |
 | SR_116@1.1.1 | TC_180@1.1.1 | TestTheHashOfTheConfigurationSeesAnOption | passed |
 | SR_117@2.1.1 | TC_190@1.1.1 | TestMethodsOfTheSameNameInTwoClassesAreTwoRows | passed |
+| SR_120@2.1.1, SR_121@2.1.1 |  | TestDocumentOfASubsystemBelowItsFolder | passed |
 | SR_115@1.1.1 | TC_178@1.1.1 | TestTheSectionNamesTheBinary | passed |
 | SR_117@2.1.1 | TC_181@1.2.1 | TestTheTableNamesEachFunction | passed |
 | SR_117@2.1.1 | TC_189@1.1.1 | TestMethodsOfTheSameNameOnTwoTypesAreTwoRows | passed |
@@ -813,3 +815,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 9.1.1 | 2026-12-15 | T051.2 | #106 | testreport ebd1959 |
 | 10.1.1 | 2026-12-16 | T051.3 | #111 | testreport 562e7f7 |
 | 11.1.1 | 2026-12-16 | T051.4 | #115 | testreport e16559f |
+| 12.1.1 | 2026-12-19 | T051.5 | #124 | testreport e6bb6a2 |

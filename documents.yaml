@@ -13,19 +13,19 @@ documents:
   verification_method: [review]
 - name: sbom/sbom.md
   type: document
-  object_version: '11.1.1'
-  object_hash: 'c17986b'
+  object_version: '12.1.1'
+  object_hash: 'f9695a3'
   status: completed
   verification_method: [generated]
 - name: testreports/software.md
   type: document
-  object_version: '11.1.1'
-  object_hash: 'baab4cc'
+  object_version: '12.1.1'
+  object_hash: '6bbd26d'
   status: completed
   verification_method: [generated]
 - name: testreports/object-code.md
   type: document
-  object_version: '8.1.1'
-  object_hash: '4d4d562'
+  object_version: '9.1.1'
+  object_hash: 'c46b6d4'
   status: completed
   verification_method: [generated]

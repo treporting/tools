@@ -1761,7 +1761,7 @@ testcases:
     Go: Test environment lists Go with its version, and neither Node.js nor Vitest'
   design_technique: equivalence partitioning
   target_ids: [SR_90@1.2.1]
-  status: draft
+  status: approved
   verification_method: [review]
 - object_key: TC_223
   object_version: '1.1.1'
@@ -1769,5 +1769,5 @@ testcases:
     Vitest: Test environment lists Node.js and Vitest each with its version, and not Go'
   design_technique: equivalence partitioning
   target_ids: [SR_90@1.2.1]
-  status: draft
+  status: approved
   verification_method: [review]

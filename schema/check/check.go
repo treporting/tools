@@ -1,4 +1,5 @@
-// Package check checks every YAML file against the schema it names in its field schema (TOOL_5).
+// Package check checks every YAML file against the schema it names in its field schema, and every
+// requirement in it for a rationale beside an uplink (TOOL_5).
 package check
 
 import (
@@ -11,6 +12,7 @@ import (
 	"os/exec"
 	"path"
 	"path/filepath"
+	"sort"
 	"strings"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
@@ -65,10 +67,10 @@ next:
 }
 
 // Check checks each of the files, relative to root, against the schema its field schema names, and
-// answers every place where one does not match, and every file that names no schema or a schema
-// that is not there.
+// answers every place where one does not match, every file that names no schema or a schema that
+// is not there, and every requirement that names an uplink and gives a rationale as well.
 //
-// @implements SR_18@1.1.1, SR_19@1.1.1
+// @implements SR_18@1.1.1, SR_19@1.1.1, SR_136@1.1.1
 func Check(root string, files []string) ([]Finding, error) {
 	return CheckWithAbove(root, "", files)
 }
@@ -94,6 +96,7 @@ func CheckWithAbove(root, above string, files []string) ([]Finding, error) {
 		}
 
 		object, _ := doc.(map[string]any)
+		findings = append(findings, bothFindings(file, object)...)
 		name, _ := object["schema"].(string)
 		if name == "" {
 			findings = append(findings, Finding{file, "", "names no schema"})
@@ -136,6 +139,39 @@ func CheckWithAbove(root, above string, files []string) ([]Finding, error) {
 		}
 	}
 	return findings, nil
+}
+
+// bothFindings answers every object of a list at the top of a file, e.g. requirements or elements,
+// that has a key, names an uplink in source_ids and gives a rationale as well: a requirement names
+// its uplinks or gives a rationale, never both (formats.md of specs-and-deploy-process).
+//
+// @implements SR_136@1.1.1
+func bothFindings(file string, object map[string]any) []Finding {
+	var findings []Finding
+	for _, field := range sortedKeys(object) {
+		list, _ := object[field].([]any)
+		for i, item := range list {
+			entry, _ := item.(map[string]any)
+			key, _ := entry["object_key"].(string)
+			uplinks, _ := entry["source_ids"].([]any)
+			rationale, _ := entry["rationale"].(string)
+			if key != "" && len(uplinks) > 0 && strings.TrimSpace(rationale) != "" {
+				findings = append(findings, Finding{file, fmt.Sprintf("/%s/%d", field, i),
+					key + " names an uplink and gives a rationale, never both"})
+			}
+		}
+	}
+	return findings
+}
+
+// sortedKeys answers the keys of an object in their order, so that the findings come in one order.
+func sortedKeys(object map[string]any) []string {
+	keys := make([]string, 0, len(object))
+	for key := range object {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+	return keys
 }
 
 // compile reads the schema name, relative to root, and compiles it.

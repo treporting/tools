@@ -131,3 +131,38 @@ func TestWithoutTheRepoAboveItsSchemaIsNotThere(t *testing.T) {
 	}
 	expect(t, messages(findings), "names the schema schemas/t.schema.json, which is not there")
 }
+
+// @implements TC_224@1.1.1
+func TestARationaleBesideAnUplink(t *testing.T) {
+	dir := root(t, map[string]string{
+		"sr.yaml": "schema: schemas/t.schema.json\nlevel: r1\nitems:\n" +
+			"- object_key: SR_1\n  source_ids: [TOOL_5@1.1.4]\n" +
+			"- object_key: SR_2\n  source_ids: [TOOL_5@1.1.4]\n  rationale: because\n",
+	})
+	findings, err := Check(dir, []string{"sr.yaml"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := messages(findings)
+	if len(got) != 1 {
+		t.Fatalf("want one finding, got %q", got)
+	}
+	expect(t, got, "sr.yaml /items/1: SR_2 names an uplink and gives a rationale, never both")
+}
+
+// @implements TC_225@1.1.1
+func TestAnUplinkOrARationale(t *testing.T) {
+	dir := root(t, map[string]string{
+		"sr.yaml": "schema: schemas/t.schema.json\nlevel: r1\nitems:\n" +
+			"- object_key: SR_1\n  source_ids: [TOOL_5@1.1.4]\n  rationale: ''\n" +
+			"- object_key: SR_2\n  source_ids: []\n  rationale: because\n" +
+			"- object_key: SR_3\n  rationale: because\n",
+	})
+	findings, err := Check(dir, []string{"sr.yaml"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := messages(findings); len(got) != 0 {
+		t.Errorf("want no finding, got %q", got)
+	}
+}

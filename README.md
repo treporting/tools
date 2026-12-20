@@ -254,6 +254,10 @@ go run ./schema/cmd/schemacheck -root ../specs-and-deploy-process
 With `-above`, the root of the repo above, a schema this repo does not hold is taken from there
 (SR_107). Without it, such a schema is reported as not there.
 
+A requirement names its uplinks or gives a rationale, never both (formats.md of
+specs-and-deploy-process). schemacheck reports a requirement with both, with its file and its key
+(SR_136).
+
 A finding reads `requirements/tool-requirements.yaml /requirements/6/status: value must be one of
 'draft', 'review', 'approved', 'obsolete'`. The code is the component `schema`: the package
 `schema/check` and the command `schema/cmd/schemacheck`. Its dependencies are in devops.md.
@@ -882,3 +886,4 @@ run of the job `test`, kept as artifacts of the run.
 | 54.1.1 | 2026-12-18 | baseline: rest-api-trace.json, the new name of the contract of reporter-trace | #119 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 55.1.1 | 2026-12-19 | objectcode: the object code report of each subsystem below its folder | #121 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 56.1.1 | 2026-12-20 | testreport: the runtimes of each junit.xml with -runtimes, a test report lists only those of its tests | #117 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 57.1.1 | 2026-12-20 | schemacheck: a rationale beside an uplink | #118 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

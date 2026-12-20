@@ -1419,3 +1419,13 @@ requirements:
   safety: ''
   status: approved
   verification_method: [demonstration]
+- object_key: SR_136
+  object_version: '1.1.1'
+  component: schema
+  object_text: report every requirement that names an uplink in source_ids and gives a rationale as
+    well, with its file and its key
+  source_ids: [TOOL_5@1.1.4]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]

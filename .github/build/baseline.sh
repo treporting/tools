@@ -71,21 +71,17 @@ objectcodereport() {
 
 #	testreports <bin> <label> <ticket>: write with the testreport at <bin> the test report of each
 #	test level that has a file of test cases - testcases/<file>.yaml with its level in its head -
-#	from every junit.xml in $JUNIT, with Go and each runtime and test runner a .runtime file there names
+#	from every junit.xml in $JUNIT, each with the runtimes and test runners its .runtime file names
 #
 #	@implements SR_99@2.1.1, SR_90@1.2.1
 testreports() {
-	local bin="$1" label="$2" ticket="$3" file dir level xml runtime
+	local bin="$1" label="$2" ticket="$3" file dir level xml
 	local flags=()
 	for xml in "$JUNIT"/*.xml; do
 		[ -e "$xml" ] || continue
-		flags+=(-junit "$xml" -made-by "$(cat "${xml%.xml}.cmd")")
+		flags+=(-junit "$xml" -made-by "$(cat "${xml%.xml}.cmd")" -runtimes "${xml%.xml}.runtime")
 	done
 	[ ${#flags[@]} -gt 0 ] || return
-	flags+=(-runtime "Go $(go env GOVERSION)")
-	while IFS= read -r runtime; do
-		flags+=(-runtime "$runtime")
-	done < <(cat "$JUNIT"/*.runtime 2>/dev/null | sort -u)
 	for file in $(find . -path '*/testcases/*.yaml' -not -path '*/node_modules/*' -not -path '*/.*/*' | sort); do
 		dir="$(dirname "$(dirname "$file")")"
 		level="$(awk '/^level:/ {print $2; exit}' "$file")"

@@ -1,13 +1,16 @@
 // Command testreport writes the test report of a test level as testreports/<test level>.md beside
 // testcases/ (TOOL_34).
 //
-//	testreport -level r5tc -junit file -made-by command ... [-runtime "name version"]...
+//	testreport -level r5tc -junit file -made-by command [-runtimes file] ...
 //	           [-store] [-label x.y.z -ticket number] [-root dir] [-dir dir] [-levels file]
 //
 // It reads the result of each test from each junit.xml given, the test cases of the level from
 // testcases/, the name of the level from levels.yaml - at -levels, or in the root of the repo - and
 // the test procedures from the annotations of the files of tests under -dir. Each
-// -junit takes the -made-by given in the same place among them. With -store it copies each junit.xml
+// -junit takes the -made-by given in the same place among them, and the -runtimes there, where they
+// are given: a file of the runtimes and test runners its tests ran with, one per line, such as Go
+// go1.25.3. Test environment lists those of each junit.xml that holds a result of a test procedure
+// under -dir. With -store it copies each junit.xml
 // into testreports/ as <ts>_<test level>-<file>, and names them in testreports/<ts>_<test level>.yaml.
 // It keeps the rows of the Change history of a test report that is there, and adds
 // one. It sets the entry of the test report in documents.yaml of the repo: the version of the new
@@ -49,7 +52,7 @@ func main() {
 	var junits, madeBy, runtimes list
 	flag.Var(&junits, "junit", "a junit.xml of a run of the tests; may be given more than once")
 	flag.Var(&madeBy, "made-by", "the command that made the junit.xml given in the same place")
-	flag.Var(&runtimes, "runtime", "a runtime or test runner the tests ran with, with its version, such as \"Go go1.25.3\"")
+	flag.Var(&runtimes, "runtimes", "the file of the runtimes and test runners the tests of the junit.xml given in the same place ran with, one per line, such as Go go1.25.3")
 	flag.Parse()
 
 	if err := write.Flags(*label, *ticket); err != nil {
@@ -73,6 +76,9 @@ func main() {
 	if len(junits) == 0 || len(madeBy) != len(junits) {
 		fail(fmt.Errorf("give each -junit with its -made-by"))
 	}
+	if len(runtimes) != 0 && len(runtimes) != len(junits) {
+		fail(fmt.Errorf("give each -junit with its -runtimes, or none"))
+	}
 
 	testcases, err := os.ReadFile(filepath.Join(*root, *dir, "testcases", file+".yaml")) // #nosec G304 -- the path comes from the user of the tool, not from outside
 	if err != nil && !os.IsNotExist(err) {
@@ -84,6 +90,7 @@ func main() {
 	}
 
 	var results []write.Result
+	var runs []write.Run
 	var originals []create.Original
 	for i, j := range junits {
 		data, err := os.ReadFile(j) // #nosec G304 -- the path comes from the user of the tool, not from outside
@@ -95,6 +102,11 @@ func main() {
 			fail(fmt.Errorf("%s: %w", j, err))
 		}
 		results = append(results, r...)
+		run := write.Run{Results: r}
+		if len(runtimes) > 0 {
+			run.Runtimes = lines(runtimes[i])
+		}
+		runs = append(runs, run)
 		originals = append(originals, create.Original{File: filepath.Base(j), MadeBy: madeBy[i], StoredAt: "-", Data: data})
 	}
 
@@ -133,7 +145,7 @@ func main() {
 		Date:       date,
 		System:     runtime.GOOS + "/" + runtime.GOARCH,
 		Runner:     runner(),
-		Runtimes:   runtimes,
+		Runtimes:   write.RanWith(procedures, runs),
 		Originals:  reported(originals),
 		Testcases:  cases,
 		Procedures: procedures,
@@ -177,6 +189,21 @@ func reported(originals []create.Original) []write.Original {
 		rows = append(rows, write.Original{File: o.File, MadeBy: o.MadeBy, StoredAt: o.StoredAt})
 	}
 	return rows
+}
+
+// lines answers the lines of a file of runtimes that are not empty.
+func lines(file string) []string {
+	data, err := os.ReadFile(file) // #nosec G304 -- the path comes from the user of the tool, not from outside
+	if err != nil {
+		fail(err)
+	}
+	var out []string
+	for _, line := range strings.Split(string(data), "\n") {
+		if line = strings.TrimSpace(line); line != "" {
+			out = append(out, line)
+		}
+	}
+	return out
 }
 
 // gitFiles answers the files git knows under dir, relative to root.

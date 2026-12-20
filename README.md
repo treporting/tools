@@ -732,9 +732,10 @@ does. With `-store` it copies each junit.xml into `testreports/` beside the test
 cd tools
 go install gotest.tools/gotestsum@v1.12.3
 gotestsum --junitfile junit-go.xml -- -tags integration ./...
+echo "Go $(go env GOVERSION)" >junit-go.runtime
 go build -o testreport ./testreport/cmd/testreport
 ./testreport -root . -dir . -level r5tc -junit junit-go.xml \
-  -made-by "gotestsum --junitfile junit-go.xml -- -tags integration ./..." -runtime "Go $(go env GOVERSION)"
+  -made-by "gotestsum --junitfile junit-go.xml -- -tags integration ./..." -runtimes junit-go.runtime
 ```
 
 The code is the component `testreport`: the package `testreport/write` and the command
@@ -880,3 +881,4 @@ run of the job `test`, kept as artifacts of the run.
 | 53.1.1 | 2026-12-15 | baseline: the repo the tests read | #94 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 54.1.1 | 2026-12-18 | baseline: rest-api-trace.json, the new name of the contract of reporter-trace | #119 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 55.1.1 | 2026-12-19 | objectcode: the object code report of each subsystem below its folder | #121 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 56.1.1 | 2026-12-20 | testreport: the runtimes of each junit.xml with -runtimes, a test report lists only those of its tests | #117 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

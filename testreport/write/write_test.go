@@ -160,6 +160,47 @@ func TestEnvironmentNamesEachRuntimeWithItsVersion(t *testing.T) {
 	}
 }
 
+// runs answers the run of the tests of Go and that of Vitest, each with what it ran with.
+func runs(t *testing.T) []Run {
+	t.Helper()
+	var out []Run
+	for x, runtimes := range map[string][]string{goJUnit: {"Go go1.25.3"}, vitestJUnit: {"Node.js v22.11.0", "Vitest 5.0.3"}} {
+		r, err := ReadJUnit([]byte(x))
+		if err != nil {
+			t.Fatal(err)
+		}
+		out = append(out, Run{Results: r, Runtimes: runtimes})
+	}
+	return out
+}
+
+// only answers the test procedures of files that end in suffix.
+func only(procedures []Procedure, suffix string) []Procedure {
+	var out []Procedure
+	for _, p := range procedures {
+		if strings.HasSuffix(p.File, suffix) {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+// @implements TC_222@1.1.1
+func TestEnvironmentOfOnlyTheTestsOfGo(t *testing.T) {
+	got := RanWith(only(repo(t), ".go"), runs(t))
+	if strings.Join(got, ", ") != "Go go1.25.3" {
+		t.Errorf("ran with %v, want Go go1.25.3 alone", got)
+	}
+}
+
+// @implements TC_223@1.1.1
+func TestEnvironmentOfOnlyTheTestsOfVitest(t *testing.T) {
+	got := RanWith(only(repo(t), ".ts"), runs(t))
+	if len(got) != 2 || !strings.Contains(strings.Join(got, ","), "Node.js v22.11.0") || !strings.Contains(strings.Join(got, ","), "Vitest 5.0.3") {
+		t.Errorf("ran with %v, want Node.js v22.11.0 and Vitest 5.0.3, and not Go", got)
+	}
+}
+
 // @implements TC_139@2.2.1
 func TestOriginalDataWithoutStore(t *testing.T) {
 	data := section(report(t), "Original data")

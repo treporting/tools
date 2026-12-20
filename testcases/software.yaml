@@ -1771,3 +1771,19 @@ testcases:
   target_ids: [SR_90@1.2.1]
   status: approved
   verification_method: [review]
+- object_key: TC_224
+  object_version: '1.1.1'
+  object_text: 'a requirement with an uplink in source_ids and a rationale: schemacheck reports it
+    with its file and its key'
+  design_technique: equivalence partitioning
+  target_ids: [SR_136@1.1.1]
+  status: approved
+  verification_method: [review]
+- object_key: TC_225
+  object_version: '1.1.1'
+  object_text: 'a requirement with an uplink and no rationale, and one with a rationale and no
+    uplink: schemacheck reports neither'
+  design_technique: equivalence partitioning
+  target_ids: [SR_136@1.1.1]
+  status: approved
+  verification_method: [review]

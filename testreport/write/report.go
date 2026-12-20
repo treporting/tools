@@ -150,6 +150,47 @@ func verdicts(procedures []Procedure, results []Result) map[int]string {
 	return out
 }
 
+// Run is one junit.xml: the results of its tests, and each runtime and test runner they ran with,
+// with its version.
+type Run struct {
+	Results  []Result
+	Runtimes []string
+}
+
+// RanWith answers each runtime and test runner the test procedures ran with: those of every run that
+// holds a result of one of them, each once, in the order the runs give them. A run of the tests of
+// another directory adds none.
+//
+// @implements SR_90@1.2.1
+func RanWith(procedures []Procedure, runs []Run) []string {
+	var out []string
+	seen := map[string]bool{}
+	for _, run := range runs {
+		if !holds(procedures, run.Results) {
+			continue
+		}
+		for _, rt := range run.Runtimes {
+			if !seen[rt] {
+				seen[rt] = true
+				out = append(out, rt)
+			}
+		}
+	}
+	return out
+}
+
+// holds says whether one of the results is the result of one of the test procedures.
+func holds(procedures []Procedure, results []Result) bool {
+	for _, p := range procedures {
+		for _, r := range results {
+			if same(p, r) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // same says whether a result is the result of a test procedure: of Go by its package and name, of
 // Vitest by its file and the name of its test at the end of the name of the result.
 func same(p Procedure, r Result) bool {

@@ -125,8 +125,8 @@ lint() {
 }
 
 #	junit <module> <kind> <flags of go test>...: run the tests of a module with gotestsum, which writes
-#	their junit.xml into $JUNIT as <module>-<kind>.xml, and the command that made it beside it, as
-#	<module>-<kind>.cmd (SR_99)
+#	their junit.xml into $JUNIT as <module>-<kind>.xml, the command that made it beside it, as
+#	<module>-<kind>.cmd, and the Go they ran with, with its version, as <module>-<kind>.runtime (SR_99)
 junit() {
 	local m="$1" kind="$2" name cd=""
 	shift 2
@@ -139,6 +139,7 @@ junit() {
 	name="$name-$kind.xml"
 	mkdir -p "$JUNIT"
 	echo "${cd}gotestsum --junitfile $name -- $*" >"$JUNIT/${name%.xml}.cmd"
+	echo "Go $(cd "$m" && go env GOVERSION)" >"$JUNIT/${name%.xml}.runtime"
 	run "$m" gotestsum --junitfile "$JUNIT/$name" -- "$@"
 }
 

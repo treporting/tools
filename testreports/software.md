@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: T051.5
-- Commit: e6bb6a2
-- Date: 2026-12-19
+- Label: T052.0
+- Commit: ef40ded
+- Date: 2026-12-21
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000016822
+- Runner: GitHub Actions 1000018179
 - Go go1.25.0
 
 ## Original data
@@ -244,6 +244,10 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_134@1.1.1 | TC_219@1.1.1 | the repo of TC_218, a file of web changed: the job test tests web and no Go package | approved |
 | SR_36@2.1.1 | TC_220@1.1.1 | a Go module whose licence file is named License, in another case than LICENSE: sbom lists the licence of that file, on a file system that tells the cases apart | approved |
 | SR_88@2.1.1 | TC_221@1.1.1 | a -dir with no go.mod of its own below the go.mod of -root, and a junit.xml of go test of its package: testreport matches each result with its test procedure by the package below the module of that go.mod | approved |
+| SR_90@1.2.1 | TC_222@1.1.1 | a run with tests of Go and of Vitest, of which the directory holds only the tests of Go: Test environment lists Go with its version, and neither Node.js nor Vitest | approved |
+| SR_90@1.2.1 | TC_223@1.1.1 | a run with tests of Go and of Vitest, of which the directory holds only the tests of Vitest: Test environment lists Node.js and Vitest each with its version, and not Go | approved |
+| SR_136@1.1.1 | TC_224@1.1.1 | a requirement with an uplink in source_ids and a rationale: schemacheck reports it with its file and its key | approved |
+| SR_136@1.1.1 | TC_225@1.1.1 | a requirement with an uplink and no rationale, and one with a rationale and no uplink: schemacheck reports neither | approved |
 
 ## Test implementation
 
@@ -473,6 +477,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_19@1.1.1 | TC_96@1.1.1 | TestNoSchemaOrASchemaThatIsNotThere | schema/check/check_test.go |
 | SR_107@1.1.1 | TC_164@1.1.1 | TestASchemaIsTakenFromTheRepoAbove | schema/check/check_test.go |
 | SR_107@1.1.1 | TC_165@1.1.1 | TestWithoutTheRepoAboveItsSchemaIsNotThere | schema/check/check_test.go |
+| SR_136@1.1.1 | TC_224@1.1.1 | TestARationaleBesideAnUplink | schema/check/check_test.go |
+| SR_136@1.1.1 | TC_225@1.1.1 | TestAnUplinkOrARationale | schema/check/check_test.go |
 | SR_89@4.1.1, SR_106@1.1.1 | TC_161@1.2.1 | TestTitleNamesTheTestLevel | testreport/write/testreport_integration_test.go |
 | SR_106@1.1.1 | TC_162@1.1.1 | TestLevelsFromTheRootOrFromLevels | testreport/write/testreport_integration_test.go |
 | SR_106@1.1.1 | TC_163@1.1.1 | TestLevelNotNamedFails | testreport/write/testreport_integration_test.go |
@@ -482,6 +488,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_88@2.1.1 | TC_136@1.2.1 | TestReadsBothJUnitAndLinksTheProcedureToItsTestCase | testreport/write/write_test.go |
 | SR_89@4.1.1 | TC_137@2.3.1 | TestSectionsInTheirOrder | testreport/write/write_test.go |
 | SR_90@1.2.1 | TC_138@1.2.1 | TestEnvironmentNamesEachRuntimeWithItsVersion | testreport/write/write_test.go |
+| SR_90@1.2.1 | TC_222@1.1.1 | TestEnvironmentOfOnlyTheTestsOfGo | testreport/write/write_test.go |
+| SR_90@1.2.1 | TC_223@1.1.1 | TestEnvironmentOfOnlyTheTestsOfVitest | testreport/write/write_test.go |
 | SR_91@2.1.1, SR_104@1.1.1 | TC_139@2.2.1 | TestOriginalDataWithoutStore | testreport/write/write_test.go |
 | SR_92@1.2.1 | TC_140@2.2.1 | TestSpecificationListsTheTestCaseWithItsRequirement | testreport/write/write_test.go |
 | SR_93@1.2.1 | TC_141@1.2.1 | TestImplementationWithAndWithoutATestCase | testreport/write/write_test.go |
@@ -744,6 +752,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_19@1.1.1 | TC_96@1.1.1 | TestNoSchemaOrASchemaThatIsNotThere | passed |
 | SR_107@1.1.1 | TC_164@1.1.1 | TestASchemaIsTakenFromTheRepoAbove | passed |
 | SR_107@1.1.1 | TC_165@1.1.1 | TestWithoutTheRepoAboveItsSchemaIsNotThere | passed |
+| SR_136@1.1.1 | TC_224@1.1.1 | TestARationaleBesideAnUplink | passed |
+| SR_136@1.1.1 | TC_225@1.1.1 | TestAnUplinkOrARationale | passed |
 | SR_89@4.1.1, SR_106@1.1.1 | TC_161@1.2.1 | TestTitleNamesTheTestLevel | passed |
 | SR_106@1.1.1 | TC_162@1.1.1 | TestLevelsFromTheRootOrFromLevels | passed |
 | SR_106@1.1.1 | TC_163@1.1.1 | TestLevelNotNamedFails | passed |
@@ -753,6 +763,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_88@2.1.1 | TC_136@1.2.1 | TestReadsBothJUnitAndLinksTheProcedureToItsTestCase | passed |
 | SR_89@4.1.1 | TC_137@2.3.1 | TestSectionsInTheirOrder | passed |
 | SR_90@1.2.1 | TC_138@1.2.1 | TestEnvironmentNamesEachRuntimeWithItsVersion | passed |
+| SR_90@1.2.1 | TC_222@1.1.1 | TestEnvironmentOfOnlyTheTestsOfGo | passed |
+| SR_90@1.2.1 | TC_223@1.1.1 | TestEnvironmentOfOnlyTheTestsOfVitest | passed |
 | SR_91@2.1.1, SR_104@1.1.1 | TC_139@2.2.1 | TestOriginalDataWithoutStore | passed |
 | SR_92@1.2.1 | TC_140@2.2.1 | TestSpecificationListsTheTestCaseWithItsRequirement | passed |
 | SR_93@1.2.1 | TC_141@1.2.1 | TestImplementationWithAndWithoutATestCase | passed |
@@ -816,3 +828,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 10.1.1 | 2026-12-16 | T051.3 | #111 | testreport 562e7f7 |
 | 11.1.1 | 2026-12-16 | T051.4 | #115 | testreport e16559f |
 | 12.1.1 | 2026-12-19 | T051.5 | #124 | testreport e6bb6a2 |
+| 13.1.1 | 2026-12-21 | T052.0 | #131 | testreport ef40ded |

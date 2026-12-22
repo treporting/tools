@@ -1,5 +1,5 @@
 # Software requirements of the tools (r5). What explains them is in README.md.
-# Format: ../formats.md
+# Format: formats.md of specs-and-deploy-process
 schema: schemas/software-requirements.schema.json
 type: requirements
 level: r5

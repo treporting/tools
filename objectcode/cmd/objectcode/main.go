@@ -189,7 +189,7 @@ func exists(path string) bool {
 // writeDocument writes the object code report from the files of the sections, and its entry in
 // documents.yaml.
 //
-// @implements SR_120@2.1.1, SR_121@2.1.1
+// @implements SR_120@3.1.1, SR_121@2.1.1
 func writeDocument(root, dir, label, ticket string, files []string) {
 
 	if err := report.Flags(label, ticket); err != nil {

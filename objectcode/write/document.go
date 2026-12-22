@@ -16,7 +16,7 @@ type Document struct {
 // Markdown answers the object code report: the head of a document, the section Build, a section per
 // build output, and the Change history.
 //
-// @implements SR_120@2.1.1, SR_121@2.1.1
+// @implements SR_120@3.1.1, SR_121@2.1.1
 func Markdown(d Document) string {
 
 	var b strings.Builder

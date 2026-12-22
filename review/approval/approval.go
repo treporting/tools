@@ -28,6 +28,9 @@ type Git interface {
 	FileCommits(rev, path string) ([]string, error)
 	// Changed answers the files changed between base and HEAD.
 	Changed(base string) ([]string, error)
+	// Renames answers the files git finds renamed between the commit rev and the working tree, each
+	// by its path now with the path it had in rev.
+	Renames(rev string) (map[string]string, error)
 }
 
 // Finding is one approval that does not hold.
@@ -98,10 +101,17 @@ func CheckWithAbove(root, above, base string, git Git, index *review.Index) ([]F
 		return nil, err
 	}
 
+	renames := map[string]map[string]string{} // revision -> path now -> path there
+	before := func(revision, file string) string {
+		if _, ok := renames[revision]; !ok {
+			renames[revision], _ = git.Renames(revision)
+		}
+		return renames[revision][file]
+	}
 	var findings []Finding
 	for _, o := range append(requirements, docs...) {
 		if o.review {
-			findings = append(findings, checkReview(o, last.of(o, index), git)...)
+			findings = append(findings, checkReview(o, last.of(o, index), git, before)...)
 		}
 	}
 	versions, err := checkVersions(requirements, docs, git)
@@ -144,10 +154,11 @@ func checkVersions(requirements, docs []object, git Git) ([]Finding, error) {
 	return findings, nil
 }
 
-// checkReview answers what is wrong with the last review of an object that needs one.
+// checkReview answers what is wrong with the last review of an object that needs one. A file the
+// revision of the review has under another path, before tells, is read there.
 //
 // @implements SR_75@1.1.1, SR_76@1.1.1, SR_77@1.1.1, SR_85@1.1.1
-func checkReview(o object, r *result, git Git) []Finding {
+func checkReview(o object, r *result, git Git, before func(revision, file string) string) []Finding {
 
 	if r == nil {
 		return []Finding{{o.file, o.key, "approved, and no review result names it"}}
@@ -159,6 +170,11 @@ func checkReview(o object, r *result, git Git) []Finding {
 		return []Finding{{o.file, o.key, "the last review result that names it, " + r.path + ", is open"}}
 	}
 	data, err := git.Show(r.revision, o.file)
+	if err != nil {
+		if old := before(r.revision, o.file); old != "" {
+			data, err = git.Show(r.revision, old)
+		}
+	}
 	if err != nil {
 		return []Finding{{o.file, o.key, "the revision " + r.revision + " of " + r.path + " does not hold it"}}
 	}

@@ -290,6 +290,7 @@ objectcode() {
 	mkdir -p "$SECTIONS"
 	if [ ! -f "$OUTPUTS/outputs.txt" ]; then
 		echo "no build outputs"
+		coveragesections "$bin"
 		return
 	fi
 	while read -r kind file dir main <&3; do
@@ -329,6 +330,56 @@ objectcode() {
 			;;
 		esac
 	done 3<"$OUTPUTS/outputs.txt"
+	coveragesections "$bin"
+}
+
+#	coveragesections <bin>: write with the objectcode at <bin> the sections of the coverage report of
+#	each subsystem into $SECTIONS/<subsystem>/ - coverage-go.md from the coverage profile of the Go
+#	module that holds it, coverage-js-<package>.md from the coverage of each JavaScript package in
+#	it - each with the functions in its folder and in no subsystem inside it; none where it has none
+#
+#	@implements SR_137@1.1.1
+coveragesections() {
+	local bin="$1" sub m cover flags p section
+	for sub in $(subsystems); do
+		mkdir -p "$SECTIONS/$sub"
+		m="$(module "$sub")"
+		if [ -n "$m" ]; then
+			cover="$(mktemp)"
+			profile "$m" >"$cover"
+			flags=()
+			[ ! -s "$cover" ] || flags=(-coverprofile "$cover")
+			section="$SECTIONS/$sub/coverage-go.md"
+			"$bin" -root . -coverage-section go -dir "$sub" ${flags[@]+"${flags[@]}"} >"$section" || exit 2
+			rm -f "$cover"
+			[ -s "$section" ] || rm -f "$section"
+		fi
+		for p in $(packages); do
+			[ "$(subsystem "$p")" = "$sub" ] || continue
+			section="$SECTIONS/$sub/coverage-js-$(slug "$p").md"
+			"$bin" -root . -coverage-section js -dir "$sub" -coverage "$COVERAGE/$(slug "$p")/coverage-final.json" >"$section" || exit 2
+			[ -s "$section" ] || rm -f "$section"
+		done
+		echo "== $sub: coverage of $(find "$SECTIONS/$sub" -name 'coverage-*.md' | wc -l | tr -d ' ') languages and packages"
+	done
+}
+
+#	module <path>: the Go module a path from the root lies in - the innermost folder of it or above it
+#	that holds go.mod, . for the root - or nothing where none does
+module() {
+	local p="${1#./}"
+	p="${p%/}"
+	while [ -n "$p" ] && [ "$p" != . ]; do
+		if [ -f "$p/go.mod" ]; then
+			echo "./$p"
+			return
+		fi
+		case "$p" in
+		*/*) p="${p%/*}" ;;
+		*) p="" ;;
+		esac
+	done
+	[ ! -f go.mod ] || echo .
 }
 
 #	@implements SR_67@1.1.1

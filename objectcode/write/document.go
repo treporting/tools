@@ -24,21 +24,6 @@ func Markdown(d Document) string {
 	b.WriteString("Each function of the source code of each build output of the subsystem: whether it is in\n")
 	b.WriteString("the output, the hash of its code there and its coverage by the tests. It is written by the tool\n")
 	b.WriteString("objectcode (TOOL_35) and not edited by hand.\n\n")
-	label := d.Label
-	if label == "" {
-		label = "-"
-	}
-	b.WriteString("## Build\n\n")
-	b.WriteString("- Label: " + label + "\n")
-	b.WriteString("- Commit: " + d.Commit + "\n")
-	b.WriteString("- Date: " + d.Date + "\n")
-	for _, s := range d.Sections {
-		b.WriteString("\n" + strings.TrimSpace(s) + "\n")
-	}
-	b.WriteString("\n## Change history\n\n")
-	b.WriteString("| Version | Date | Change | Reason | By |\n|---|---|---|---|---|\n")
-	for _, h := range d.History {
-		b.WriteString(h + "\n")
-	}
+	writeBody(&b, d)
 	return b.String()
 }

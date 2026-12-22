@@ -50,6 +50,7 @@ baseline() {
 	fi
 	if [ -n "${SECTIONS:-}" ]; then
 		objectcodereport "$bin_objectcode" "$label" "$ticket"
+		coveragereport "$bin_objectcode" "$label" "$ticket"
 	fi
 }
 
@@ -61,32 +62,57 @@ objectcodereport() {
 	local sections s sub
 	while IFS= read -r sub; do
 		sections=()
-		for s in "$SECTIONS/$sub"/*.md; do
+		for s in "$SECTIONS/$sub"/[0-9]*.md; do
 			[ -e "$s" ] && sections+=("$s")
 		done
 		[ ${#sections[@]} -gt 0 ] || continue
 		run . "$1" -document -root . -dir "$sub" -label "$2" -ticket "$3" "${sections[@]}"
-	done < <(cd "$SECTIONS" && find . -name '*.md' -exec dirname {} \; | sed 's#^\./##' | sort -u)
+	done < <(cd "$SECTIONS" && find . -name '[0-9]*.md' -exec dirname {} \; | sed 's#^\./##' | sort -u)
 }
 
-#	testreports <bin> <label> <ticket>: write with the testreport at <bin> the test report of each
-#	test level that has a file of test cases - testcases/<file>.yaml with its level in its head -
-#	from every junit.xml in $JUNIT, each with the runtimes and test runners its .runtime file names
+#	coveragereport <bin> <label> <ticket>: write with the objectcode at <bin> the coverage report of
+#	each subsystem from its sections, $SECTIONS/<subsystem>/coverage-*.md, Go first
 #
-#	@implements SR_99@2.1.1, SR_90@1.2.1
+#	@implements SR_137@1.1.1
+coveragereport() {
+	local sections s sub
+	while IFS= read -r sub; do
+		sections=()
+		for s in "$SECTIONS/$sub"/coverage-go.md "$SECTIONS/$sub"/coverage-js-*.md; do
+			[ -e "$s" ] && sections+=("$s")
+		done
+		[ ${#sections[@]} -gt 0 ] || continue
+		run . "$1" -document -coverage-report -root . -dir "$sub" -label "$2" -ticket "$3" "${sections[@]}"
+	done < <(cd "$SECTIONS" && find . -name 'coverage-*.md' -exec dirname {} \; | sed 's#^\./##' | sort -u)
+}
+
+#	testreports <bin> <label> <ticket>: write with the testreport at <bin> the test reports of each
+#	subsystem - one for each test level it has a file of test cases of, testcases/<file>.yaml with its
+#	level in its head, and that of its software requirements (r5tc) where it has none - from every
+#	junit.xml in $JUNIT, each with the runtimes and test runners its .runtime file names
+#
+#	@implements SR_99@3.1.1, SR_90@1.2.1
 testreports() {
-	local bin="$1" label="$2" ticket="$3" file dir level xml
+	local bin="$1" label="$2" ticket="$3" sub file level xml files
 	local flags=()
 	for xml in "$JUNIT"/*.xml; do
 		[ -e "$xml" ] || continue
 		flags+=(-junit "$xml" -made-by "$(cat "${xml%.xml}.cmd")" -runtimes "${xml%.xml}.runtime")
 	done
 	[ ${#flags[@]} -gt 0 ] || return
-	for file in $(find . -path '*/testcases/*.yaml' -not -path '*/node_modules/*' -not -path '*/.*/*' | sort); do
-		dir="$(dirname "$(dirname "$file")")"
-		level="$(awk '/^level:/ {print $2; exit}' "$file")"
-		run . "$bin" -root . -dir "${dir#./}" -level "$level" -label "$label" -ticket "$ticket" \
-			-levels "${ABOVE:-.}/levels.yaml" "${flags[@]}"
+	for sub in $(subsystems); do
+		files="$(find "$sub/testcases" -maxdepth 1 -name '*.yaml' 2>/dev/null | sort)"
+		if [ -z "$files" ]; then
+			[ -f "$sub/requirements/software-requirements.yaml" ] || continue
+			run . "$bin" -root . -dir "$sub" -level r5tc -label "$label" -ticket "$ticket" \
+				-levels "${ABOVE:-.}/levels.yaml" "${flags[@]}"
+			continue
+		fi
+		for file in $files; do
+			level="$(awk '/^level:/ {print $2; exit}' "$file")"
+			run . "$bin" -root . -dir "$sub" -level "$level" -label "$label" -ticket "$ticket" \
+				-levels "${ABOVE:-.}/levels.yaml" "${flags[@]}"
+		done
 	done
 }
 

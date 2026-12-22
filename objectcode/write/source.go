@@ -50,6 +50,33 @@ func ListPackages(dir, main string) ([]Package, error) {
 	return readPackages(strings.NewReader(string(out)))
 }
 
+// ListAll lists the packages in dir and below it, by `go list -json ./...` in dir, none below
+// node_modules.
+//
+// @implements SR_137@1.1.1
+func ListAll(dir string) ([]Package, error) {
+
+	cmd := exec.Command("go", "list", "-json", "./...")
+	cmd.Dir = dir
+	out, err := cmd.Output()
+	if err != nil {
+		return nil, fmt.Errorf("go list ./... in %s: %w", dir, err)
+	}
+	var all []Package
+	decoder := json.NewDecoder(strings.NewReader(string(out)))
+	for decoder.More() {
+		var p Package
+		if err := decoder.Decode(&p); err != nil {
+			return nil, err
+		}
+		if strings.Contains(filepath.ToSlash(p.Dir)+"/", "/node_modules/") {
+			continue
+		}
+		all = append(all, p)
+	}
+	return all, nil
+}
+
 func readPackages(r io.Reader) ([]Package, error) {
 
 	var all []Package

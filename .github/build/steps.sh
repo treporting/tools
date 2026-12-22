@@ -48,7 +48,7 @@ slug() {
 	fi
 }
 
-#	@implements SR_51@1.1.1, SR_52@1.1.1, SR_120@2.1.1
+#	@implements SR_51@1.1.1, SR_52@1.1.1, SR_120@3.1.1
 build() {
 	for m in $(modules); do
 		run "$m" go build ./...
@@ -76,7 +76,7 @@ output() {
 #	binaries <module>: build each main package of the module, and list it in $OUTPUTS/outputs.txt as
 #	binary <file> <module> <main package>
 #
-#	@implements SR_120@2.1.1
+#	@implements SR_120@3.1.1
 binaries() {
 	local m="$1" root dir main bin
 	root="$(cd "$m" && pwd)"
@@ -92,7 +92,7 @@ binaries() {
 #	bundles <package>: list each bundle of the package in $OUTPUTS/outputs.txt as bundle <file>
 #	<package>
 #
-#	@implements SR_120@2.1.1
+#	@implements SR_120@3.1.1
 bundles() {
 	local p="$1" f files
 	for f in $( (cd "$p" && git ls-files --others --exclude-standard -- '*.js' &&
@@ -159,7 +159,7 @@ vitest() {
 	run "$p" npm test -- --reporter=default --reporter=junit "--outputFile.junit=$JUNIT/$name" "$@"
 }
 
-#	@implements SR_55@1.1.1, SR_56@1.1.1, SR_120@2.1.1, SR_134@1.1.1
+#	@implements SR_55@1.1.1, SR_56@1.1.1, SR_120@3.1.1, SR_134@1.1.1
 test() {
 	local unit integration coverage scope="" pkgs timeout=30m
 	[ -z "${COVERAGE:-}" ] || mkdir -p "$COVERAGE"
@@ -260,12 +260,12 @@ profile() {
 }
 
 #	subsystem <path>: the subsystem a path from the root lies in - the innermost folder of it or above
-#	it that holds testcases/, . for the root - or nothing where none does
+#	it that holds requirements/, . for the root - or nothing where none does
 subsystem() {
 	local p="${1#./}"
 	p="${p%/}"
 	while [ -n "$p" ] && [ "$p" != . ]; do
-		if [ -d "$p/testcases" ]; then
+		if [ -d "$p/requirements" ]; then
 			echo "$p"
 			return
 		fi
@@ -274,14 +274,14 @@ subsystem() {
 		*) p="" ;;
 		esac
 	done
-	[ ! -d testcases ] || echo .
+	[ ! -d requirements ] || echo .
 }
 
 #	objectcode: write the section of each build output listed in $OUTPUTS/outputs.txt, with the
 #	coverage in $COVERAGE, into $SECTIONS/<subsystem>/ as <n>.md, in the order of the list - the
 #	subsystem of its main package or of its bundle; an output in none has no section
 #
-#	@implements SR_120@2.1.1
+#	@implements SR_120@3.1.1
 objectcode() {
 	local bin n=0 kind file dir main section cover flags t c sub
 	bin="$(tool objectcode/cmd/objectcode)"

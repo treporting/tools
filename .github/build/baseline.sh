@@ -20,7 +20,7 @@ set -uo pipefail
 # shellcheck source=common.sh
 . "$(dirname "$0")/common.sh"
 
-#	@implements SR_63@1.1.1, SR_82@2.1.3, SR_120@2.1.1, SR_132@1.1.1
+#	@implements SR_63@1.1.1, SR_82@2.1.3, SR_120@3.1.1, SR_132@1.1.1
 baseline() {
 	local label="$1" ticket="$2" bin_sbom bin_licence bin_approval bin_link bin_testreport bin_objectcode kinds
 	shift 2
@@ -56,7 +56,7 @@ baseline() {
 #	objectcodereport <bin> <label> <ticket>: write with the objectcode at <bin> the object code report
 #	of each subsystem from its sections, $SECTIONS/<subsystem>/*.md, in the order of their names
 #
-#	@implements SR_120@2.1.1
+#	@implements SR_120@3.1.1
 objectcodereport() {
 	local sections s sub
 	while IFS= read -r sub; do

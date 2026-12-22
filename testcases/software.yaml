@@ -1793,5 +1793,5 @@ testcases:
     pull request moves to another path: annotationcheck reports no id'
   design_technique: equivalence partitioning
   target_ids: [SR_24@4.1.1]
-  status: draft
+  status: approved
   verification_method: [review]

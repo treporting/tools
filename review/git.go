@@ -30,6 +30,30 @@ func (g ExecGit) Show(rev, path string) ([]byte, error) {
 	return []byte(out), err
 }
 
+// Renames answers the files git finds renamed between the commit rev and the working tree, each by
+// its path now with the path it had in rev.
+func (g ExecGit) Renames(rev string) (map[string]string, error) {
+	out, err := g.run("diff", "--name-status", "--find-renames", "-z", rev)
+	if err != nil {
+		return nil, err
+	}
+	renames := map[string]string{}
+	fields := strings.Split(strings.TrimSuffix(out, "\x00"), "\x00")
+	for i := 0; i < len(fields); {
+		kind := fields[i]
+		switch {
+		case (strings.HasPrefix(kind, "R") || strings.HasPrefix(kind, "C")) && i+2 < len(fields):
+			if kind[0] == 'R' {
+				renames[fields[i+2]] = fields[i+1]
+			}
+			i += 3
+		default:
+			i += 2
+		}
+	}
+	return renames, nil
+}
+
 // FileCommits answers the commits up to rev that changed path, the newest first.
 func (g ExecGit) FileCommits(rev, path string) ([]string, error) {
 	out, err := g.run("log", "--format=%H", rev, "--", path)

@@ -20,6 +20,11 @@ func (f fakeGit) Show(rev, path string) ([]byte, error) {
 	return nil, os.ErrNotExist
 }
 
+// Renames answers none: the files of the base commit lie where the working tree has them.
+func (f fakeGit) Renames(rev string) (map[string]string, error) {
+	return nil, nil
+}
+
 const requirements = `schema: schemas/software-requirements.schema.json
 type: requirements
 level: r5

@@ -55,3 +55,37 @@ func TestApprovedInTheSamePullRequestDoesNotCount(t *testing.T) {
 		t.Errorf("want SR_1 refused as draft in the base commit, got %q", got)
 	}
 }
+
+// An id of a file of requirements the pull request moves is looked up in the base commit under the
+// path the file had there.
+//
+// @implements TC_226@1.1.1
+func TestAnIdOfAMovedFileIsInTheBaseCommit(t *testing.T) {
+
+	dir := write(t, map[string]string{
+		"tools/software-requirements.yaml": requirements,
+		"a.go":                             "// @implements SR_1\nfunc a() {}\n",
+	})
+	gitIn(t, dir, "init", "-q")
+	gitIn(t, dir, "-c", "user.name=x", "-c", "user.email=x@x", "add", "-A")
+	gitIn(t, dir, "-c", "user.name=x", "-c", "user.email=x@x", "commit", "-q", "-m", "base")
+	base := gitIn(t, dir, "rev-parse", "--short", "HEAD")
+
+	if err := writeFile(dir, "tools/requirements/.keep", ""); err != nil {
+		t.Fatal(err)
+	}
+	gitIn(t, dir, "mv", "tools/software-requirements.yaml", "tools/requirements/software-requirements.yaml")
+	gitIn(t, dir, "-c", "user.name=x", "-c", "user.email=x@x", "commit", "-q", "-m", "moved")
+
+	found, _, err := Find(dir, strings.Fields(gitIn(t, dir, "ls-files")), Kinds{Whitelist: []string{"*.go", "*.yaml"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	index, err := review.IndexAt(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := messages(Check(review.ExecGit{Root: dir}, base, index, found)); len(got) != 0 {
+		t.Errorf("want no id reported, got %q", got)
+	}
+}

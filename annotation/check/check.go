@@ -19,6 +19,9 @@ import (
 type Git interface {
 	// Show answers the content of path in the commit rev.
 	Show(rev, path string) ([]byte, error)
+	// Renames answers the files git finds renamed between the commit rev and the working tree, each
+	// by its path now with the path it had in rev.
+	Renames(rev string) (map[string]string, error)
 }
 
 // Annotation is one @implements, @verifies or @refines, and the ids it names.
@@ -213,9 +216,19 @@ func Unversioned(annotations []Annotation) []Finding {
 func Check(git Git, base string, index *review.Index, annotations []Annotation) []Finding {
 
 	var findings []Finding
+	var renames map[string]string
+	before := func(file string) string {
+		if renames == nil {
+			renames, _ = git.Renames(base)
+			if renames == nil {
+				renames = map[string]string{}
+			}
+		}
+		return renames[file]
+	}
 	for _, a := range annotations {
 		for _, id := range a.IDs {
-			if message := status(git, base, index, id, a.File); message != "" {
+			if message := status(git, base, index, id, a.File, before); message != "" {
 				findings = append(findings, Finding{a, id, message})
 			}
 		}
@@ -224,8 +237,9 @@ func Check(git Git, base string, index *review.Index, annotations []Annotation) 
 }
 
 // status answers why id does not count in the base commit, or "" where it is approved there. An id
-// that stands in several files is the one of the subsystem of from, the file of the annotation.
-func status(git Git, base string, index *review.Index, id, from string) string {
+// that stands in several files is the one of the subsystem of from, the file of the annotation. A
+// file the base commit has under another path, before tells, is read there.
+func status(git Git, base string, index *review.Index, id, from string, before func(string) string) string {
 
 	file, key := fileOf(index, id, from)
 	if file == "" || key == "" {
@@ -233,7 +247,14 @@ func status(git Git, base string, index *review.Index, id, from string) string {
 	}
 	data, err := git.Show(base, file)
 	if err != nil {
-		return fmt.Sprintf("%s is not in the base commit %.7s", file, base)
+		old := before(file)
+		if old == "" {
+			return fmt.Sprintf("%s is not in the base commit %.7s", file, base)
+		}
+		if data, err = git.Show(base, old); err != nil {
+			return fmt.Sprintf("%s is not in the base commit %.7s", file, base)
+		}
+		file = old
 	}
 	object := objectIn(data, key)
 	if object == nil {

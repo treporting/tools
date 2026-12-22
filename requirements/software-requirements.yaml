@@ -1443,3 +1443,19 @@ requirements:
   safety: ''
   status: approved
   verification_method: [demonstration]
+- object_key: SR_138
+  object_version: '1.1.1'
+  component: baseline
+  object_text: in baseline.yml, after the reports are written and before the branch with sbom.md is
+    pushed, fail where a subsystem - a folder that holds requirements/ - lacks the test report of
+    each test level it has a file of test cases of, or of its software requirements where it has
+    none, its coverage report with a section for each language it has source code of, a section in
+    its object code report for each build output whose main package or bundle lies in its folder
+    and in no subsystem inside it, or where the go.mod or package.json its source code belongs to
+    is not in the original data of sbom.md; fail too where a build output lies in no subsystem; name
+    every gap in the ticket
+  source_ids: [TOOL_27@3.1.2, TOOL_26@1.1.2, TOOL_34@2.1.2, TOOL_35@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]

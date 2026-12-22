@@ -729,7 +729,8 @@ go run ./pdf/cmd/pdf -root ../specs-and-deploy-process -ref T044 -out ..
 Writes the test report of a test level as `testreports/<test level>.md` beside `testcases/`
 (TOOL_34; SR_88 to SR_98 and SR_104 in [requirements/software-requirements.yaml](requirements/software-requirements.yaml)),
 from the junit.xml of a run of the tests. A test that fails does not fail it; the run of the tests
-does. With `-store` it copies each junit.xml into `testreports/` beside the test report, named in
+does. In a baseline each subsystem gets one for each file of test cases it has, and that of its
+software requirements, `testreports/software.md`, where it has none (SR_99). With `-store` it copies each junit.xml into `testreports/` beside the test report, named in
 `testreports/<ts>_<test level>.yaml`, as sbom does with its original data.
 
 ```bash
@@ -763,10 +764,17 @@ code there, and its coverage by the tests. A Go binary is read by `go tool objdu
 from the coverage profile of `go test`. A JavaScript bundle is read by its source map, the
 functions of the source and their coverage from the `coverage-final.json` of istanbul, as Vitest
 writes it. A bundle without its source map or without the coverage gets its head and a note that
-says which; the report does not fail on it. A subsystem is a folder that holds `testcases/`, as for
-the test reports, and a build output belongs to the one whose folder holds its main package or its
-bundle, the innermost where they nest: in trace `extractor/` for extractor-trace and extractyaml,
-in tools the root. An output in no subsystem is in no report.
+says which; the report does not fail on it. A subsystem is a folder that holds `requirements/`, and
+a build output belongs to the one whose folder holds its main package or its bundle, the innermost
+where they nest: in trace `extractor/` for extractor-trace and extractyaml, in tools the root. An
+output in no subsystem is in no report.
+
+It writes the coverage report of each subsystem as `<subsystem>/testreports/coverage.md` too
+(TOOL_26; SR_137): a section per language with a row per function in the folder of the subsystem
+and in no subsystem inside it - whether the tests call it and how many of its statements they run -
+and the total. `-coverage-section go` writes the section of Go from the coverage profile given,
+`-coverage-section js` that of JavaScript from the `coverage-final.json` given; `-document
+-coverage-report` makes the report of the sections given.
 
 A call writes the section of one output to the standard output; `-document` makes the report of
 the sections given below the folder `-dir`, the root where it is empty, and sets its entry in
@@ -785,7 +793,8 @@ In the build steps, the outputs are every main package of each Go module, and ev
 `npm run build` leaves in a package and git does not track. The tools a bundle names are those of
 webpack, vite, rollup, esbuild, @babel/core and terser in its `node_modules`, its configuration the
 files `*.config.*` and `.babelrc` of the package. Each section goes into `$SECTIONS/<subsystem>/`,
-and `baseline.sh` makes a report of each of these folders:
+beside them `coverage-go.md` and `coverage-js-<package>.md` of each subsystem, and `baseline.sh`
+makes both reports of each of these folders:
 
 ```bash
 OUTPUTS=/tmp/oc/outputs ../tools/.github/build/steps.sh build
@@ -888,3 +897,4 @@ run of the job `test`, kept as artifacts of the run.
 | 56.1.1 | 2026-12-20 | testreport: the runtimes of each junit.xml with -runtimes, a test report lists only those of its tests | #117 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 57.1.1 | 2026-12-20 | schemacheck: a rationale beside an uplink | #118 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 58.1.1 | 2026-12-22 | the software requirements in requirements/software-requirements.yaml, as in every subsystem | #137 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 59.1.1 | 2026-12-22 | testreport, objectcode: the test report and the coverage report of each subsystem, a folder that holds requirements/ | #136 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

@@ -36,3 +36,12 @@ build_images() {
 	done
 	[ "$failed" = 0 ] || exit 2
 }
+
+#	subsystems: the subsystems of the repo - each folder that holds requirements/, . for the root -
+#	neither below node_modules nor below a folder whose name starts with a dot
+#
+#	@implements SR_99@3.1.1, SR_137@1.1.1
+subsystems() {
+	find . -type d -name requirements -not -path '*/node_modules/*' -not -path '*/.*/*' |
+		sed -e 's#/requirements$##' -e 's#^\./##' -e 's#^\.$#.#' | sort
+}

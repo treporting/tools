@@ -31,6 +31,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"path"
 	"path/filepath"
 	"runtime/debug"
 	"strings"
@@ -65,6 +66,8 @@ func main() {
 	flag.Var(&tools, "tool", "a tool that built the bundle, by the name of its package, such as webpack; may be given more than once")
 	flag.Var(&configs, "config", "a file of the configuration of the tools; may be given more than once")
 	document := flag.Bool("document", false, "write <dir>/testreports/object-code.md from the sections given as arguments")
+	coverageSection := flag.String("coverage-section", "", "write the section of the coverage report of the subsystem at -dir: go, from -coverprofile, or js, from -coverage")
+	coverageReport := flag.Bool("coverage-report", false, "with -document, write <dir>/testreports/coverage.md instead")
 	label := flag.String("label", "", "the label of the baseline, such as 1.2.0")
 	ticket := flag.String("ticket", "", "the number of the ticket of the baseline, such as 438")
 	flag.Parse()
@@ -74,14 +77,18 @@ func main() {
 		fail(err)
 	}
 	switch {
+	case *coverageSection == "go" && *dir != "":
+		fmt.Print(goCoverage(abs, *dir, *coverprofile))
+	case *coverageSection == "js" && *dir != "" && *coverage != "":
+		fmt.Print(jsCoverage(abs, *dir, *coverage))
 	case *document && *binary == "" && *bundle == "":
-		writeDocument(abs, *dir, *label, *ticket, flag.Args())
+		writeDocument(abs, *dir, *label, *ticket, flag.Args(), *coverageReport)
 	case *binary != "" && *mainPkg != "" && *bundle == "":
 		fmt.Print(goBinary(abs, *binary, *mainPkg, *coverprofile, *commit))
 	case *bundle != "" && *dir != "" && *coverage != "" && *binary == "":
 		fmt.Print(jsBundle(abs, *bundle, *sourceMap, *dir, *coverage, *modules, *node, *commit, tools, configs))
 	default:
-		fail(fmt.Errorf("give -binary and -main, or -bundle, -dir and -coverage, or -document"))
+		fail(fmt.Errorf("give -binary and -main, or -bundle, -dir and -coverage, or -coverage-section with -dir, or -document"))
 	}
 }
 
@@ -186,11 +193,94 @@ func exists(path string) bool {
 	return err == nil
 }
 
-// writeDocument writes the object code report from the files of the sections, and its entry in
-// documents.yaml.
+// goCoverage is the section Go of the coverage report of the subsystem at dir: the functions of the
+// packages in its folder and in no subsystem inside it; empty where it has none.
 //
-// @implements SR_120@3.1.1, SR_121@2.1.1
-func writeDocument(root, dir, label, ticket string, files []string) {
+// @implements SR_137@1.1.1
+func goCoverage(root, dir, coverprofile string) string {
+
+	packages, err := write.ListAll(filepath.Join(root, dir))
+	if err != nil {
+		fail(err)
+	}
+	functions, err := write.Functions(root, packages)
+	if err != nil {
+		fail(err)
+	}
+	functions = ofSubsystem(root, dir, functions)
+	if len(functions) == 0 {
+		return ""
+	}
+	var profile *write.Profile
+	if coverprofile != "" {
+		f, err := os.Open(coverprofile) // #nosec G304 -- the path comes from the user of the tool
+		if err != nil {
+			fail(err)
+		}
+		profile, err = write.ReadProfile(f)
+		_ = f.Close()
+		if err != nil {
+			fail(fmt.Errorf("%s: %w", coverprofile, err))
+		}
+	}
+	return write.CoverageSection("Go", functions, profile)
+}
+
+// jsCoverage is the section JavaScript of the coverage report of the subsystem at dir, from the
+// coverage file of istanbul; empty where the file is not there or names no function of it.
+//
+// @implements SR_137@1.1.1
+func jsCoverage(root, dir, coverage string) string {
+
+	if !exists(coverage) {
+		return ""
+	}
+	f, err := os.Open(coverage) // #nosec G304 -- the path comes from the user of the tool
+	if err != nil {
+		fail(err)
+	}
+	c, err := write.ReadIstanbul(f, root)
+	_ = f.Close()
+	if err != nil {
+		fail(fmt.Errorf("%s: %w", coverage, err))
+	}
+	functions := ofSubsystem(root, dir, c.Functions())
+	if len(functions) == 0 {
+		return ""
+	}
+	return write.CoverageSection("JavaScript", functions, c)
+}
+
+// ofSubsystem keeps the functions whose file lies in the folder dir and in no subsystem inside it, a
+// folder that holds requirements/.
+func ofSubsystem(root, dir string, functions []write.Function) []write.Function {
+
+	dir = strings.TrimPrefix(filepath.ToSlash(filepath.Clean(dir)), "./")
+	var kept []write.Function
+	for _, f := range functions {
+		file, _, _ := strings.Cut(f.Key, "@")
+		if dir != "." && !strings.HasPrefix(file, dir+"/") {
+			continue
+		}
+		inner := false
+		for folder := path.Dir(file); folder != "." && folder != dir; folder = path.Dir(folder) {
+			if exists(filepath.Join(root, filepath.FromSlash(folder), "requirements")) {
+				inner = true
+				break
+			}
+		}
+		if !inner {
+			kept = append(kept, f)
+		}
+	}
+	return kept
+}
+
+// writeDocument writes the object code report from the files of the sections, and its entry in
+// documents.yaml; with coverage, the coverage report.
+//
+// @implements SR_120@3.1.1, SR_121@2.1.1, SR_137@1.1.1
+func writeDocument(root, dir, label, ticket string, files []string, coverage bool) {
 
 	if err := report.Flags(label, ticket); err != nil {
 		fail(err)
@@ -203,7 +293,11 @@ func writeDocument(root, dir, label, ticket string, files []string) {
 		}
 		sections = append(sections, string(data))
 	}
-	name := filepath.ToSlash(filepath.Join(dir, "testreports", "object-code.md"))
+	base, markdown := "object-code.md", write.Markdown
+	if coverage {
+		base, markdown = "coverage.md", write.CoverageMarkdown
+	}
+	name := filepath.ToSlash(filepath.Join(dir, "testreports", base))
 	file := filepath.Join(root, filepath.FromSlash(name))
 	documentsPath := filepath.Join(root, "documents.yaml")
 	documents, err := os.ReadFile(documentsPath) // #nosec G304 -- the path comes from the user of the tool
@@ -216,7 +310,7 @@ func writeDocument(root, dir, label, ticket string, files []string) {
 	}
 	date := time.Now().Format("2006-01-02")
 	old, _ := os.ReadFile(file) // #nosec G304 -- the path comes from the user of the tool; a report that is not there has no rows to keep
-	md := []byte(write.Markdown(write.Document{
+	md := []byte(markdown(write.Document{
 		Label:    label,
 		Commit:   head(root),
 		Date:     date,

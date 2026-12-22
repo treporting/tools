@@ -1803,3 +1803,64 @@ testcases:
   target_ids: [SR_77@1.1.2]
   status: approved
   verification_method: [review]
+- object_key: TC_228
+  object_version: '1.1.1'
+  object_text: 'a repo with a subsystem nested in another, each with the test report of each test
+    level it has test cases of, its coverage report with a section of each language it has source
+    code of, a section in its object code report of each build output built from it, and the
+    go.mod it belongs to in the original data of sbom.md: the check passes and names no gap'
+  design_technique: equivalence partitioning
+  target_ids: [SR_138@1.1.1]
+  status: approved
+  verification_method: [review]
+- object_key: TC_229
+  object_version: '1.1.1'
+  object_text: 'a subsystem without the test report of a file of test cases it has, and one with no
+    test cases and without the test report of its software requirements: the check fails and names
+    each subsystem with the test report it lacks'
+  design_technique: equivalence partitioning
+  target_ids: [SR_138@1.1.1]
+  status: approved
+  verification_method: [review]
+- object_key: TC_230
+  object_version: '1.1.1'
+  object_text: 'a subsystem with source code in Go and in JavaScript whose coverage report has the
+    section of Go only, and one without a coverage report: the check fails and names each subsystem
+    with the language it lacks'
+  design_technique: equivalence partitioning
+  target_ids: [SR_138@1.1.1]
+  status: approved
+  verification_method: [review]
+- object_key: TC_231
+  object_version: '1.1.1'
+  object_text: 'a build output whose main package lies in a subsystem nested in another, its section
+    in the object code report of the outer one only: the check fails and names the output and the
+    inner subsystem'
+  design_technique: boundary value analysis
+  target_ids: [SR_138@1.1.1]
+  status: approved
+  verification_method: [review]
+- object_key: TC_232
+  object_version: '1.1.1'
+  object_text: 'a build output whose main package lies in no subsystem: the check fails and names
+    the output'
+  design_technique: equivalence partitioning
+  target_ids: [SR_138@1.1.1]
+  status: approved
+  verification_method: [review]
+- object_key: TC_233
+  object_version: '1.1.1'
+  object_text: 'a subsystem whose source code belongs to a package.json that is not in the original
+    data of sbom.md: the check fails and names the subsystem and the package.json'
+  design_technique: equivalence partitioning
+  target_ids: [SR_138@1.1.1]
+  status: approved
+  verification_method: [review]
+- object_key: TC_234
+  object_version: '1.1.1'
+  object_text: 'gaps of several kinds in several subsystems: the comment in the ticket names every
+    gap, not only the first'
+  design_technique: error guessing
+  target_ids: [SR_138@1.1.1]
+  status: approved
+  verification_method: [review]

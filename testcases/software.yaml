@@ -1795,3 +1795,11 @@ testcases:
   target_ids: [SR_24@4.1.1]
   status: approved
   verification_method: [review]
+- object_key: TC_227
+  object_version: '1.1.1'
+  object_text: 'an approved requirement whose file moved to another path after the revision of its
+    last review result, its content unchanged: approvalcheck reports no change of content'
+  design_technique: equivalence partitioning
+  target_ids: [SR_77@1.1.2]
+  status: draft
+  verification_method: [review]

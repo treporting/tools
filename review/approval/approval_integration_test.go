@@ -408,3 +408,23 @@ func TestAResultWithoutAFileCountsWhereTheIdIsUnique(t *testing.T) {
 		}
 	}
 }
+
+// A file of requirements moved after the revision of the review: its objects are read there under
+// the path the file had.
+//
+// @implements TC_227@1.1.1
+func TestAMovedFileIsInTheRevisionOfItsReview(t *testing.T) {
+
+	root, _ := history(t)
+	write(t, root, "requirements/moved/.keep", "")
+	gitIn(t, root, "mv", "requirements/tool.yaml", "requirements/moved/tool.yaml")
+	commit(t, root, "requirements/tool.yaml moved")
+	got := messages(t, root, "")
+
+	if strings.Contains(got, "does not hold it") {
+		t.Errorf("the revision of a review holds the moved file under its old path, and it is reported:\n%s", got)
+	}
+	if strings.Contains(got, "TOOL_1") {
+		t.Errorf("TOOL_1 moved with its file, its content unchanged, and it is reported:\n%s", got)
+	}
+}

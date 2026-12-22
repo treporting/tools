@@ -1801,5 +1801,5 @@ testcases:
     last review result, its content unchanged: approvalcheck reports no change of content'
   design_technique: equivalence partitioning
   target_ids: [SR_77@1.1.2]
-  status: draft
+  status: approved
   verification_method: [review]

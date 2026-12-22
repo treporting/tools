@@ -1248,17 +1248,17 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: SR_120
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: baseline
   object_text: in baseline.yml, after the jobs build and test, write the object code report of each
-    subsystem - a folder that holds testcases/, as for the test reports - as
+    subsystem - a folder that holds requirements/ - as
     `<subsystem>/testreports/object-code.md` from the outputs of the job build built from it, their
     main package or bundle in its folder and in no subsystem inside it, and the coverage of the job
     test, with the label and the ticket, and push it in the commit of sbom.md
   source_ids: [TOOL_27@3.1.1, TOOL_35@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: SR_121
   object_version: '2.1.1'

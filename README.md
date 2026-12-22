@@ -42,7 +42,7 @@ product - a checker with a fault would let faults pass unseen.
 
 **Decision**: a tool requirement leads to software requirements, and those to code and tests - as
 for a subsystem. The software requirements of the tools are in
-[software-requirements.yaml](software-requirements.yaml), each naming its tool requirement as
+[requirements/software-requirements.yaml](requirements/software-requirements.yaml), each naming its tool requirement as
 uplink. The code names them in `@implements SR_n`, a test in `@verifies SR_n`. The tests are on
 the levels MT and SwIT.
 
@@ -154,7 +154,7 @@ new file or a changed prefix needs no change of code.
 ## reviewcheck
 
 Checks every review result in `reviews/results/` against the rules of formats.md (TOOL_3, TOOL_11; SR_1
-to SR_8, SR_16, SR_84 and SR_103 in [software-requirements.yaml](software-requirements.yaml)): every criterion of its
+to SR_8, SR_16, SR_84 and SR_103 in [requirements/software-requirements.yaml](requirements/software-requirements.yaml)): every criterion of its
 criteria file once, the verdict passed only when every criterion passed, a note to every failed
 criterion, no value but passed or failed, the revision reviewed exists, the criteria revision changed
 the criteria file, the reviewer is none of the authors of the requirement or document, and a
@@ -176,7 +176,7 @@ breaks a rule. It depends on `gopkg.in/yaml.v3` (MIT and Apache-2.0).
 ## reviewskeleton
 
 Writes the skeleton of a review result into `reviews/results/` (TOOL_4; SR_11 to SR_15 in
-[software-requirements.yaml](software-requirements.yaml)): the name from the time and the scope,
+[requirements/software-requirements.yaml](requirements/software-requirements.yaml)): the name from the time and the scope,
 the criteria file of the level and the last commit that changed it, the commit `HEAD` as the
 revision of each, and every criterion and the verdict as `todo`. It writes nothing where a target is
 not found, or where the targets belong to more than one level.
@@ -207,7 +207,7 @@ wrote. The code is the package `review/skeleton`, in the component `review`.
 ## approvalcheck
 
 Checks every approval from the approved objects (TOOL_32, TOOL_33; SR_75 to SR_80 and SR_85 in
-[software-requirements.yaml](software-requirements.yaml)). It reports:
+[requirements/software-requirements.yaml](requirements/software-requirements.yaml)). It reports:
 
 - an approved object that needs a review, and that no review result names
 - one whose last review result, by its `created_at`, has the verdict failed
@@ -240,7 +240,7 @@ there: without `-base` each of them is reported, so here it runs with `-base`.
 ## schemacheck
 
 Checks every YAML file of our own data under version control against the schema it names in its
-field `schema` (TOOL_5; SR_18 and SR_19 in [software-requirements.yaml](software-requirements.yaml)),
+field `schema` (TOOL_5; SR_18 and SR_19 in [requirements/software-requirements.yaml](requirements/software-requirements.yaml)),
 and reports each place where one does not match, with the file and the path within it. A YAML in
 `.github/` has a form GitHub owns, and a compose file of docker - `docker-compose.yml` or
 `docker-compose.*.yml`, in any folder - one docker owns, which refuses a field `schema`; neither is
@@ -265,7 +265,7 @@ A finding reads `requirements/tool-requirements.yaml /requirements/6/status: val
 ## rulesetcheck
 
 Compares the ruleset of main on GitHub with `.github/rulesets/main.json` (TOOL_13; SR_21 and SR_22 in
-[software-requirements.yaml](software-requirements.yaml)), and reports each difference in its
+[requirements/software-requirements.yaml](requirements/software-requirements.yaml)), and reports each difference in its
 target, enforcement, conditions and rules. What GitHub sets itself is left out, and `bypass_actors`,
 which cannot be read without the rights of an admin; that main has no bypass, its demonstration
 shows. A ruleset that cannot be read, or no ruleset of the name in the file, is a finding, not a
@@ -284,7 +284,7 @@ The code is the component `ruleset`: the package `ruleset/check` and the command
 
 Checks that every id named in `@implements`, `@verifies` or `@refines` is in the requirements of the
 base commit of the pull request, and approved there (TOOL_6; SR_24, SR_25 and SR_35 in
-[software-requirements.yaml](software-requirements.yaml)), and that it names its version, as
+[requirements/software-requirements.yaml](requirements/software-requirements.yaml)), and that it names its version, as
 `ID@x.y.z` (TOOL_20, SR_30). The id is read apart from its version and checked as before. A requirement approved in the same pull
 request does not count: it has to be through before the code (PROC_5, PROC_12).
 
@@ -328,7 +328,7 @@ The code is the component `annotation`: the package `annotation/check` and the c
 ## uplinkcheck
 
 Checks that every approved requirement names approved uplinks only (TOOL_9; SR_28 and SR_29 in
-[software-requirements.yaml](software-requirements.yaml)). It reads every file of requirements as it
+[requirements/software-requirements.yaml](requirements/software-requirements.yaml)). It reads every file of requirements as it
 stands - the levels, the tools, the rules - and reports each uplink in `source_ids` of an approved
 requirement that no file holds, or that is not approved. The version after `@` is not compared here;
 that is PROC_20.
@@ -357,7 +357,7 @@ The code is the component `uplink`: the package `uplink/check` and the command
 
 ## linkcheck
 
-Makes the link check (TOOL_16; SR_32 to SR_34 and SR_87 in [software-requirements.yaml](software-requirements.yaml)),
+Makes the link check (TOOL_16; SR_32 to SR_34 and SR_87 in [requirements/software-requirements.yaml](requirements/software-requirements.yaml)),
 as definitions.md sets it out in the section Link check and impact assessment. It compares the
 version each entry names with the version its object has, and reports each whose object has
 another x (traceability.md, section When a link is suspect):
@@ -393,7 +393,7 @@ finds an id in its file through the component `review`, and the annotations thro
 ## sbom
 
 Creates the SBOM of a subsystem as `sbom/sbom.md` of its repo (TOOL_21; SR_36 to SR_46, SR_59, SR_66, SR_101 and SR_102 in
-[software-requirements.yaml](software-requirements.yaml)). It runs in the repo checked out at the
+[requirements/software-requirements.yaml](requirements/software-requirements.yaml)). It runs in the repo checked out at the
 baseline and lists every package the subsystem delivers, each once, sorted by PURL:
 
 - the package of the subsystem itself, with the label of the baseline as its version (SR_46)
@@ -474,7 +474,7 @@ records none and shows `(devel)`, so a release builds the tool first.
 ## licence check
 
 Checks the licences of `sbom.md` against Apache-2.0 (TOOL_22; SR_47 to SR_50 in
-[software-requirements.yaml](software-requirements.yaml)). It reads `sbom/sbom.md` of the
+[requirements/software-requirements.yaml](requirements/software-requirements.yaml)). It reads `sbom/sbom.md` of the
 repo of a subsystem, and `licences_assessed.yaml` where the root holds one. It prints every package
 that fails with its PURL and its licence, and exits with 1 where one fails.
 
@@ -527,7 +527,7 @@ the PURL because a licence can change from one version to the next.
 ## build steps
 
 The build steps of every repo (TOOL_23 to TOOL_26; SR_51 to SR_58 in
-[software-requirements.yaml](software-requirements.yaml)): build, linters and tests fail; the
+[requirements/software-requirements.yaml](requirements/software-requirements.yaml)): build, linters and tests fail; the
 report on test coverage and structural debt blocks nothing.
 
 Where a pull request changes `sbom.md`, the job `build` also runs `steps.sh sbom` (TOOL_28, SR_67):
@@ -621,7 +621,7 @@ nothing, so the stricter bound costs nothing.
 ## baseline
 
 Prepares the baseline of a repo (TOOL_27; SR_60 to SR_65 in
-[software-requirements.yaml](software-requirements.yaml)). Whoever wants one opens a ticket with the
+[requirements/software-requirements.yaml](requirements/software-requirements.yaml)). Whoever wants one opens a ticket with the
 template Baseline and names the label in it. Whoever may label tickets of the repo sets the label
 `baseline` on it. The caller of the repo, `.github/workflows/ticket-baseline.yml`, then runs
 `.github/workflows/baseline.yml` of tools. A repo below another names it with `above`, such as
@@ -699,7 +699,7 @@ during the run.
 ## pdf
 
 Makes the documents of a commit or tag into one ZIP of PDFs (TOOL_1, TOOL_2, TOOL_30, TOOL_31;
-SR_68 to SR_74 in [software-requirements.yaml](software-requirements.yaml)). It reads the repo at the
+SR_68 to SR_74 in [requirements/software-requirements.yaml](requirements/software-requirements.yaml)). It reads the repo at the
 ref without checking it out: `documents.yaml`, and the Markdown of every document it names. The ZIP
 `<repo>-<ref>-documents.zip` holds one PDF per document, named after its path, and `index.pdf`,
 which lists every document with its title, version, revision and status.
@@ -727,7 +727,7 @@ go run ./pdf/cmd/pdf -root ../specs-and-deploy-process -ref T044 -out ..
 ## testreport
 
 Writes the test report of a test level as `testreports/<test level>.md` beside `testcases/`
-(TOOL_34; SR_88 to SR_98 and SR_104 in [software-requirements.yaml](software-requirements.yaml)),
+(TOOL_34; SR_88 to SR_98 and SR_104 in [requirements/software-requirements.yaml](requirements/software-requirements.yaml)),
 from the junit.xml of a run of the tests. A test that fails does not fail it; the run of the tests
 does. With `-store` it copies each junit.xml into `testreports/` beside the test report, named in
 `testreports/<ts>_<test level>.yaml`, as sbom does with its original data.
@@ -757,7 +757,7 @@ its own root, and by the names of its describe blocks before its own.
 ## objectcode
 
 Writes the object code report of each subsystem as `<subsystem>/testreports/object-code.md` (TOOL_35;
-SR_115 to SR_120 in [software-requirements.yaml](software-requirements.yaml)): for each build output
+SR_115 to SR_120 in [requirements/software-requirements.yaml](requirements/software-requirements.yaml)): for each build output
 of the subsystem a section with a row per function of its source code - whether it is in the output, the hash of its
 code there, and its coverage by the tests. A Go binary is read by `go tool objdump`, its coverage
 from the coverage profile of `go test`. A JavaScript bundle is read by its source map, the
@@ -887,3 +887,4 @@ run of the job `test`, kept as artifacts of the run.
 | 55.1.1 | 2026-12-19 | objectcode: the object code report of each subsystem below its folder | #121 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 56.1.1 | 2026-12-20 | testreport: the runtimes of each junit.xml with -runtimes, a test report lists only those of its tests | #117 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 57.1.1 | 2026-12-20 | schemacheck: a rationale beside an uplink | #118 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 58.1.1 | 2026-12-22 | the software requirements in requirements/software-requirements.yaml, as in every subsystem | #137 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

@@ -1033,7 +1033,7 @@ requirements:
   source_ids: [TOOL_27@3.1.1, TOOL_34@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [demonstration]
 - object_key: SR_100
   object_version: '1.1.1'
@@ -1441,5 +1441,5 @@ requirements:
   source_ids: [TOOL_26@1.1.2, TOOL_27@3.1.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [demonstration]

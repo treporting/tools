@@ -5,7 +5,9 @@
 #	baseline.sh <label> <ticket number> [name=Dockerfile]...
 #
 # It builds the images, writes sbom.md with the label and the ticket, and checks its licences, the
-# approvals and the links whose both ends the repo holds; it exits with 1 where they do not fit. Where JUNIT names a directory - the junit.xml
+# approvals and the links whose both ends the repo holds; it exits with 1 where they do not fit.
+# Last it checks that each subsystem has its reports, and exits with 1 where one lacks one; GAPS,
+# where set, names the file it writes each gap into. Where JUNIT names a directory - the junit.xml
 # that steps.sh test wrote there - it writes the test report of each test level from them.
 #
 # ABOVE names the root of the repo above - specs-and-deploy-process for the tools: baseline takes the schemas
@@ -20,9 +22,9 @@ set -uo pipefail
 # shellcheck source=common.sh
 . "$(dirname "$0")/common.sh"
 
-#	@implements SR_63@1.1.1, SR_82@2.1.3, SR_120@3.1.1, SR_132@1.1.1
+#	@implements SR_63@1.1.1, SR_82@2.1.3, SR_120@3.1.1, SR_132@1.1.1, SR_138@1.1.1
 baseline() {
-	local label="$1" ticket="$2" bin_sbom bin_licence bin_approval bin_link bin_testreport bin_objectcode kinds
+	local label="$1" ticket="$2" bin_sbom bin_licence bin_approval bin_link bin_testreport bin_objectcode bin_report kinds
 	shift 2
 	#	every tool before the first of them writes, so that none is built from a changed working
 	#	tree and records its revision with -dirty
@@ -32,6 +34,7 @@ baseline() {
 	bin_link="$(tool link/cmd/linkcheck)"
 	bin_testreport="$(tool testreport/cmd/testreport)"
 	bin_objectcode="$(tool objectcode/cmd/objectcode)"
+	bin_report="$(tool reportcheck/cmd/reportcheck)"
 	build_images "$@"
 	run . "$bin_sbom" -label "$label" -ticket "$ticket" ${TOOLS_TAG:+-tools "$TOOLS_TAG"} \
 		${ABOVE_TAG:+-above "$ABOVE_TAG"} ${image_flags[@]+"${image_flags[@]}"}
@@ -52,6 +55,9 @@ baseline() {
 		objectcodereport "$bin_objectcode" "$label" "$ticket"
 		coveragereport "$bin_objectcode" "$label" "$ticket"
 	fi
+	#	every report of each subsystem, after they are written: GAPS, where set, gets each gap for
+	#	the ticket
+	run . "$bin_report" -root . ${SECTIONS:+-outputs "$SECTIONS/outputs.txt"} ${GAPS:+-gaps "$GAPS"}
 }
 
 #	objectcodereport <bin> <label> <ticket>: write with the objectcode at <bin> the object code report

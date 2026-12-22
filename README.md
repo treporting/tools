@@ -670,11 +670,12 @@ specs-and-deploy-product. The caller names that repo with `tests-above` and its 
    checks the licences, and checks the
    approvals of every approved object (approvalcheck, SR_82) and the links whose both ends the repo
    holds (linkcheck, SR_132). It writes the test reports, and the
-   object code report from the sections of the job `object-code` of `build` (SR_120). Where it passes, it
+   object code report from the sections of the job `object-code` of `build` (SR_120). Last it checks
+   that each subsystem has its reports (reportcheck, SR_138). Where it passes, it
    pushes the branch with one commit and opens the pull request, with a token of the GitHub App
    `treporting-baseline` (devops.md, section Baseline).
 4. `result`: a comment on the ticket - the pull request, or the step that failed, with the link to
-   the run.
+   the run, and each report a subsystem lacks.
 
 To start it again, take the label `baseline` off the ticket and set it again. The step runs by hand
 too, in the root of the repo; it writes `sbom/sbom.md` and `documents.yaml` and opens nothing:
@@ -830,6 +831,41 @@ run of the job `test`, kept as artifacts of the run.
 
 **Rejected**: a job that builds and tests once more - simpler, but its outputs are another build.
 
+## reportcheck
+
+Checks in the baseline that each subsystem - a folder that holds `requirements/` - has its reports
+(TOOL_27; SR_138 in [requirements/software-requirements.yaml](requirements/software-requirements.yaml)), after `baseline.sh` wrote them and before the
+branch with sbom.md is pushed:
+
+- the test report `testreports/<file>.md` of each file `testcases/<file>.yaml`, or
+  `testreports/software.md` where it has none and has `requirements/software-requirements.yaml`
+- its coverage report `testreports/coverage.md`, with the section Go where it has a Go file that is
+  no test, and the section JavaScript where it has a `package-lock.json` - each in its folder and in
+  no subsystem inside it
+- a section `## <file>` in its `testreports/object-code.md` for each build output whose main package
+  or bundle lies in it, the innermost where they nest
+- in the original data of `sbom/sbom.md`, the go.mod nearest above each of its Go files and each of
+  its `package-lock.json`, by the names sbom gives them
+
+A build output that lies in no subsystem is a gap too. The outputs come from
+`$SECTIONS/outputs.txt`, the list of the build that `steps.sh objectcode` keeps beside the sections.
+reportcheck prints every gap, writes them into the file `-gaps` names, and exits with 1 where there
+is one. `baseline.yml` puts them into the comment on the ticket.
+
+```bash
+reportcheck -root . -outputs "$SECTIONS/outputs.txt" -gaps gaps.txt
+```
+
+**Decision**: it fails the baseline; a missing report is a gap of the baseline, not a finding to
+read later.
+
+**Why**: P052.0 of connector passed every step with no object code report and a test report of one
+subsystem only. Every step wrote what it could without failing, and no step asked for what was
+missing.
+
+**Rejected**: a list of the gaps in the log, the baseline passing - as with P052.0, a gap no one
+reads goes into the baseline.
+
 ## Open
 
 - `treporting = 1_tools` - **Checks of the code repos**: not set up yet. They are to call
@@ -898,3 +934,4 @@ run of the job `test`, kept as artifacts of the run.
 | 57.1.1 | 2026-12-20 | schemacheck: a rationale beside an uplink | #118 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 58.1.1 | 2026-12-22 | the software requirements in requirements/software-requirements.yaml, as in every subsystem | #137 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 59.1.1 | 2026-12-22 | testreport, objectcode: the test report and the coverage report of each subsystem, a folder that holds requirements/ | #136 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 60.1.1 | 2026-12-22 | baseline, reportcheck: the check that each subsystem has its reports | #134 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

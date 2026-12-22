@@ -279,20 +279,25 @@ subsystem() {
 
 #	objectcode: write the section of each build output listed in $OUTPUTS/outputs.txt, with the
 #	coverage in $COVERAGE, into $SECTIONS/<subsystem>/ as <n>.md, in the order of the list - the
-#	subsystem of its main package or of its bundle; an output in none has no section
+#	subsystem of its main package or of its bundle; an output in none has no section. The list itself
+#	goes beside them as $SECTIONS/outputs.txt
 #
-#	@implements SR_120@3.1.1
+#	@implements SR_120@3.1.1, SR_138@1.1.1
 objectcode() {
 	local bin n=0 kind file dir main section cover flags t c sub
 	bin="$(tool objectcode/cmd/objectcode)"
 	OUTPUTS="$(cd "$OUTPUTS" && pwd)" || exit 2
 	COVERAGE="$(mkdir -p "$COVERAGE" && cd "$COVERAGE" && pwd)" || exit 2
 	mkdir -p "$SECTIONS"
+	#	the list of the outputs beside the sections, empty where there is none, for the check of the
+	#	reports in the baseline
 	if [ ! -f "$OUTPUTS/outputs.txt" ]; then
 		echo "no build outputs"
+		: >"$SECTIONS/outputs.txt"
 		coveragesections "$bin"
 		return
 	fi
+	cp "$OUTPUTS/outputs.txt" "$SECTIONS/outputs.txt"
 	while read -r kind file dir main <&3; do
 		n=$((n + 1))
 		if [ "$kind" = binary ]; then

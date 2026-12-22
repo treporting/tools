@@ -26,7 +26,7 @@
 # specs-and-deploy-process, section Baseline.
 #
 # @implements SR_61@1.1.2, SR_62@1.1.2, SR_63@1.1.2, SR_64@1.1.2, SR_65@1.1.2, SR_99@3.1.1
-# @implements SR_111@1.1.1, SR_112@1.1.1, SR_120@3.1.1, SR_135@1.1.1
+# @implements SR_111@1.1.1, SR_112@1.1.1, SR_120@3.1.1, SR_135@1.1.1, SR_138@1.1.1
 name: baseline
 
 on:
@@ -184,6 +184,7 @@ jobs:
     timeout-minutes: 30
     outputs:
       pull-request: ${{ steps.pr.outputs.url }}
+      gaps: ${{ steps.gaps.outputs.list }}
     env:
       STEPS: ${{ github.repository == 'treporting/tools' && github.workspace || format('{0}/.build-steps', github.workspace) }}
     steps:
@@ -225,10 +226,11 @@ jobs:
           name: object-code-sections
           path: ${{ runner.temp }}/sections/
         continue-on-error: true
-      - name: sbom, the check of the licences and of the approvals, the test reports, the object code report
+      - name: sbom, the check of the licences and of the approvals, the test reports, the object code report, the check of the reports
         env:
           JUNIT: ${{ runner.temp }}/junit
           SECTIONS: ${{ runner.temp }}/sections
+          GAPS: ${{ runner.temp }}/gaps.txt
           LABEL: ${{ needs.start.outputs.label }}
           TICKET: ${{ github.event.issue.number }}
           IMAGES: ${{ inputs.images }}
@@ -239,6 +241,15 @@ jobs:
         run: |
           # shellcheck disable=SC2086 # one image per word
           "$STEPS/.github/build/baseline.sh" "$LABEL" "$TICKET" $IMAGES
+      #	every report a subsystem lacks, for the ticket
+      - name: the gaps
+        id: gaps
+        if: failure()
+        env:
+          GAPS: ${{ runner.temp }}/gaps.txt
+        run: |
+          [ -s "$GAPS" ] || exit 0
+          { echo 'list<<END_OF_GAPS'; cat "$GAPS"; echo END_OF_GAPS; } >> "$GITHUB_OUTPUT"
       - name: the pull request
         id: pr
         env:
@@ -292,6 +303,7 @@ jobs:
           START: ${{ needs.start.result }}
           BUILD: ${{ needs.build.result }}
           SBOM: ${{ needs.sbom.result }}
+          GAPS: ${{ needs.sbom.outputs.gaps }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ -n "$PR" ]; then
@@ -300,7 +312,10 @@ jobs:
             failed=""
             [ "$START" = success ] || failed="start (the label, or a branch, tag or run that exists)"
             [ -n "$failed" ] || [ "$BUILD" = success ] || failed="build (build, lint, test or report)"
-            [ -n "$failed" ] || failed="sbom (sbom, the check of the licences, or the pull request)"
+            [ -n "$failed" ] || failed="sbom (sbom, the check of the licences or of the reports, or the pull request)"
             text="The baseline failed at the step $failed. See $RUN"
+            if [ -n "$GAPS" ]; then
+              text="$text"$'\n\n'"The reports the subsystems lack:"$'\n'"$(sed 's/^/- /' <<<"$GAPS")"
+            fi
           fi
           gh issue comment "$TICKET" --repo "$GITHUB_REPOSITORY" --body "$text"

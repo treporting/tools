@@ -1870,7 +1870,7 @@ testcases:
     unit || integration, and integration && roundtrip: the check passes and names no file'
   design_technique: equivalence partitioning
   target_ids: [SR_139@1.1.1]
-  status: draft
+  status: approved
   verification_method: [review]
 - object_key: TC_236
   object_version: '1.1.1'
@@ -1878,7 +1878,7 @@ testcases:
     constraint names perf alone: the check fails and names both files'
   design_technique: equivalence partitioning
   target_ids: [SR_139@1.1.1]
-  status: draft
+  status: approved
   verification_method: [review]
 - object_key: TC_237
   object_version: '1.1.1'
@@ -1886,7 +1886,7 @@ testcases:
     //go:build unit after the package clause: the check fails and names the file'
   design_technique: error guessing
   target_ids: [SR_139@1.1.1]
-  status: draft
+  status: approved
   verification_method: [review]
 - object_key: TC_238
   object_version: '1.1.1'
@@ -1894,5 +1894,5 @@ testcases:
     file without a tag that is no test: the check fails and names the test file only'
   design_technique: boundary value analysis
   target_ids: [SR_139@1.1.1]
-  status: draft
+  status: approved
   verification_method: [review]

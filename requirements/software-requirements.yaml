@@ -1213,13 +1213,14 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: SR_117
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: objectcode
   object_text: 'write in the section of a build output a table with a row per function of the source code: its key
     `folder/file@function`, for a method `folder/file@Type.method` with the type of its receiver or its
     class - in a bundle the function of the source its source map maps the code to -,
     its name in the output, whether it is in the output, the hash of its code there, whether the tests
-    call it, and how many of its statements the tests ran'
+    call it, and how many of its statements the tests ran, measured on the object code, `-` in both
+    where none is measured'
   source_ids: [TOOL_35@1.1.1]
   priority: 'medium'
   safety: ''
@@ -1249,14 +1250,15 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: SR_120
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: baseline
-  object_text: in baseline.yml, after the jobs build and test, write the object code report of each
-    subsystem - a folder that holds requirements/ - as
-    `<subsystem>/testreports/object-code.md` from the outputs of the job build built from it, their
-    main package or bundle in its folder and in no subsystem inside it, and the coverage of the job
-    test, with the label and the ticket, and push it in the commit of sbom.md
-  source_ids: [TOOL_27@3.1.1, TOOL_35@1.1.1]
+  object_text: 'In baseline.yml, after the jobs build and test, write the object code report of each
+    subsystem as `<subsystem>/testreports/object-code.md`. A subsystem is a folder that holds
+    requirements/. The report is written from the outputs the job build built from the subsystem: their
+    main package or bundle lies in its folder and in no subsystem inside it. It takes the coverage of
+    the object code from the job test, where that job measures one. Write it with the label and the
+    ticket, and push it in the commit of sbom.md.'
+  source_ids: [TOOL_27@3.1.2, TOOL_35@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved

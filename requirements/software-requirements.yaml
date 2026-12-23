@@ -561,11 +561,11 @@ requirements:
   status: approved
   verification_method: [demonstration]
 - object_key: SR_55
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: ci
-  object_text: 'in build.yml, run `go test -race` on every Go module, once without and once with the build
-    tag integration, and fail where a test fails'
-  source_ids: [TOOL_12@1.2.4, TOOL_25@1.1.1]
+  object_text: 'in build.yml, run `go test -race` on every Go module, once with the build tag unit and
+    once with the build tag integration, and fail where a test fails'
+  source_ids: [TOOL_12@1.2.6, TOOL_25@1.1.2]
   priority: 'medium'
   safety: ''
   status: approved
@@ -1455,6 +1455,16 @@ requirements:
     is not in the original data of sbom.md; fail too where a build output lies in no subsystem; name
     every gap in the ticket
   source_ids: [TOOL_27@3.1.2, TOOL_26@1.1.2, TOOL_34@2.1.2, TOOL_35@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
+- object_key: SR_139
+  object_version: '1.1.1'
+  component: ci
+  object_text: 'in build.yml, on every Go module of the repo, fail where a `*_test.go` names neither the
+    build tag unit nor the build tag integration in its build constraint, and name each such file'
+  source_ids: [TOOL_25@1.1.2]
   priority: 'medium'
   safety: ''
   status: approved

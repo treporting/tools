@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: T052.0
-- Commit: ef40ded
-- Date: 2026-12-21
+- Label: T052.1
+- Commit: 8761fea
+- Date: 2026-12-23
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000018179
+- Runner: GitHub Actions 1000018898
 - Go go1.25.0
 
 ## Original data
@@ -17,7 +17,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | File | Made by | Stored At |
 |---|---|---|
 | root-integration.xml | `gotestsum --junitfile root-integration.xml -- -race -timeout 90m -tags integration -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-integration.out ./...` | - |
-| root-unit.xml | `gotestsum --junitfile root-unit.xml -- -race -timeout 90m -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-unit.out ./...` | - |
+| root-unit.xml | `gotestsum --junitfile root-unit.xml -- -race -timeout 90m -tags unit -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-unit.out ./...` | - |
 
 ## Test specification
 
@@ -248,12 +248,26 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_90@1.2.1 | TC_223@1.1.1 | a run with tests of Go and of Vitest, of which the directory holds only the tests of Vitest: Test environment lists Node.js and Vitest each with its version, and not Go | approved |
 | SR_136@1.1.1 | TC_224@1.1.1 | a requirement with an uplink in source_ids and a rationale: schemacheck reports it with its file and its key | approved |
 | SR_136@1.1.1 | TC_225@1.1.1 | a requirement with an uplink and no rationale, and one with a rationale and no uplink: schemacheck reports neither | approved |
+| SR_24@4.1.1 | TC_226@1.1.1 | an @implements whose id is approved in the base commit, in a file of requirements the pull request moves to another path: annotationcheck reports no id | approved |
+| SR_77@1.1.2 | TC_227@1.1.1 | an approved requirement whose file moved to another path after the revision of its last review result, its content unchanged: approvalcheck reports no change of content | approved |
+| SR_138@1.1.1 | TC_228@1.1.1 | a repo with a subsystem nested in another, each with the test report of each test level it has test cases of, its coverage report with a section of each language it has source code of, a section in its object code report of each build output built from it, and the go.mod it belongs to in the original data of sbom.md: the check passes and names no gap | approved |
+| SR_138@1.1.1 | TC_229@1.1.1 | a subsystem without the test report of a file of test cases it has, and one with no test cases and without the test report of its software requirements: the check fails and names each subsystem with the test report it lacks | approved |
+| SR_138@1.1.1 | TC_230@1.1.1 | a subsystem with source code in Go and in JavaScript whose coverage report has the section of Go only, and one without a coverage report: the check fails and names each subsystem with the language it lacks | approved |
+| SR_138@1.1.1 | TC_231@1.1.1 | a build output whose main package lies in a subsystem nested in another, its section in the object code report of the outer one only: the check fails and names the output and the inner subsystem | approved |
+| SR_138@1.1.1 | TC_232@1.1.1 | a build output whose main package lies in no subsystem: the check fails and names the output | approved |
+| SR_138@1.1.1 | TC_233@1.1.1 | a subsystem whose source code belongs to a package.json that is not in the original data of sbom.md: the check fails and names the subsystem and the package.json | approved |
+| SR_138@1.1.1 | TC_234@1.1.1 | gaps of several kinds in several subsystems: the comment in the ticket names every gap, not only the first | approved |
+| SR_139@1.1.1 | TC_235@1.1.1 | a Go module whose test files name in their build constraint unit, integration, unit \|\| integration, and integration && roundtrip: the check passes and names no file | approved |
+| SR_139@1.1.1 | TC_236@1.1.1 | a Go module with a test file without a build constraint, and one whose build constraint names perf alone: the check fails and names both files | approved |
+| SR_139@1.1.1 | TC_237@1.1.1 | a test file that names unit in a comment that is no build constraint - a line //go:build unit after the package clause: the check fails and names the file | approved |
+| SR_139@1.1.1 | TC_238@1.1.1 | a repo with two Go modules, a test file without a tag in the second one, and a .go file without a tag that is no test: the check fails and names the test file only | approved |
 
 ## Test implementation
 
 | Requirement | Test case | Test procedure | File |
 |---|---|---|---|
 | SR_25@2.2.1 | TC_73@1.1.1 | TestApprovedInTheSamePullRequestDoesNotCount | annotation/check/check_integration_test.go |
+| SR_24@4.1.1 | TC_226@1.1.1 | TestAnIdOfAMovedFileIsInTheBaseCommit | annotation/check/check_integration_test.go |
 | SR_24@4.1.1 | TC_71@2.1.2 | TestOnlyCodeIsRead | annotation/check/check_test.go |
 | SR_27@1.2.1 | TC_75@1.1.1 | TestAKindOnNeitherList | annotation/check/check_test.go |
 | SR_27@1.2.1 | TC_76@1.1.1 | TestAKindOnNeitherList | annotation/check/check_test.go |
@@ -317,7 +331,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_116@1.1.1 | TC_179@1.1.1 | TestTheSectionNamesTheBundle | objectcode/write/bundle_test.go |
 | SR_116@1.1.1 | TC_180@1.1.1 | TestTheHashOfTheConfigurationSeesAnOption | objectcode/write/bundle_test.go |
 | SR_117@2.1.1 | TC_190@1.1.1 | TestMethodsOfTheSameNameInTwoClassesAreTwoRows | objectcode/write/bundle_test.go |
-| SR_120@2.1.1, SR_121@2.1.1 |  | TestDocumentOfASubsystemBelowItsFolder | objectcode/write/document_integration_test.go |
+| SR_137@1.1.1 |  | TestCoverageSectionRowsAndTotal | objectcode/write/coverage_test.go |
+| SR_137@1.1.1 |  | TestCoverageReportOfItsSections | objectcode/write/coverage_test.go |
+| SR_120@3.1.1, SR_121@2.1.1 |  | TestDocumentOfASubsystemBelowItsFolder | objectcode/write/document_integration_test.go |
 | SR_115@1.1.1 | TC_178@1.1.1 | TestTheSectionNamesTheBinary | objectcode/write/objectcode_integration_test.go |
 | SR_117@2.1.1 | TC_181@1.2.1 | TestTheTableNamesEachFunction | objectcode/write/objectcode_integration_test.go |
 | SR_117@2.1.1 | TC_189@1.1.1 | TestMethodsOfTheSameNameOnTwoTypesAreTwoRows | objectcode/write/objectcode_integration_test.go |
@@ -337,6 +353,13 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_73@1.1.1 | TC_101@1.1.1 | TestZipNameNamesRepoAndRef | pdf/export/export_test.go |
 | SR_73@1.1.1 | TC_101@1.1.1 | TestZipHoldsEveryFile | pdf/export/export_test.go |
 | SR_69@1.1.2 | TC_157@2.1.1 | TestAddressLinkedAsGitHubDoes | pdf/export/export_test.go |
+| SR_138@1.1.1 | TC_228@1.1.1 | TestARepoWithEveryReportHasNoGap | reportcheck/check/check_test.go |
+| SR_138@1.1.1 | TC_229@1.1.1 | TestASubsystemWithoutATestReportIsAGap | reportcheck/check/check_test.go |
+| SR_138@1.1.1 | TC_230@1.1.1 | TestASubsystemWithoutTheCoverageOfALanguageIsAGap | reportcheck/check/check_test.go |
+| SR_138@1.1.1 | TC_231@1.1.1 | TestAnOutputOfANestedSubsystemNeedsItsOwnSection | reportcheck/check/check_test.go |
+| SR_138@1.1.1 | TC_232@1.1.1 | TestAnOutputInNoSubsystemIsAGap | reportcheck/check/check_test.go |
+| SR_138@1.1.1 | TC_233@1.1.1 | TestAPackageNotInTheOriginalDataIsAGap | reportcheck/check/check_test.go |
+| SR_138@1.1.1 | TC_234@1.1.1 | TestEveryGapIsNamed | reportcheck/check/check_test.go |
 | SR_75@1.1.2 | TC_38@1.1.1 | TestEveryApprovedObject | review/approval/approval_integration_test.go |
 | SR_75@1.1.2 | TC_40@1.1.1 | TestEveryApprovedObject | review/approval/approval_integration_test.go |
 | SR_76@1.1.2 | TC_42@1.1.1 | TestEveryApprovedObject | review/approval/approval_integration_test.go |
@@ -360,6 +383,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_110@1.1.1 | TC_171@1.1.1 | TestWithoutTheRepoAboveTheSchemaIsMissing | review/approval/approval_integration_test.go |
 | SR_124@2.1.1 | TC_193@2.1.1 | TestAResultCountsForItsFile | review/approval/approval_integration_test.go |
 | SR_124@2.1.1 | TC_194@2.1.1 | TestAResultWithoutAFileCountsWhereTheIdIsUnique | review/approval/approval_integration_test.go |
+| SR_77@1.1.2 | TC_227@1.1.1 | TestAMovedFileIsInTheRevisionOfItsReview | review/approval/approval_integration_test.go |
 | SR_79@2.1.2 |  | TestBlobHashIsTheHashOfGit | review/approval/approval_test.go |
 | SR_78@1.1.1 |  | TestFindXReadsTheAttributesForXAlsoInsideOneOf | review/approval/approval_test.go |
 | SR_78@1.1.1 |  | TestXOfKeepsOnlyTheAttributesForX | review/approval/approval_test.go |
@@ -508,6 +532,10 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_134@1.1.1 | TC_217@1.1.1 | TestAChangedGoModTestsTheWholeModule | testscope/scope/scope_integration_test.go |
 | SR_134@1.1.1 | TC_218@1.1.1 | TestAJavaScriptPackageNotChangedIsNotTested | testscope/scope/scope_integration_test.go |
 | SR_134@1.1.1 | TC_219@1.1.1 | TestAChangedJavaScriptPackageIsTestedAlone | testscope/scope/scope_integration_test.go |
+| SR_139@1.1.1 | TC_235@1.1.1 | Test_EveryFormOfTheTagsPasses | testtag/check/check_test.go |
+| SR_139@1.1.1 | TC_236@1.1.1 | Test_NoConstraintAndAnotherTagAloneAreNamed | testtag/check/check_test.go |
+| SR_139@1.1.1 | TC_237@1.1.1 | Test_AGoBuildLineAfterThePackageClauseIsNoConstraint | testtag/check/check_test.go |
+| SR_139@1.1.1 | TC_238@1.1.1 | Test_EveryModuleIsReadAndOnlyItsTestFiles | testtag/check/check_test.go |
 | SR_28@1.1.1 | TC_88@1.1.1 | TestApprovedUplinksPass | uplink/check/check_test.go |
 | SR_28@1.1.1 | TC_89@1.1.1 | TestUplinkNotApprovedIsAFinding | uplink/check/check_test.go |
 | SR_28@1.1.1 | TC_90@1.1.1 | TestDraftIsNotChecked | uplink/check/check_test.go |
@@ -529,6 +557,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | Requirement | Test case | Test procedure | Verdict |
 |---|---|---|---|
 | SR_25@2.2.1 | TC_73@1.1.1 | TestApprovedInTheSamePullRequestDoesNotCount | passed |
+| SR_24@4.1.1 | TC_226@1.1.1 | TestAnIdOfAMovedFileIsInTheBaseCommit | passed |
 | SR_24@4.1.1 | TC_71@2.1.2 | TestOnlyCodeIsRead | passed |
 | SR_27@1.2.1 | TC_75@1.1.1 | TestAKindOnNeitherList | passed |
 | SR_27@1.2.1 | TC_76@1.1.1 | TestAKindOnNeitherList | passed |
@@ -592,7 +621,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_116@1.1.1 | TC_179@1.1.1 | TestTheSectionNamesTheBundle | passed |
 | SR_116@1.1.1 | TC_180@1.1.1 | TestTheHashOfTheConfigurationSeesAnOption | passed |
 | SR_117@2.1.1 | TC_190@1.1.1 | TestMethodsOfTheSameNameInTwoClassesAreTwoRows | passed |
-| SR_120@2.1.1, SR_121@2.1.1 |  | TestDocumentOfASubsystemBelowItsFolder | passed |
+| SR_137@1.1.1 |  | TestCoverageSectionRowsAndTotal | passed |
+| SR_137@1.1.1 |  | TestCoverageReportOfItsSections | passed |
+| SR_120@3.1.1, SR_121@2.1.1 |  | TestDocumentOfASubsystemBelowItsFolder | passed |
 | SR_115@1.1.1 | TC_178@1.1.1 | TestTheSectionNamesTheBinary | passed |
 | SR_117@2.1.1 | TC_181@1.2.1 | TestTheTableNamesEachFunction | passed |
 | SR_117@2.1.1 | TC_189@1.1.1 | TestMethodsOfTheSameNameOnTwoTypesAreTwoRows | passed |
@@ -612,6 +643,13 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_73@1.1.1 | TC_101@1.1.1 | TestZipNameNamesRepoAndRef | passed |
 | SR_73@1.1.1 | TC_101@1.1.1 | TestZipHoldsEveryFile | passed |
 | SR_69@1.1.2 | TC_157@2.1.1 | TestAddressLinkedAsGitHubDoes | passed |
+| SR_138@1.1.1 | TC_228@1.1.1 | TestARepoWithEveryReportHasNoGap | passed |
+| SR_138@1.1.1 | TC_229@1.1.1 | TestASubsystemWithoutATestReportIsAGap | passed |
+| SR_138@1.1.1 | TC_230@1.1.1 | TestASubsystemWithoutTheCoverageOfALanguageIsAGap | passed |
+| SR_138@1.1.1 | TC_231@1.1.1 | TestAnOutputOfANestedSubsystemNeedsItsOwnSection | passed |
+| SR_138@1.1.1 | TC_232@1.1.1 | TestAnOutputInNoSubsystemIsAGap | passed |
+| SR_138@1.1.1 | TC_233@1.1.1 | TestAPackageNotInTheOriginalDataIsAGap | passed |
+| SR_138@1.1.1 | TC_234@1.1.1 | TestEveryGapIsNamed | passed |
 | SR_75@1.1.2 | TC_38@1.1.1 | TestEveryApprovedObject | passed |
 | SR_75@1.1.2 | TC_40@1.1.1 | TestEveryApprovedObject | passed |
 | SR_76@1.1.2 | TC_42@1.1.1 | TestEveryApprovedObject | passed |
@@ -635,6 +673,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_110@1.1.1 | TC_171@1.1.1 | TestWithoutTheRepoAboveTheSchemaIsMissing | passed |
 | SR_124@2.1.1 | TC_193@2.1.1 | TestAResultCountsForItsFile | passed |
 | SR_124@2.1.1 | TC_194@2.1.1 | TestAResultWithoutAFileCountsWhereTheIdIsUnique | passed |
+| SR_77@1.1.2 | TC_227@1.1.1 | TestAMovedFileIsInTheRevisionOfItsReview | passed |
 | SR_79@2.1.2 |  | TestBlobHashIsTheHashOfGit | passed |
 | SR_78@1.1.1 |  | TestFindXReadsTheAttributesForXAlsoInsideOneOf | passed |
 | SR_78@1.1.1 |  | TestXOfKeepsOnlyTheAttributesForX | passed |
@@ -783,6 +822,10 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_134@1.1.1 | TC_217@1.1.1 | TestAChangedGoModTestsTheWholeModule | passed |
 | SR_134@1.1.1 | TC_218@1.1.1 | TestAJavaScriptPackageNotChangedIsNotTested | passed |
 | SR_134@1.1.1 | TC_219@1.1.1 | TestAChangedJavaScriptPackageIsTestedAlone | passed |
+| SR_139@1.1.1 | TC_235@1.1.1 | Test_EveryFormOfTheTagsPasses | passed |
+| SR_139@1.1.1 | TC_236@1.1.1 | Test_NoConstraintAndAnotherTagAloneAreNamed | passed |
+| SR_139@1.1.1 | TC_237@1.1.1 | Test_AGoBuildLineAfterThePackageClauseIsNoConstraint | passed |
+| SR_139@1.1.1 | TC_238@1.1.1 | Test_EveryModuleIsReadAndOnlyItsTestFiles | passed |
 | SR_28@1.1.1 | TC_88@1.1.1 | TestApprovedUplinksPass | passed |
 | SR_28@1.1.1 | TC_89@1.1.1 | TestUplinkNotApprovedIsAFinding | passed |
 | SR_28@1.1.1 | TC_90@1.1.1 | TestDraftIsNotChecked | passed |
@@ -829,3 +872,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 11.1.1 | 2026-12-16 | T051.4 | #115 | testreport e16559f |
 | 12.1.1 | 2026-12-19 | T051.5 | #124 | testreport e6bb6a2 |
 | 13.1.1 | 2026-12-21 | T052.0 | #131 | testreport ef40ded |
+| 14.1.1 | 2026-12-23 | T052.1 | #157 | testreport 8761fea |

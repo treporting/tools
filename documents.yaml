@@ -13,19 +13,25 @@ documents:
   verification_method: [review]
 - name: sbom/sbom.md
   type: document
-  object_version: '13.1.1'
-  object_hash: 'a78bfb2'
+  object_version: '14.1.1'
+  object_hash: '2928500'
   status: completed
   verification_method: [generated]
 - name: testreports/software.md
   type: document
-  object_version: '13.1.1'
-  object_hash: '9fe405b'
+  object_version: '14.1.1'
+  object_hash: '8fc5a0b'
   status: completed
   verification_method: [generated]
 - name: testreports/object-code.md
   type: document
-  object_version: '10.1.1'
-  object_hash: 'b1a8a15'
+  object_version: '11.1.1'
+  object_hash: '5bd166c'
+  status: completed
+  verification_method: [generated]
+- name: testreports/coverage.md
+  type: document
+  object_version: '1.1.1'
+  object_hash: 'c8152c8'
   status: completed
   verification_method: [generated]

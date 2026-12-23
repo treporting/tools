@@ -1864,3 +1864,35 @@ testcases:
   target_ids: [SR_138@1.1.1]
   status: approved
   verification_method: [review]
+- object_key: TC_235
+  object_version: '1.1.1'
+  object_text: 'a Go module whose test files name in their build constraint unit, integration,
+    unit || integration, and integration && roundtrip: the check passes and names no file'
+  design_technique: equivalence partitioning
+  target_ids: [SR_139@1.1.1]
+  status: approved
+  verification_method: [review]
+- object_key: TC_236
+  object_version: '1.1.1'
+  object_text: 'a Go module with a test file without a build constraint, and one whose build
+    constraint names perf alone: the check fails and names both files'
+  design_technique: equivalence partitioning
+  target_ids: [SR_139@1.1.1]
+  status: approved
+  verification_method: [review]
+- object_key: TC_237
+  object_version: '1.1.1'
+  object_text: 'a test file that names unit in a comment that is no build constraint - a line
+    //go:build unit after the package clause: the check fails and names the file'
+  design_technique: error guessing
+  target_ids: [SR_139@1.1.1]
+  status: approved
+  verification_method: [review]
+- object_key: TC_238
+  object_version: '1.1.1'
+  object_text: 'a repo with two Go modules, a test file without a tag in the second one, and a .go
+    file without a tag that is no test: the check fails and names the test file only'
+  design_technique: boundary value analysis
+  target_ids: [SR_139@1.1.1]
+  status: approved
+  verification_method: [review]

@@ -760,11 +760,10 @@ its own root, and by the names of its describe blocks before its own.
 
 Writes the object code report of each subsystem as `<subsystem>/testreports/object-code.md` (TOOL_35;
 SR_115 to SR_120 in [requirements/software-requirements.yaml](requirements/software-requirements.yaml)): for each build output
-of the subsystem a section with a row per function of its source code - whether it is in the output, the hash of its
-code there, and its coverage by the tests. A Go binary is read by `go tool objdump`, its coverage
-from the coverage profile of `go test`. A JavaScript bundle is read by its source map, the
-functions of the source and their coverage from the `coverage-final.json` of istanbul, as Vitest
-writes it. A bundle without its source map or without the coverage gets its head and a note that
+of the subsystem a section with a row per function of its source code - whether it is in the output and the hash of
+its code there; the columns of the coverage hold `-`. A Go binary is read by `go tool objdump`. A
+JavaScript bundle is read by its source map, the functions of the source from the
+`coverage-final.json` of istanbul, as Vitest writes it. A bundle without its source map or without the coverage gets its head and a note that
 says which; the report does not fail on it. A subsystem is a folder that holds `requirements/`, and
 a build output belongs to the one whose folder holds its main package or its bundle, the innermost
 where they nest: in trace `extractor/` for extractor-trace and extractyaml, in tools the root. An
@@ -784,9 +783,8 @@ the sections given below the folder `-dir`, the root where it is empty, and sets
 ```bash
 cd tools
 go build -o annotationcheck ./annotation/cmd/annotationcheck
-go test -tags integration -coverpkg=./... -coverprofile=cover.out ./...
 go run ./objectcode/cmd/objectcode -binary annotationcheck -main ./annotation/cmd/annotationcheck \
-  -coverprofile cover.out >annotationcheck.md
+  >annotationcheck.md
 go run ./objectcode/cmd/objectcode -document -dir . annotationcheck.md
 ```
 
@@ -816,20 +814,29 @@ given:
   artifact `object-code-report` of the run, and nothing is written to the repo. It fails where the
   commit or tag does not exist.
 
-Where a test fails, the run fails, and the report is still written, from the coverage of the tests
-that ran. In tools at a commit or tag, the steps are those of `tools-ref`, `main`, as those of an
+Where a test fails, the run fails, and the report is still written. In tools at a commit or tag, the steps are those of `tools-ref`, `main`, as those of an
 old commit may lack one.
 
 The code is the component `objectcode`: the package `objectcode/write`, the command
 `objectcode/cmd/objectcode`, and the workflows `object-code.yml` and `ticket-object-code.yml`. It uses the Change history of the component `testreport` and the entry
 in `documents.yaml` of the component `sbom`.
 
-**Decision**: the report is written from the outputs the job `build` built and the coverage of the
-run of the job `test`, kept as artifacts of the run.
+**Decision**: the report is written from the outputs the job `build` built, kept as artifacts of the
+run.
 
 **Why**: the report names the code that was built and tested, not that of a build of its own.
 
 **Rejected**: a job that builds and tests once more - simpler, but its outputs are another build.
+
+**Decision**: the columns `Called by tests` and `Statements` stay in the table, with `-` in every
+row.
+
+**Why**: no coverage is measured on the object code, as it is not instrumented; the coverage of the
+`go test` profile and of istanbul is that of the source code, in `coverage.md`. Instrumented object
+code would fill the columns.
+
+**Rejected**: the columns removed - instrumented object code would need them back, and extractyaml
+of trace reads them, taking `-` in both as no coverage.
 
 ## reportcheck
 
@@ -935,3 +942,4 @@ reads goes into the baseline.
 | 58.1.1 | 2026-12-22 | the software requirements in requirements/software-requirements.yaml, as in every subsystem | #137 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 59.1.1 | 2026-12-22 | testreport, objectcode: the test report and the coverage report of each subsystem, a folder that holds requirements/ | #136 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 60.1.1 | 2026-12-22 | baseline, reportcheck: the check that each subsystem has its reports | #134 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 61.1.1 | 2026-12-23 | objectcode: - in the columns of the coverage, as none is measured on the object code | #152 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

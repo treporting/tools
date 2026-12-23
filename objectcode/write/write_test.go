@@ -138,8 +138,8 @@ func TestSection(t *testing.T) {
 
 	b := Binary{Name: "x", Main: "cmd/x", GoVersion: "go1.25.14", OS: "linux", Arch: "amd64", Commit: "961bae7"}
 	rows := []Row{
-		{Function: Function{Key: "a/a.go@F", Symbol: "example.org/m/a.F"}, Name: "example.org/m/a.F", InOutput: true, Hash: "75ebe987", Called: true, Ran: 15, Total: 16},
-		{Function: Function{Key: "a/a.go@named", Symbol: "example.org/m/a.named"}, Called: true, Ran: 3, Total: 3},
+		{Function: Function{Key: "a/a.go@F", Symbol: "example.org/m/a.F"}, Name: "example.org/m/a.F", InOutput: true, Hash: "75ebe987"},
+		{Function: Function{Key: "a/a.go@named", Symbol: "example.org/m/a.named"}},
 	}
 	want := `## x
 
@@ -148,8 +148,8 @@ func TestSection(t *testing.T) {
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
-| a/a.go@F | example.org/m/a.F | yes | 75ebe987 | yes | 15/16 |
-| a/a.go@named | - | no | - | yes | 3/3 |
+| a/a.go@F | example.org/m/a.F | yes | 75ebe987 | - | - |
+| a/a.go@named | - | no | - | - | - |
 `
 	if got := Section(b, rows); got != want {
 		t.Errorf("the section is\n%s\nwant\n%s", got, want)

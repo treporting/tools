@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -110,43 +111,49 @@ func TestCalled(t *testing.T) {
 }
 `
 
-// @implements TC_181@1.2.1
+// @implements TC_181@2.1.1
 func TestTheTableNamesEachFunction(t *testing.T) {
 
 	dir := module(t, map[string]string{"main.go": called, "main_test.go": calledTest})
 	functions, d := build(t, dir)
-	//	the tests run on the host; the coverage profile names the same files there
+	//	the tests run, and their coverage does not reach the table
 	runOn(t, dir, nil, "test", "-coverprofile", "cover.out", ".")
-	f, err := os.Open(filepath.Join(dir, "cover.out")) // #nosec G304 -- a file of the test
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer func() { _ = f.Close() }()
-	p, err := ReadProfile(f)
-	if err != nil {
-		t.Fatal(err)
-	}
-	rows := map[string]Row{}
-	for _, r := range Rows(functions, d, p) {
-		rows[r.Key] = r
+	rows := Rows(functions, d)
+	byKey := map[string]Row{}
+	for _, r := range rows {
+		byKey[r.Key] = r
 	}
 	for _, tt := range []struct {
-		key        string
-		in, called bool
-		ran, total int
+		key string
+		in  bool
 	}{
-		{key: "main.go@Called", in: true, called: true, ran: 1, total: 1},
-		{key: "main.go@NotCalled", in: true, called: false, ran: 0, total: 1},
-		{key: "main.go@inlined", in: false, called: false, ran: 0, total: 1},
+		{key: "main.go@Called", in: true},
+		{key: "main.go@NotCalled", in: true},
+		{key: "main.go@inlined", in: false},
 	} {
-		r, ok := rows[tt.key]
+		r, ok := byKey[tt.key]
 		if !ok {
 			t.Errorf("no row for %s", tt.key)
 			continue
 		}
-		if r.InOutput != tt.in || (r.Hash != "") != tt.in || r.Called != tt.called || r.Ran != tt.ran || r.Total != tt.total {
-			t.Errorf("%s: in binary %v, hash %q, called %v, %d/%d", tt.key, r.InOutput, r.Hash, r.Called, r.Ran, r.Total)
+		if r.InOutput != tt.in || (r.Hash != "") != tt.in {
+			t.Errorf("%s: in binary %v, hash %q", tt.key, r.InOutput, r.Hash)
 		}
+	}
+	section := Section(&Binary{Name: "x", Main: "x"}, rows)
+	for _, key := range []string{"main.go@Called", "main.go@NotCalled", "main.go@inlined"} {
+		line := ""
+		for _, l := range strings.Split(section, "\n") {
+			if strings.HasPrefix(l, "| "+key+" |") {
+				line = l
+			}
+		}
+		if !strings.HasSuffix(line, "| - | - |") {
+			t.Errorf("the row of %s is %q, want - in both columns of the coverage", key, line)
+		}
+	}
+	if !strings.Contains(section, "| main.go@inlined | - | no | - | - | - |\n") {
+		t.Errorf("the section is\n%s\nwant the inlined function with no name, not in the binary and no hash", section)
 	}
 }
 
@@ -171,12 +178,12 @@ func (b *B) Lines() string { return fmt.Sprintf("%d lines", b.n*2) }
 func main() { fmt.Println(A{len(os.Args)}.Lines(), (&B{len(os.Args)}).Lines()) }
 `
 
-// @implements TC_189@1.1.1
+// @implements TC_189@1.1.2
 func TestMethodsOfTheSameNameOnTwoTypesAreTwoRows(t *testing.T) {
 
 	functions, d := build(t, module(t, map[string]string{"main.go": twoLines}))
 	rows := map[string]Row{}
-	for _, r := range Rows(functions, d, &Profile{}) {
+	for _, r := range Rows(functions, d) {
 		rows[r.Key] = r
 	}
 	a, b := rows["main.go@A.Lines"], rows["main.go@B.Lines"]

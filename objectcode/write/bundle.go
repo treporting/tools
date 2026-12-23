@@ -130,7 +130,7 @@ type Istanbul struct {
 // file of the source, as Classes finds it; a function of the source that has none, such as a
 // callback, is part of the function it lies in.
 //
-// @implements SR_117@2.1.1
+// @implements SR_117@3.1.1
 func ReadIstanbul(r io.Reader, root string) (*Istanbul, error) {
 
 	var files istanbul
@@ -204,7 +204,7 @@ func (c *Istanbul) Functions() []Function { return c.functions }
 
 // Coverage is whether the tests call a function, and how many of its statements they ran.
 //
-// @implements SR_117@2.1.1
+// @implements SR_137@1.1.1
 func (c *Istanbul) Coverage(f Function) (called bool, ran, statements int) {
 	v := c.coverage[f.Key+"\x00"+strconv.Itoa(f.From)]
 	return v[0] == 1, v[1], v[2]
@@ -239,7 +239,7 @@ type identifier struct {
 // functions of the bundle that are its code. dir is the folder of the project that built it, from
 // root, to which the source map names its sources.
 //
-// @implements SR_117@2.1.1, SR_119@1.1.1
+// @implements SR_117@3.1.1, SR_119@1.1.1
 func ReadBundle(bundle, sourceMap []byte, dir string, functions []Function) (*Code, error) {
 
 	program, err := parser.ParseFile(nil, "", string(bundle), 0, parser.WithDisableSourceMaps)

@@ -104,7 +104,7 @@ func readPackages(r io.Reader) ([]Package, error) {
 
 // Functions lists the functions of the packages, with their keys from root.
 //
-// @implements SR_117@2.1.1
+// @implements SR_117@3.1.1
 func Functions(root string, packages []Package) ([]Function, error) {
 
 	var functions []Function
@@ -170,7 +170,7 @@ func receiverOf(f *ast.FuncDecl) (name string, pointer bool) {
 
 // nameOf is the name of a function in its key: F, or T.M for a method.
 //
-// @implements SR_117@2.1.1
+// @implements SR_117@3.1.1
 func nameOf(f *ast.FuncDecl) string {
 
 	if recv, _ := receiverOf(f); recv != "" {

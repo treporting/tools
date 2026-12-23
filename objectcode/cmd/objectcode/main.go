@@ -1,17 +1,15 @@
 // Command objectcode writes the section of the object code report of a build output (TOOL_35): its
 // head, and a row per function of the source code it is built from.
 //
-//	objectcode -binary file -main ./path/of/main [-coverprofile file] [-commit sha] [-root dir]
+//	objectcode -binary file -main ./path/of/main [-commit sha] [-root dir]
 //	objectcode -bundle file -dir folder -coverage coverage-final.json [-sourcemap file]
 //	           [-tool name]... [-config file]... [-modules dir] [-node version] [-commit sha] [-root dir]
 //	objectcode -document [-label x.y.z -ticket number] [-root dir] [-dir subsystem] section.md...
 //
 // For a Go binary it lists the functions of the packages of the module the main package is built
-// from, reads their machine code from the binary by `go tool objdump`, and their coverage from the
-// coverage profile of the run of the tests, as `go test -coverprofile` writes it.
+// from, and reads their machine code from the binary by `go tool objdump`.
 //
-// For a JavaScript bundle it takes the functions of the source and their coverage from the coverage
-// file of istanbul, as Vitest writes it with the reporter json, and finds the code of each in the
+// For a JavaScript bundle it takes the functions of the source from the coverage file of istanbul, as Vitest writes it with the reporter json, and finds the code of each in the
 // bundle by its source map, <bundle>.map where -sourcemap is empty. -dir is the folder of the project
 // that built the bundle, from root. It names each -tool with the version of its package.json in
 // -modules, <dir>/node_modules where empty, and the hash of the files of -config.
@@ -48,7 +46,7 @@ type list []string
 func (l *list) String() string     { return strings.Join(*l, ",") }
 func (l *list) Set(v string) error { *l = append(*l, v); return nil }
 
-// @implements SR_115@1.1.1, SR_116@1.1.1, SR_117@2.1.1, SR_118@1.1.1, SR_119@1.1.1
+// @implements SR_115@1.1.1, SR_116@1.1.1, SR_117@3.1.1, SR_118@1.1.1, SR_119@1.1.1
 func main() {
 
 	root := flag.String("root", ".", "the root of the repo")
@@ -84,7 +82,7 @@ func main() {
 	case *document && *binary == "" && *bundle == "":
 		writeDocument(abs, *dir, *label, *ticket, flag.Args(), *coverageReport)
 	case *binary != "" && *mainPkg != "" && *bundle == "":
-		fmt.Print(goBinary(abs, *binary, *mainPkg, *coverprofile, *commit))
+		fmt.Print(goBinary(abs, *binary, *mainPkg, *commit))
 	case *bundle != "" && *dir != "" && *coverage != "" && *binary == "":
 		fmt.Print(jsBundle(abs, *bundle, *sourceMap, *dir, *coverage, *modules, *node, *commit, tools, configs))
 	default:
@@ -93,7 +91,7 @@ func main() {
 }
 
 // goBinary is the section of a Go binary.
-func goBinary(root, binary, mainPkg, coverprofile, commit string) string {
+func goBinary(root, binary, mainPkg, commit string) string {
 
 	packages, err := write.ListPackages(root, mainPkg)
 	if err != nil {
@@ -107,25 +105,13 @@ func goBinary(root, binary, mainPkg, coverprofile, commit string) string {
 	if err != nil {
 		fail(err)
 	}
-	var profile *write.Profile
-	if coverprofile != "" {
-		f, err := os.Open(coverprofile) // #nosec G304 -- the path comes from the user of the tool
-		if err != nil {
-			fail(err)
-		}
-		profile, err = write.ReadProfile(f)
-		_ = f.Close()
-		if err != nil {
-			fail(fmt.Errorf("%s: %w", coverprofile, err))
-		}
-	}
 	b, err := write.ReadBinary(binary, commit)
 	if err != nil {
 		fail(err)
 	}
 	b.Name = filepath.Base(binary)
 	b.Main = strings.TrimPrefix(filepath.ToSlash(mainPkg), "./")
-	return write.Section(b, write.Rows(functions, d, profile))
+	return write.Section(b, write.Rows(functions, d))
 }
 
 // jsBundle is the section of a JavaScript bundle; its head alone, with a note, where the coverage
@@ -184,7 +170,7 @@ func jsBundle(root, bundle, sourceMap, dir, coverage, modules, node, commit stri
 	if err != nil {
 		fail(err)
 	}
-	return write.Section(b, write.Rows(c.Functions(), code, c))
+	return write.Section(b, write.Rows(c.Functions(), code))
 }
 
 // exists is whether there is a file at path.
@@ -279,7 +265,7 @@ func ofSubsystem(root, dir string, functions []write.Function) []write.Function 
 // writeDocument writes the object code report from the files of the sections, and its entry in
 // documents.yaml; with coverage, the coverage report.
 //
-// @implements SR_120@3.1.1, SR_121@2.1.1, SR_137@1.1.1
+// @implements SR_120@4.1.1, SR_121@2.1.1, SR_137@1.1.1
 func writeDocument(root, dir, label, ticket string, files []string, coverage bool) {
 
 	if err := report.Flags(label, ticket); err != nil {

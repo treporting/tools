@@ -104,32 +104,31 @@ type Coverage interface {
 type Row struct {
 	Function
 	// Name is its name in the output.
-	Name       string
-	InOutput   bool
-	Hash       string
-	Called     bool
-	Ran, Total int
+	Name     string
+	InOutput bool
+	Hash     string
 }
 
-// Rows are the rows of the functions: each with its name in the output, whether it is there, the
-// hash of its code there, and its coverage.
+// Rows are the rows of the functions: each with its name in the output, whether it is there, and
+// the hash of its code there.
 //
-// @implements SR_117@2.1.1
-func Rows(functions []Function, out Output, c Coverage) []Row {
+// @implements SR_117@3.1.1
+func Rows(functions []Function, out Output) []Row {
 
 	var rows []Row
 	for _, f := range functions {
 		r := Row{Function: f}
 		r.Name, r.Hash, r.InOutput = out.Find(f)
-		r.Called, r.Ran, r.Total = c.Coverage(f)
 		rows = append(rows, r)
 	}
 	return rows
 }
 
-// Section is the section of a build output: its head, then the table of its functions.
+// Section is the section of a build output: its head, then the table of its functions. The columns
+// of the coverage hold - in every row, as no coverage is measured on the object code; the coverage
+// of the source code is the coverage report's.
 //
-// @implements SR_115@1.1.1, SR_116@1.1.1, SR_117@2.1.1
+// @implements SR_115@1.1.1, SR_116@1.1.1, SR_117@3.1.1
 func Section(h Head, rows []Row) string {
 
 	var s strings.Builder
@@ -144,11 +143,7 @@ func Section(h Head, rows []Row) string {
 		if r.InOutput {
 			name, in, hash = r.Name, "yes", r.Hash
 		}
-		called := "no"
-		if r.Called {
-			called = "yes"
-		}
-		fmt.Fprintf(&s, "| %s | %s | %s | %s | %s | %d/%d |\n", r.Key, name, in, hash, called, r.Ran, r.Total)
+		fmt.Fprintf(&s, "| %s | %s | %s | %s | - | - |\n", r.Key, name, in, hash)
 	}
 	return s.String()
 }

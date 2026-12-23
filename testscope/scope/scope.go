@@ -193,7 +193,7 @@ func importers(moduleDir string, dirs []string, all bool) ([]string, error) {
 
 	var test []string
 	seen := map[string]bool{}
-	for _, tags := range []string{"", "integration"} {
+	for _, tags := range []string{"unit", "integration"} {
 		packages, err := list(moduleDir, tags)
 		if err != nil {
 			return nil, err

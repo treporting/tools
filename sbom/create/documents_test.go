@@ -1,3 +1,5 @@
+//go:build unit
+
 package create
 
 import (
@@ -7,18 +9,6 @@ import (
 	"strings"
 	"testing"
 )
-
-const documentsYAML = `# Every Markdown file.
-schema: schemas/documents.schema.json
-type: documents
-documents:
-- name: README.md
-  type: document
-  object_version: '3.1.1'
-  object_hash: 'f2685eb'
-  status: approved
-  verification_method: [review]
-`
 
 const withSbom = documentsYAML + `- name: sbom/sbom.md
   type: document

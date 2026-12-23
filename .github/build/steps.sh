@@ -110,10 +110,14 @@ eslint_install() {
 		eslint@10.14.0 @eslint/js@10.0.1 globals@17.13.0) || exit 2
 }
 
-#	@implements SR_53@2.1.1, SR_54@2.1.1
+#	@implements SR_53@2.1.1, SR_54@2.1.1, SR_139@1.1.1
 lint() {
+	#	every test file with the tag of its test level, which the runs of test select by
+	if [ -n "$(modules)" ]; then
+		run . "$(tool testtag/cmd/testtagcheck)"
+	fi
 	for m in $(modules); do
-		run "$m" golangci-lint run -c "$steps/.github/build/.golangci.yml" ./...
+		run "$m" golangci-lint run -c "$steps/.github/build/.golangci.yml" --build-tags unit ./...
 		run "$m" golangci-lint run -c "$steps/.github/build/.golangci.yml" --build-tags integration ./...
 	done
 	if [ -n "$(packages)" ]; then
@@ -159,7 +163,7 @@ vitest() {
 	run "$p" npm test -- --reporter=default --reporter=junit "--outputFile.junit=$JUNIT/$name" "$@"
 }
 
-#	@implements SR_55@1.1.1, SR_56@1.1.1, SR_120@3.1.1, SR_134@1.1.1
+#	@implements SR_55@2.1.1, SR_56@1.1.1, SR_120@3.1.1, SR_134@1.1.1
 test() {
 	local unit integration coverage scope="" pkgs timeout=30m
 	[ -z "${COVERAGE:-}" ] || mkdir -p "$COVERAGE"
@@ -184,10 +188,10 @@ test() {
 			integration=(-coverpkg=./... "-coverprofile=$COVERAGE/$(slug "$m")-integration.out")
 		fi
 		if [ -n "${JUNIT:-}" ]; then
-			junit "$m" unit -race -timeout "$timeout" ${unit[@]+"${unit[@]}"} "${pkgs[@]}"
+			junit "$m" unit -race -timeout "$timeout" -tags unit ${unit[@]+"${unit[@]}"} "${pkgs[@]}"
 			junit "$m" integration -race -timeout "$timeout" -tags integration ${integration[@]+"${integration[@]}"} "${pkgs[@]}"
 		else
-			run "$m" go test -race -timeout "$timeout" ${unit[@]+"${unit[@]}"} "${pkgs[@]}"
+			run "$m" go test -race -timeout "$timeout" -tags unit ${unit[@]+"${unit[@]}"} "${pkgs[@]}"
 			run "$m" go test -race -timeout "$timeout" -tags integration ${integration[@]+"${integration[@]}"} "${pkgs[@]}"
 		fi
 	done
@@ -212,7 +216,7 @@ cover() {
 	profile="$(mktemp)"
 	for m in $(modules); do
 		echo "== $m: test coverage of MT and SwIT, with -coverpkg=./..."
-		if ! (cd "$m" && go test -tags integration -coverpkg=./... -coverprofile="$profile" ./... >/dev/null); then
+		if ! (cd "$m" && go test -tags unit,integration -coverpkg=./... -coverprofile="$profile" ./... >/dev/null); then
 			echo "a test failed; the coverage is of the tests that ran"
 		fi
 		(cd "$m" && go tool cover -func="$profile") || exit 2

@@ -48,7 +48,7 @@ slug() {
 	fi
 }
 
-#	@implements SR_51@1.1.1, SR_52@1.1.1, SR_120@3.1.1
+#	@implements SR_51@1.1.1, SR_52@1.1.1, SR_120@4.1.1
 build() {
 	for m in $(modules); do
 		run "$m" go build ./...
@@ -76,7 +76,7 @@ output() {
 #	binaries <module>: build each main package of the module, and list it in $OUTPUTS/outputs.txt as
 #	binary <file> <module> <main package>
 #
-#	@implements SR_120@3.1.1
+#	@implements SR_120@4.1.1
 binaries() {
 	local m="$1" root dir main bin
 	root="$(cd "$m" && pwd)"
@@ -92,7 +92,7 @@ binaries() {
 #	bundles <package>: list each bundle of the package in $OUTPUTS/outputs.txt as bundle <file>
 #	<package>
 #
-#	@implements SR_120@3.1.1
+#	@implements SR_120@4.1.1
 bundles() {
 	local p="$1" f files
 	for f in $( (cd "$p" && git ls-files --others --exclude-standard -- '*.js' &&
@@ -163,7 +163,7 @@ vitest() {
 	run "$p" npm test -- --reporter=default --reporter=junit "--outputFile.junit=$JUNIT/$name" "$@"
 }
 
-#	@implements SR_55@2.1.1, SR_56@1.1.1, SR_120@3.1.1, SR_134@1.1.1
+#	@implements SR_55@2.1.1, SR_56@1.1.1, SR_120@4.1.1, SR_134@1.1.1
 test() {
 	local unit integration coverage scope="" pkgs timeout=30m
 	[ -z "${COVERAGE:-}" ] || mkdir -p "$COVERAGE"
@@ -286,7 +286,7 @@ subsystem() {
 #	subsystem of its main package or of its bundle; an output in none has no section. The list itself
 #	goes beside them as $SECTIONS/outputs.txt
 #
-#	@implements SR_120@3.1.1, SR_138@1.1.1
+#	@implements SR_120@4.1.1, SR_138@1.1.1
 objectcode() {
 	local bin n=0 kind file dir main section cover flags t c sub
 	bin="$(tool objectcode/cmd/objectcode)"
@@ -318,12 +318,7 @@ objectcode() {
 		echo "== $dir: $kind $file, subsystem $sub"
 		case "$kind" in
 		binary)
-			cover="$(mktemp)"
-			profile "$dir" >"$cover"
-			flags=()
-			[ ! -s "$cover" ] || flags=(-coverprofile "$cover")
-			(cd "$dir" && "$bin" -root . -binary "$OUTPUTS/$file" -main "$main" ${flags[@]+"${flags[@]}"}) >"$section" || exit 2
-			rm -f "$cover"
+			(cd "$dir" && "$bin" -root . -binary "$OUTPUTS/$file" -main "$main") >"$section" || exit 2
 			;;
 		bundle)
 			[ -d "$dir/node_modules" ] || (cd "$dir" && npm ci --no-audit --no-fund) || exit 2

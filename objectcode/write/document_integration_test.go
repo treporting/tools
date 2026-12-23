@@ -106,7 +106,7 @@ func TestDocumentWithALabelWithoutATicketFails(t *testing.T) {
 
 // The report of a subsystem lies below its folder, and its entry in documents.yaml names it there.
 //
-// @verifies SR_120@3.1.1, SR_121@2.1.1
+// @verifies SR_120@4.1.1, SR_121@2.1.1
 func TestDocumentOfASubsystemBelowItsFolder(t *testing.T) {
 
 	bin := objectcode(t)

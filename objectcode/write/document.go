@@ -16,14 +16,15 @@ type Document struct {
 // Markdown answers the object code report: the head of a document, the section Build, a section per
 // build output, and the Change history.
 //
-// @implements SR_120@3.1.1, SR_121@2.1.1
+// @implements SR_120@4.1.1, SR_121@2.1.1
 func Markdown(d Document) string {
 
 	var b strings.Builder
 	b.WriteString("# Object code report\n\n")
 	b.WriteString("Each function of the source code of each build output of the subsystem: whether it is in\n")
-	b.WriteString("the output, the hash of its code there and its coverage by the tests. It is written by the tool\n")
-	b.WriteString("objectcode (TOOL_35) and not edited by hand.\n\n")
+	b.WriteString("the output and the hash of its code there. The columns of the coverage hold -, as no coverage\n")
+	b.WriteString("is measured on the object code; that of the source code is in coverage.md. It is written by\n")
+	b.WriteString("the tool objectcode (TOOL_35) and not edited by hand.\n\n")
 	writeBody(&b, d)
 	return b.String()
 }

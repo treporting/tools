@@ -189,14 +189,14 @@ func split(t *testing.T, callee string) (*Code, Function) {
 	return code, fs[0]
 }
 
-// @implements TC_182@2.1.1
+// @implements TC_182@2.1.2
 func TestAMethodSplitByTheBundlerIsOneRow(t *testing.T) {
 
 	code, load := split(t, "return g(n)")
 	if parts := code.byFunc[load.Key+"\x002"]; len(parts) != 2 {
 		t.Fatalf("load has %d functions of the bundle, want the wrapper and the _callee", len(parts))
 	}
-	rows := Rows([]Function{load}, code, &Istanbul{coverage: map[string][3]int{}})
+	rows := Rows([]Function{load}, code)
 	if len(rows) != 1 || rows[0].Key != "web/src/a.js@Loader.load" || !rows[0].InOutput || rows[0].Name != "w" {
 		t.Errorf("the rows are %+v, want one, web/src/a.js@Loader.load, in the bundle as w", rows)
 	}
@@ -321,7 +321,7 @@ class B {
 }
 `
 
-// @implements TC_190@1.1.1
+// @implements TC_190@2.1.1
 func TestMethodsOfTheSameNameInTwoClassesAreTwoRows(t *testing.T) {
 
 	coverage := `{"${path}": {"path": "${path}",
@@ -337,11 +337,24 @@ func TestMethodsOfTheSameNameInTwoClassesAreTwoRows(t *testing.T) {
 	if len(fs) != 2 || fs[0].Key != "web/src/a.js@A.render" || fs[1].Key != "web/src/a.js@B.render" {
 		t.Fatalf("the functions are %+v, want web/src/a.js@A.render and web/src/a.js@B.render", fs)
 	}
-	if called, ran, total := c.Coverage(fs[0]); !called || ran != 1 || total != 1 {
-		t.Errorf("A.render: %v %d/%d, want called, 1/1", called, ran, total)
+	//	a bundle of the two methods, each mapped to its head and its body in the source
+	bundle := "function a(){return 1}function b(n){return n*2}"
+	segments := []segment{
+		{column: at(t, bundle, "function a"), line: 3, sourceColumn: 2},
+		{column: at(t, bundle, "return 1"), line: 4, sourceColumn: 4},
+		{column: at(t, bundle, "function b"), line: 9, sourceColumn: 2},
+		{column: at(t, bundle, "return n*2"), line: 10, sourceColumn: 4},
 	}
-	if called, ran, total := c.Coverage(fs[1]); called || ran != 0 || total != 1 {
-		t.Errorf("B.render: %v %d/%d, want not called, 0/1", called, ran, total)
+	code, err := ReadBundle([]byte(bundle), sourceMapOf(t, segments), "web", fs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rows := Rows(fs, code)
+	if len(rows) != 2 || !rows[0].InOutput || !rows[1].InOutput {
+		t.Fatalf("the rows are %+v, want both in the bundle", rows)
+	}
+	if rows[0].Hash == "" || rows[0].Hash == rows[1].Hash {
+		t.Errorf("A.render has the hash %q, B.render %q, want each its own", rows[0].Hash, rows[1].Hash)
 	}
 }
 

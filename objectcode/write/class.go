@@ -19,7 +19,7 @@ var loaders = map[string]api.Loader{".ts": api.LoaderTS, ".mts": api.LoaderTS, "
 // name of the method in the file. esbuild turns the file, with JSX or TypeScript, into JavaScript
 // that goja parses, with a source map back to the file. A class without a name has no entry.
 //
-// @implements SR_117@2.1.1
+// @implements SR_117@3.1.1
 func Classes(name string, src []byte) (map[position]string, error) {
 
 	loader, ok := loaders[filepath.Ext(name)]

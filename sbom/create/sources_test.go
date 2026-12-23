@@ -1,3 +1,5 @@
+//go:build unit
+
 package create
 
 import (
@@ -46,20 +48,6 @@ func TestStdlib(t *testing.T) {
 		t.Errorf("got %+v", got)
 	}
 }
-
-const lock = `{
-  "name": "viewer-trace",
-  "lockfileVersion": 3,
-  "packages": {
-    "": {"name": "viewer-trace", "version": "0.1.0", "license": "Apache-2.0"},
-    "node_modules/react": {"version": "18.3.1", "license": "MIT"},
-    "node_modules/@babel/runtime": {"version": "7.29.10", "license": "MIT"},
-    "node_modules/a/node_modules/b": {"version": "2.0.0", "license": "ISC"},
-    "node_modules/eslint": {"version": "9.0.0", "license": "MIT", "dev": true},
-    "node_modules/old": {"version": "1.0.0", "license": {"type": "MIT"}},
-    "node_modules/words": {"version": "1.0.0", "license": "SEE LICENSE IN LICENSE.txt"}
-  }
-}`
 
 // @implements TC_104@1.1.1, TC_105@1.1.1
 func TestNpmPackagesWithoutDevAndWithoutTheSubsystem(t *testing.T) {

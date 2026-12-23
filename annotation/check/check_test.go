@@ -1,8 +1,9 @@
+//go:build unit
+
 package check
 
 import (
 	"os"
-	"path/filepath"
 	"sort"
 	"strings"
 	"testing"
@@ -25,42 +26,10 @@ func (f fakeGit) Renames(rev string) (map[string]string, error) {
 	return nil, nil
 }
 
-const requirements = `schema: schemas/software-requirements.schema.json
-type: requirements
-level: r5
-requirements:
-- object_key: SR_1
-  status: approved
-- object_key: SR_2
-  status: draft
-`
-
 var base = fakeGit{"tools/software-requirements.yaml": requirements}
 
 // index is the index of the files of base, as if the working tree held them.
 var index = review.NewIndex(func(file string) ([]byte, error) { return base.Show("", file) }, []string{"tools/software-requirements.yaml"})
-
-func write(t *testing.T, files map[string]string) string {
-	t.Helper()
-	dir := t.TempDir()
-	for path, content := range files {
-		if err := os.MkdirAll(filepath.Join(dir, filepath.Dir(path)), 0o750); err != nil {
-			t.Fatal(err)
-		}
-		if err := os.WriteFile(filepath.Join(dir, path), []byte(content), 0o600); err != nil {
-			t.Fatal(err)
-		}
-	}
-	return dir
-}
-
-func messages(findings []Finding) []string {
-	var out []string
-	for _, f := range findings {
-		out = append(out, f.String())
-	}
-	return out
-}
 
 var kinds = Kinds{
 	Whitelist: []string{"*.go", "*.js", "*.sh", "Dockerfile", "*.yaml"},
@@ -276,13 +245,6 @@ func TestARefinesWithAVersion(t *testing.T) {
 	if got := messages(Unversioned(found)); len(found) != 1 || len(got) != 0 {
 		t.Errorf("want the @refines read and no finding, got %+v and %q", found, got)
 	}
-}
-
-func writeFile(dir, path, content string) error {
-	if err := os.MkdirAll(filepath.Join(dir, filepath.Dir(path)), 0o750); err != nil {
-		return err
-	}
-	return os.WriteFile(filepath.Join(dir, path), []byte(content), 0o600)
 }
 
 // keys answers the base commit and the index of a working tree: each holds one approved object.

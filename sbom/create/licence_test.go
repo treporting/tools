@@ -1,16 +1,11 @@
+//go:build unit
+
 package create
 
 import (
 	"os"
 	"path/filepath"
 	"testing"
-)
-
-const (
-	mitText    = "Permission is hereby granted, free of charge, to any person obtaining a copy"
-	apacheText = "Apache License\n                           Version 2.0, January 2004"
-	bsd3Text   = "Redistribution and use in source and binary forms, with or without\nmodification, are permitted ...\n   * Neither the name of Google Inc. nor the names of its contributors"
-	bsd2Text   = "Redistribution and use in source and binary forms, with or without modification, are permitted"
 )
 
 // @implements TC_113@1.1.1

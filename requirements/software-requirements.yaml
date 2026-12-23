@@ -561,14 +561,14 @@ requirements:
   status: approved
   verification_method: [demonstration]
 - object_key: SR_55
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: ci
-  object_text: 'in build.yml, run `go test -race` on every Go module, once without and once with the build
-    tag integration, and fail where a test fails'
-  source_ids: [TOOL_12@1.2.4, TOOL_25@1.1.1]
+  object_text: 'in build.yml, run `go test -race` on every Go module, once with the build tag unit and
+    once with the build tag integration, and fail where a test fails'
+  source_ids: [TOOL_12@1.2.6, TOOL_25@1.1.2]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [demonstration]
 - object_key: SR_56
   object_version: '1.1.2'
@@ -1458,4 +1458,14 @@ requirements:
   priority: 'medium'
   safety: ''
   status: approved
+  verification_method: [test]
+- object_key: SR_139
+  object_version: '1.1.1'
+  component: ci
+  object_text: 'in build.yml, on every Go module of the repo, fail where a `*_test.go` names neither the
+    build tag unit nor the build tag integration in its build constraint, and name each such file'
+  source_ids: [TOOL_25@1.1.2]
+  priority: 'medium'
+  safety: ''
+  status: draft
   verification_method: [test]

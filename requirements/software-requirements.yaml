@@ -561,10 +561,11 @@ requirements:
   status: approved
   verification_method: [demonstration]
 - object_key: SR_55
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: ci
-  object_text: 'in build.yml, run `go test -race` on every Go module, once with the build tag unit and
-    once with the build tag integration, and fail where a test fails'
+  object_text: 'in build.yml, run `go test` on every Go module, once with the build tag unit and once
+    with the build tag integration, and fail where a test fails; with `-race` where the run writes the
+    test report of a baseline'
   source_ids: [TOOL_12@1.2.6, TOOL_25@1.1.2]
   priority: 'medium'
   safety: ''

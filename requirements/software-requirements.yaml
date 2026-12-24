@@ -569,7 +569,7 @@ requirements:
   source_ids: [TOOL_12@1.2.6, TOOL_25@1.1.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [demonstration]
 - object_key: SR_56
   object_version: '1.1.2'

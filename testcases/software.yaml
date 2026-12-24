@@ -1536,11 +1536,11 @@ testcases:
   status: approved
   verification_method: [review]
 - object_key: TC_194
-  object_version: '2.1.1'
-  object_text: 'a passed and completed result naming SR_1 with no field file, in the head or in the result: with SR_1 approved in one file only, it is not reported; with SR_1 approved in two files, both are reported as without review'
+  object_version: '3.1.1'
+  object_text: 'a passed and completed result naming SR_1 with no field file, in the head or in the result: with SR_1 in one file only at the revision of the result, it is not reported, also after a second file takes SR_1 and the first file changes; with SR_1 in two files at its revision, both are reported as without review'
   design_technique: equivalence partitioning
-  target_ids: [SR_124@2.1.1]
-  status: approved
+  target_ids: [SR_124@3.1.1]
+  status: draft
   verification_method: [review]
 - object_key: TC_195
   object_version: '2.1.1'

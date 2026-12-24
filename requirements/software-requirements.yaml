@@ -1298,15 +1298,15 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: SR_124
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: review
   object_text: take a result as naming an object only where its file - the field file of the head of its
     review, or its own where it names one - is the file of the object, or, without a file, where the id
-    stands in one file alone
+    stood in one file alone at the revision of the result and that file is the file of the object
   source_ids: [TOOL_32@2.1.5]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: SR_125
   object_version: '2.1.1'

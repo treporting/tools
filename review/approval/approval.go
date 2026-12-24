@@ -108,10 +108,11 @@ func CheckWithAbove(root, above, base string, git Git, index *review.Index) ([]F
 		}
 		return renames[revision][file]
 	}
+	held := heldAt(index, git, before)
 	var findings []Finding
 	for _, o := range append(requirements, docs...) {
 		if o.review {
-			findings = append(findings, checkReview(o, last.of(o, index), git, before)...)
+			findings = append(findings, checkReview(o, last.of(o, held), git, before)...)
 		}
 	}
 	versions, err := checkVersions(requirements, docs, git)
@@ -218,18 +219,57 @@ type reviews struct {
 }
 
 // of answers the last result that names an object: one that names its file, or one that names
-// none where the id stands in one file alone - the later of the two.
+// none where the id stood in that file alone at the revision of the result - the later of the
+// two. held answers the files that held an id at a revision.
 //
-// @implements SR_124@2.1.1
-func (r reviews) of(o object, index *review.Index) *result {
+//	The files of today decided it before: a second file taking the id made a completed result
+//	without a file name nothing, though the file it was written for still holds the object.
+//
+// @implements SR_124@3.1.1
+func (r reviews) of(o object, held func(revision, key string) []string) *result {
 
 	last := r.byFile[[2]string{o.file, o.key}]
-	if len(index.FilesOf(o.key)) == 1 {
-		if plain := r.byID[o.key]; plain != nil && (last == nil || plain.at.After(last.at)) {
+	if plain := r.byID[o.key]; plain != nil && (last == nil || plain.at.After(last.at)) {
+		if files := held(plain.revision, o.key); len(files) == 1 && files[0] == o.file {
 			last = plain
 		}
 	}
 	return last
+}
+
+// heldAt answers, for a revision and an id, the files of the index that held the id there, each
+// by its path now; before gives the path a file had at the revision. A revision git cannot show
+// is answered by the files of today.
+//
+// @implements SR_124@3.1.1
+func heldAt(index *review.Index, git Git, before func(revision, file string) string) func(revision, key string) []string {
+
+	at := map[string]*review.Index{}
+	return func(revision, key string) []string {
+		if revision == "" {
+			return index.FilesOf(key)
+		}
+		ix, ok := at[revision]
+		if !ok {
+			shown := false
+			ix = review.NewIndex(func(file string) ([]byte, error) {
+				there := file
+				if old := before(revision, file); old != "" {
+					there = old
+				}
+				data, err := git.Show(revision, there)
+				if err == nil {
+					shown = true
+				}
+				return data, err
+			}, index.Files())
+			if !shown {
+				ix = index
+			}
+			at[revision] = ix
+		}
+		return ix.FilesOf(key)
+	}
 }
 
 // keep keeps res as the last for key in m, where it is later than the one there.
@@ -245,7 +285,7 @@ func keep[K comparable](m map[K]*result, key K, res *result) {
 // created_at of its file. The file of a result is the one of the head of its review, or its own
 // where a result written before names it there.
 //
-// @implements SR_76@1.1.1, SR_124@2.1.1
+// @implements SR_76@1.1.1, SR_124@3.1.1
 func lastReviews(root string) (reviews, error) {
 
 	last := reviews{byID: map[string]*result{}, byFile: map[[2]string]*result{}}

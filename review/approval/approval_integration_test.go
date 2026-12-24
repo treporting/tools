@@ -394,7 +394,7 @@ func TestAResultCountsForItsFile(t *testing.T) {
 	}
 }
 
-// @implements TC_194@2.1.1
+// @implements TC_194@3.1.1
 func TestAResultWithoutAFileCountsWhereTheIdIsUnique(t *testing.T) {
 
 	plain := reviewResult("2026-11-02T10:00:00+01:00", "TOOL_1", "REV", "passed")
@@ -406,6 +406,27 @@ func TestAResultWithoutAFileCountsWhereTheIdIsUnique(t *testing.T) {
 		if !strings.Contains(got, file+"/requirements.yaml: TOOL_1: approved, and no review result names it") {
 			t.Errorf("want TOOL_1 of %s without review, got\n%s", file, got)
 		}
+	}
+}
+
+// A result without a file names the file that held the id at its revision: a second file taking
+// the id later, and the first file changing, leave it naming the first.
+//
+// @implements TC_194@3.1.1
+func TestAResultWithoutAFileCountsWhereTheIdWasUniqueAtItsRevision(t *testing.T) {
+
+	plain := reviewResult("2026-11-02T10:00:00+01:00", "TOOL_1", "REV", "passed")
+	root := twoFiles(t, []string{"a/requirements.yaml"}, plain)
+	write(t, root, "a/requirements.yaml", tool([]string{"TOOL_1", "TOOL_2"}, []string{"one", "two"}, "approved"))
+	write(t, root, "b/requirements.yaml", tool([]string{"TOOL_1"}, []string{"one"}, "approved"))
+	commit(t, root, "b takes TOOL_1, a changes")
+
+	got := messages(t, root, "")
+	if strings.Contains(got, "a/requirements.yaml: TOOL_1") {
+		t.Errorf("want TOOL_1 of a reviewed by the result of its revision, got\n%s", got)
+	}
+	if !strings.Contains(got, "b/requirements.yaml: TOOL_1: approved, and no review result names it") {
+		t.Errorf("want TOOL_1 of b without review, got\n%s", got)
 	}
 }
 

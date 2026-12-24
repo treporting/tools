@@ -163,7 +163,7 @@ vitest() {
 	run "$p" npm test -- --reporter=default --reporter=junit "--outputFile.junit=$JUNIT/$name" "$@"
 }
 
-#	@implements SR_55@2.1.1, SR_56@1.1.1, SR_120@4.1.1, SR_134@1.1.1
+#	@implements SR_55@3.1.1, SR_56@1.1.1, SR_120@4.1.1, SR_134@1.1.1
 test() {
 	local unit integration coverage scope="" pkgs timeout=30m
 	[ -z "${COVERAGE:-}" ] || mkdir -p "$COVERAGE"
@@ -191,8 +191,10 @@ test() {
 			junit "$m" unit -race -timeout "$timeout" -tags unit ${unit[@]+"${unit[@]}"} "${pkgs[@]}"
 			junit "$m" integration -race -timeout "$timeout" -tags integration ${integration[@]+"${integration[@]}"} "${pkgs[@]}"
 		else
-			run "$m" go test -race -timeout "$timeout" -tags unit ${unit[@]+"${unit[@]}"} "${pkgs[@]}"
-			run "$m" go test -race -timeout "$timeout" -tags integration ${integration[@]+"${integration[@]}"} "${pkgs[@]}"
+			#	no test report, as in a pull request: without the race detector, which is most of the time
+			#	the tests take; the run of a baseline writes the report and keeps it
+			run "$m" go test -timeout "$timeout" -tags unit ${unit[@]+"${unit[@]}"} "${pkgs[@]}"
+			run "$m" go test -timeout "$timeout" -tags integration ${integration[@]+"${integration[@]}"} "${pkgs[@]}"
 		fi
 	done
 	for p in $(packages); do

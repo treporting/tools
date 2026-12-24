@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: T052.1
-- Commit: 8761fea
-- Date: 2026-12-23
+- Label: T052.2
+- Commit: 0c4803d
+- Date: 2026-12-24
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000018898
+- Runner: GitHub Actions 1000019498
 - Go go1.25.0
 
 ## Original data
@@ -203,20 +203,20 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_115@1.1.1 | TC_178@1.1.1 | a Go binary built at a commit with go1.25.14 for linux/amd64: its section names the binary, go1.25.14, linux/amd64 and the commit | approved |
 | SR_116@1.1.1 | TC_179@1.1.1 | a JavaScript bundle built by webpack, babel and terser on node at a commit: its section names the bundle, node, webpack, babel and terser each with its version, a hash of their configuration, and the commit | approved |
 | SR_116@1.1.1 | TC_180@1.1.1 | the same bundle built twice, the second time with another option of terser: the hash of the configuration differs, the versions are the same | approved |
-| SR_117@2.1.1 | TC_181@1.2.1 | a Go binary with a function the tests call, a function they do not call, and a function the compiler inlined: three rows, the third with no name, not in the binary and no hash; the first called, the second not, each with the statements the tests ran of all | approved |
-| SR_117@2.1.1 | TC_182@2.1.1 | a bundle in which an async method of a class of the source became a wrapper and a function `_callee`: one row, keyed `folder/file@Class.method` by the source map, not by a name in the bundle | approved |
+| SR_117@3.1.1 | TC_181@2.1.1 | a Go binary with a function the tests call, a function they do not call, and a function the compiler inlined: three rows, the third with no name, not in the binary and no hash; each with - in both columns of the coverage, as none is measured on the object code | approved |
+| SR_117@3.1.1 | TC_182@2.1.2 | a bundle in which an async method of a class of the source became a wrapper and a function `_callee`: one row, keyed `folder/file@Class.method` by the source map, not by a name in the bundle | approved |
 | SR_118@1.1.1 | TC_183@1.1.1 | the same source built twice with the same Go version, the second time with a function added before it, so that its addresses move: the hash of the function is the same | approved |
 | SR_118@1.1.1 | TC_184@1.1.1 | the same source built twice, the linker naming the unnamed type data `_type:*` in one build and `typerel.*` in the other: the hash of the function is the same | approved |
 | SR_118@1.1.1 | TC_185@1.1.1 | a function that calls fmt.Sprint instead of fmt.Sprintf, and one with another constant: the hash of each differs | approved |
 | SR_119@1.1.1 | TC_186@1.1.1 | the same source bundled twice, the minifier choosing other names for the local variables of a function: the hash of the function is the same | approved |
 | SR_119@1.1.1 | TC_187@1.1.1 | a function that calls another function of another module, and one with another literal: the hash of each differs | approved |
 | SR_119@1.1.1 | TC_188@1.1.1 | a method that became a wrapper and a function `_callee` in the bundle, changed in the `_callee` only: the hash of the method differs | approved |
-| SR_117@2.1.1 | TC_189@1.1.1 | a Go file with a method `Lines` on two types, one with a pointer receiver: two rows, keyed `folder/file@A.Lines` and `folder/file@B.Lines`, each with the hash of its own code | approved |
-| SR_117@2.1.1 | TC_190@1.1.1 | a JavaScript source file with two classes, each with a method `render`: two rows, keyed `folder/file@A.render` and `folder/file@B.render`, each with its own coverage | approved |
+| SR_117@3.1.1 | TC_189@1.1.2 | a Go file with a method `Lines` on two types, one with a pointer receiver: two rows, keyed `folder/file@A.Lines` and `folder/file@B.Lines`, each with the hash of its own code | approved |
+| SR_117@3.1.1 | TC_190@2.1.1 | a JavaScript source file with two classes, each with a method `render`: two rows, keyed `folder/file@A.render` and `folder/file@B.render`, each with the hash of its own code | approved |
 | SR_123@2.1.1 | TC_191@2.1.1 | SR_1 in two files `a/requirements.yaml` and `b/requirements.yaml`, the skeleton made for SR_1 with -file `b/requirements.yaml`: the head has the field file `b/requirements.yaml`, and no result has one | approved |
 | SR_123@2.1.1 | TC_192@1.2.1 | SR_1 in two files, the skeleton made for SR_1 without -file: no file is written, and the report names both files | approved |
-| SR_124@2.1.1 | TC_193@2.1.1 | SR_1 approved in `a/requirements.yaml` and in `b/requirements.yaml`, one passed and completed result naming SR_1 whose file is `b/requirements.yaml` - in the head, or in the result: SR_1 of `a` is reported as without review, SR_1 of `b` is not | approved |
-| SR_124@2.1.1 | TC_194@2.1.1 | a passed and completed result naming SR_1 with no field file, in the head or in the result: with SR_1 approved in one file only, it is not reported; with SR_1 approved in two files, both are reported as without review | approved |
+| SR_124@3.1.1 | TC_193@2.2.1 | SR_1 approved in `a/requirements.yaml` and in `b/requirements.yaml`, one passed and completed result naming SR_1 whose file is `b/requirements.yaml` - in the head, or in the result: SR_1 of `a` is reported as without review, SR_1 of `b` is not | approved |
+| SR_124@3.1.1 | TC_194@3.1.1 | a passed and completed result naming SR_1 with no field file, in the head or in the result: with SR_1 in one file only at the revision of the result, it is not reported, also after a second file takes SR_1 and the first file changes; with SR_1 in two files at its revision, both are reported as without review | approved |
 | SR_125@2.1.1 | TC_195@2.1.1 | SR_1 in `a/requirements.yaml`, last changed by the reviewer, and in `b/requirements.yaml`, last changed by another: a result of that reviewer whose file is `b/requirements.yaml` - in the head, or in the result - is not reported, one whose file is `a/requirements.yaml` is | approved |
 | SR_126@2.1.1 | TC_196@2.1.1 | a result naming SR_1 whose file is `b/requirements.yaml` - in the head, or in the result - which holds SR_2 only: the result is reported | approved |
 | SR_127@2.1.1 | TC_197@2.1.1 | a link in source_ids, target_ids or controls names an obsolete object at its version: linkcheck reports the link as obsolete; a link to an approved object at its version is not reported | approved |
@@ -326,17 +326,17 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_33@2.2.1 | TC_211@1.1.1 | TestAnAnnotationIsComparedWithTheObjectOfItsOwnSubsystem | link/check/context_test.go |
 | SR_119@1.1.1 | TC_186@1.1.1 | TestTheHashIgnoresTheNamesTheBundlerChose | objectcode/write/bundle_test.go |
 | SR_119@1.1.1 | TC_187@1.1.1 | TestTheHashSeesAnotherCallAndAnotherLiteral | objectcode/write/bundle_test.go |
-| SR_117@2.1.1 | TC_182@2.1.1 | TestAMethodSplitByTheBundlerIsOneRow | objectcode/write/bundle_test.go |
+| SR_117@3.1.1 | TC_182@2.1.2 | TestAMethodSplitByTheBundlerIsOneRow | objectcode/write/bundle_test.go |
 | SR_119@1.1.1 | TC_188@1.1.1 | TestTheHashOfASplitMethodSeesItsCallee | objectcode/write/bundle_test.go |
 | SR_116@1.1.1 | TC_179@1.1.1 | TestTheSectionNamesTheBundle | objectcode/write/bundle_test.go |
 | SR_116@1.1.1 | TC_180@1.1.1 | TestTheHashOfTheConfigurationSeesAnOption | objectcode/write/bundle_test.go |
-| SR_117@2.1.1 | TC_190@1.1.1 | TestMethodsOfTheSameNameInTwoClassesAreTwoRows | objectcode/write/bundle_test.go |
+| SR_117@3.1.1 | TC_190@2.1.1 | TestMethodsOfTheSameNameInTwoClassesAreTwoRows | objectcode/write/bundle_test.go |
 | SR_137@1.1.1 |  | TestCoverageSectionRowsAndTotal | objectcode/write/coverage_test.go |
 | SR_137@1.1.1 |  | TestCoverageReportOfItsSections | objectcode/write/coverage_test.go |
-| SR_120@3.1.1, SR_121@2.1.1 |  | TestDocumentOfASubsystemBelowItsFolder | objectcode/write/document_integration_test.go |
+| SR_120@4.1.1, SR_121@2.1.1 |  | TestDocumentOfASubsystemBelowItsFolder | objectcode/write/document_integration_test.go |
 | SR_115@1.1.1 | TC_178@1.1.1 | TestTheSectionNamesTheBinary | objectcode/write/objectcode_integration_test.go |
-| SR_117@2.1.1 | TC_181@1.2.1 | TestTheTableNamesEachFunction | objectcode/write/objectcode_integration_test.go |
-| SR_117@2.1.1 | TC_189@1.1.1 | TestMethodsOfTheSameNameOnTwoTypesAreTwoRows | objectcode/write/objectcode_integration_test.go |
+| SR_117@3.1.1 | TC_181@2.1.1 | TestTheTableNamesEachFunction | objectcode/write/objectcode_integration_test.go |
+| SR_117@3.1.1 | TC_189@1.1.2 | TestMethodsOfTheSameNameOnTwoTypesAreTwoRows | objectcode/write/objectcode_integration_test.go |
 | SR_118@1.1.1 | TC_183@1.1.1 | TestTheHashStaysWhereOnlyAddressesMove | objectcode/write/objectcode_integration_test.go |
 | SR_118@1.1.1 | TC_184@1.1.1 | TestHashIgnoresTheNamesOfUnnamedData | objectcode/write/write_test.go |
 | SR_118@1.1.1 | TC_185@1.1.1 | TestHashSeesAnotherCallAndAnotherConstant | objectcode/write/write_test.go |
@@ -381,8 +381,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_80@2.1.3 | TC_53@1.1.1 | TestOnlyTheEntryOfADocumentChanged | review/approval/approval_integration_test.go |
 | SR_110@1.1.1 | TC_170@1.1.1 | TestASchemaIsTakenFromTheRepoAbove | review/approval/approval_integration_test.go |
 | SR_110@1.1.1 | TC_171@1.1.1 | TestWithoutTheRepoAboveTheSchemaIsMissing | review/approval/approval_integration_test.go |
-| SR_124@2.1.1 | TC_193@2.1.1 | TestAResultCountsForItsFile | review/approval/approval_integration_test.go |
-| SR_124@2.1.1 | TC_194@2.1.1 | TestAResultWithoutAFileCountsWhereTheIdIsUnique | review/approval/approval_integration_test.go |
+| SR_124@3.1.1 | TC_193@2.1.1 | TestAResultCountsForItsFile | review/approval/approval_integration_test.go |
+| SR_124@3.1.1 | TC_194@3.1.1 | TestAResultWithoutAFileCountsWhereTheIdIsUnique | review/approval/approval_integration_test.go |
+| SR_124@3.1.1 | TC_194@3.1.1 | TestAResultWithoutAFileCountsWhereTheIdWasUniqueAtItsRevision | review/approval/approval_integration_test.go |
 | SR_77@1.1.2 | TC_227@1.1.1 | TestAMovedFileIsInTheRevisionOfItsReview | review/approval/approval_integration_test.go |
 | SR_79@2.1.2 |  | TestBlobHashIsTheHashOfGit | review/approval/approval_test.go |
 | SR_78@1.1.1 |  | TestFindXReadsTheAttributesForXAlsoInsideOneOf | review/approval/approval_test.go |
@@ -616,17 +617,17 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_33@2.2.1 | TC_211@1.1.1 | TestAnAnnotationIsComparedWithTheObjectOfItsOwnSubsystem | passed |
 | SR_119@1.1.1 | TC_186@1.1.1 | TestTheHashIgnoresTheNamesTheBundlerChose | passed |
 | SR_119@1.1.1 | TC_187@1.1.1 | TestTheHashSeesAnotherCallAndAnotherLiteral | passed |
-| SR_117@2.1.1 | TC_182@2.1.1 | TestAMethodSplitByTheBundlerIsOneRow | passed |
+| SR_117@3.1.1 | TC_182@2.1.2 | TestAMethodSplitByTheBundlerIsOneRow | passed |
 | SR_119@1.1.1 | TC_188@1.1.1 | TestTheHashOfASplitMethodSeesItsCallee | passed |
 | SR_116@1.1.1 | TC_179@1.1.1 | TestTheSectionNamesTheBundle | passed |
 | SR_116@1.1.1 | TC_180@1.1.1 | TestTheHashOfTheConfigurationSeesAnOption | passed |
-| SR_117@2.1.1 | TC_190@1.1.1 | TestMethodsOfTheSameNameInTwoClassesAreTwoRows | passed |
+| SR_117@3.1.1 | TC_190@2.1.1 | TestMethodsOfTheSameNameInTwoClassesAreTwoRows | passed |
 | SR_137@1.1.1 |  | TestCoverageSectionRowsAndTotal | passed |
 | SR_137@1.1.1 |  | TestCoverageReportOfItsSections | passed |
-| SR_120@3.1.1, SR_121@2.1.1 |  | TestDocumentOfASubsystemBelowItsFolder | passed |
+| SR_120@4.1.1, SR_121@2.1.1 |  | TestDocumentOfASubsystemBelowItsFolder | passed |
 | SR_115@1.1.1 | TC_178@1.1.1 | TestTheSectionNamesTheBinary | passed |
-| SR_117@2.1.1 | TC_181@1.2.1 | TestTheTableNamesEachFunction | passed |
-| SR_117@2.1.1 | TC_189@1.1.1 | TestMethodsOfTheSameNameOnTwoTypesAreTwoRows | passed |
+| SR_117@3.1.1 | TC_181@2.1.1 | TestTheTableNamesEachFunction | passed |
+| SR_117@3.1.1 | TC_189@1.1.2 | TestMethodsOfTheSameNameOnTwoTypesAreTwoRows | passed |
 | SR_118@1.1.1 | TC_183@1.1.1 | TestTheHashStaysWhereOnlyAddressesMove | passed |
 | SR_118@1.1.1 | TC_184@1.1.1 | TestHashIgnoresTheNamesOfUnnamedData | passed |
 | SR_118@1.1.1 | TC_185@1.1.1 | TestHashSeesAnotherCallAndAnotherConstant | passed |
@@ -671,8 +672,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_80@2.1.3 | TC_53@1.1.1 | TestOnlyTheEntryOfADocumentChanged | passed |
 | SR_110@1.1.1 | TC_170@1.1.1 | TestASchemaIsTakenFromTheRepoAbove | passed |
 | SR_110@1.1.1 | TC_171@1.1.1 | TestWithoutTheRepoAboveTheSchemaIsMissing | passed |
-| SR_124@2.1.1 | TC_193@2.1.1 | TestAResultCountsForItsFile | passed |
-| SR_124@2.1.1 | TC_194@2.1.1 | TestAResultWithoutAFileCountsWhereTheIdIsUnique | passed |
+| SR_124@3.1.1 | TC_193@2.1.1 | TestAResultCountsForItsFile | passed |
+| SR_124@3.1.1 | TC_194@3.1.1 | TestAResultWithoutAFileCountsWhereTheIdIsUnique | passed |
+| SR_124@3.1.1 | TC_194@3.1.1 | TestAResultWithoutAFileCountsWhereTheIdWasUniqueAtItsRevision | passed |
 | SR_77@1.1.2 | TC_227@1.1.1 | TestAMovedFileIsInTheRevisionOfItsReview | passed |
 | SR_79@2.1.2 |  | TestBlobHashIsTheHashOfGit | passed |
 | SR_78@1.1.1 |  | TestFindXReadsTheAttributesForXAlsoInsideOneOf | passed |
@@ -873,3 +875,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 12.1.1 | 2026-12-19 | T051.5 | #124 | testreport e6bb6a2 |
 | 13.1.1 | 2026-12-21 | T052.0 | #131 | testreport ef40ded |
 | 14.1.1 | 2026-12-23 | T052.1 | #157 | testreport 8761fea |
+| 15.1.1 | 2026-12-24 | T052.2 | #170 | testreport 0c4803d |

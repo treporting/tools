@@ -6,9 +6,9 @@ how many of its statements they run, and the total. It is written by the tool ob
 
 ## Build
 
-- Label: T052.1
-- Commit: 8761fea
-- Date: 2026-12-23
+- Label: T052.2
+- Commit: 0c4803d
+- Date: 2026-12-24
 
 ## Go
 
@@ -59,7 +59,7 @@ how many of its statements they run, and the total. It is written by the tool ob
 | link/cmd/linkcheck/main.go@main | no | 0/45 |
 | objectcode/cmd/objectcode/main.go@exists | no | 0/2 |
 | objectcode/cmd/objectcode/main.go@fail | no | 0/2 |
-| objectcode/cmd/objectcode/main.go@goBinary | no | 0/24 |
+| objectcode/cmd/objectcode/main.go@goBinary | no | 0/15 |
 | objectcode/cmd/objectcode/main.go@goCoverage | no | 0/19 |
 | objectcode/cmd/objectcode/main.go@head | no | 0/4 |
 | objectcode/cmd/objectcode/main.go@jsBundle | no | 0/39 |
@@ -72,7 +72,7 @@ how many of its statements they run, and the total. It is written by the tool ob
 | objectcode/cmd/objectcode/main.go@version | no | 0/15 |
 | objectcode/cmd/objectcode/main.go@writeDocument | no | 0/30 |
 | objectcode/write/bundle.go@Code.Find | yes | 10/11 |
-| objectcode/write/bundle.go@Code.functionOf | yes | 10/13 |
+| objectcode/write/bundle.go@Code.functionOf | yes | 11/13 |
 | objectcode/write/bundle.go@Code.index | yes | 15/17 |
 | objectcode/write/bundle.go@Code.normalized | yes | 24/25 |
 | objectcode/write/bundle.go@Code.source | yes | 4/4 |
@@ -100,7 +100,7 @@ how many of its statements they run, and the total. It is written by the tool ob
 | objectcode/write/disassemble.go@Objdump | yes | 12/13 |
 | objectcode/write/disassemble.go@ReadObjdump | yes | 18/19 |
 | objectcode/write/disassemble.go@unnamed | yes | 4/4 |
-| objectcode/write/document.go@Markdown | yes | 7/7 |
+| objectcode/write/document.go@Markdown | yes | 8/8 |
 | objectcode/write/section.go@Binary.Kind | yes | 1/1 |
 | objectcode/write/section.go@Binary.Lines | yes | 1/1 |
 | objectcode/write/section.go@Binary.Title | yes | 1/1 |
@@ -109,8 +109,8 @@ how many of its statements they run, and the total. It is written by the tool ob
 | objectcode/write/section.go@Bundle.Title | yes | 1/1 |
 | objectcode/write/section.go@Note | yes | 6/6 |
 | objectcode/write/section.go@ReadBinary | yes | 10/13 |
-| objectcode/write/section.go@Rows | yes | 7/7 |
-| objectcode/write/section.go@Section | yes | 15/15 |
+| objectcode/write/section.go@Rows | yes | 6/6 |
+| objectcode/write/section.go@Section | yes | 12/12 |
 | objectcode/write/source.go@Functions | yes | 20/22 |
 | objectcode/write/source.go@ListAll | no | 0/15 |
 | objectcode/write/source.go@ListPackages | yes | 5/6 |
@@ -157,7 +157,7 @@ how many of its statements they run, and the total. It is written by the tool ob
 | reportcheck/cmd/reportcheck/main.go@fail | no | 0/2 |
 | reportcheck/cmd/reportcheck/main.go@main | no | 0/25 |
 | review/approval/approval.go@Check | yes | 1/1 |
-| review/approval/approval.go@CheckWithAbove | yes | 27/30 |
+| review/approval/approval.go@CheckWithAbove | yes | 28/31 |
 | review/approval/approval.go@Finding.String | yes | 1/1 |
 | review/approval/approval.go@approvedDocuments | yes | 14/18 |
 | review/approval/approval.go@approvedRequirements | yes | 14/17 |
@@ -171,6 +171,7 @@ how many of its statements they run, and the total. It is written by the tool ob
 | review/approval/approval.go@documentEntries | yes | 3/4 |
 | review/approval/approval.go@findX | yes | 12/13 |
 | review/approval/approval.go@firstApprovals | yes | 22/24 |
+| review/approval/approval.go@heldAt | yes | 17/19 |
 | review/approval/approval.go@inFiles | yes | 5/5 |
 | review/approval/approval.go@itemsOf | yes | 13/15 |
 | review/approval/approval.go@keep | yes | 2/3 |
@@ -215,7 +216,7 @@ how many of its statements they run, and the total. It is written by the tool ob
 | review/objects.go@Index.FilesOf | yes | 3/3 |
 | review/objects.go@Index.Keys | yes | 5/5 |
 | review/objects.go@IndexAt | yes | 4/5 |
-| review/objects.go@NewIndex | yes | 20/22 |
+| review/objects.go@NewIndex | yes | 21/22 |
 | review/objects.go@ObjectIn | yes | 12/13 |
 | review/objects.go@RepoAt | no | 0/5 |
 | review/objects.go@commonFolders | yes | 5/5 |
@@ -362,10 +363,11 @@ how many of its statements they run, and the total. It is written by the tool ob
 | uplink/check/parts.go@name | yes | 1/1 |
 | uplink/cmd/uplinkcheck/main.go@fail | no | 0/2 |
 | uplink/cmd/uplinkcheck/main.go@main | no | 0/23 |
-| Total | 277/348 | 2374/3476 |
+| Total | 278/349 | 2391/3484 |
 
 ## Change history
 
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-23 | T052.1 | #157 | objectcode 8761fea |
+| 2.1.1 | 2026-12-24 | T052.2 | #170 | objectcode 0c4803d |
